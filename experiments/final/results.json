@@ -1,0 +1,172 @@
+{
+  "maps": {
+    "empty": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 21.321540571346837,
+        "mean_time_ms": 163.32260899987887,
+        "mean_first_path_iter": 43.34
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 21.213203435596423,
+        "mean_time_ms": 539.051812000107,
+        "mean_first_path_iter": 42.03
+      },
+      "DG-RRT* (p=1.0)": {
+        "success_rate": 1.0,
+        "mean_path_length": 21.33057128081048,
+        "mean_time_ms": 270.46300599984534,
+        "mean_first_path_iter": 43.27
+      },
+      "DG-RRT* (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 21.321792476639526,
+        "mean_time_ms": 269.55934899997374,
+        "mean_first_path_iter": 42.47
+      }
+    },
+    "simple": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 23.323751979762704,
+        "mean_time_ms": 144.49171899999783,
+        "mean_first_path_iter": 69.14
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 22.235614806712462,
+        "mean_time_ms": 485.0611829999252,
+        "mean_first_path_iter": 64.08
+      },
+      "DG-RRT* (p=1.0)": {
+        "success_rate": 1.0,
+        "mean_path_length": 23.151516471436768,
+        "mean_time_ms": 247.89594099995156,
+        "mean_first_path_iter": 63.12
+      },
+      "DG-RRT* (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 23.154038251818612,
+        "mean_time_ms": 251.89447899992956,
+        "mean_first_path_iter": 71.74
+      }
+    },
+    "cluttered": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.491044248599252,
+        "mean_time_ms": 127.73036399994453,
+        "mean_first_path_iter": 129.23
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.771902138503847,
+        "mean_time_ms": 414.5566580001105,
+        "mean_first_path_iter": 135.01
+      },
+      "DG-RRT* (p=1.0)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.42164200833536,
+        "mean_time_ms": 232.50465900015115,
+        "mean_first_path_iter": 128.24
+      },
+      "DG-RRT* (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.409038450316398,
+        "mean_time_ms": 232.86660800011305,
+        "mean_first_path_iter": 122.8
+      }
+    },
+    "narrow_passage": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.387283610935853,
+        "mean_time_ms": 145.13830899984896,
+        "mean_first_path_iter": 286.73
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.33840388148323,
+        "mean_time_ms": 411.3909559998865,
+        "mean_first_path_iter": 306.82
+      },
+      "DG-RRT* (p=1.0)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.220932512900323,
+        "mean_time_ms": 248.49709100009932,
+        "mean_first_path_iter": 287.98
+      },
+      "DG-RRT* (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.254020069817965,
+        "mean_time_ms": 251.61039800015715,
+        "mean_first_path_iter": 290.87
+      }
+    },
+    "maze": {
+      "RRT* (baseline)": {
+        "success_rate": 0.99,
+        "mean_path_length": 53.21343921308829,
+        "mean_time_ms": 117.32251199966413,
+        "mean_first_path_iter": 1078.3636363636363
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.91723642390797,
+        "mean_time_ms": 220.00023799995688,
+        "mean_first_path_iter": 1104.81
+      },
+      "DG-RRT* (p=1.0)": {
+        "success_rate": 1.0,
+        "mean_path_length": 52.89325308833591,
+        "mean_time_ms": 216.92252600001666,
+        "mean_first_path_iter": 1061.25
+      },
+      "DG-RRT* (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 52.87713675779055,
+        "mean_time_ms": 218.37328100024024,
+        "mean_first_path_iter": 1104.01
+      }
+    },
+    "extreme_narrow": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.596545390198294,
+        "mean_time_ms": 61.838845999845944,
+        "mean_first_path_iter": 233.7
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.282295476492017,
+        "mean_time_ms": 336.9529189998866,
+        "mean_first_path_iter": 230.77
+      },
+      "DG-RRT* (p=1.0)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.38202070204015,
+        "mean_time_ms": 145.0503720000779,
+        "mean_first_path_iter": 232.16
+      },
+      "DG-RRT* (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.288489423711763,
+        "mean_time_ms": 147.31706899994606,
+        "mean_first_path_iter": 230.29
+      }
+    }
+  },
+  "config": {
+    "runs": 100,
+    "max_iter": 2000,
+    "seed": 42,
+    "output_dir": "experiments/final",
+    "model_path": "models/checkpoints/model_final.pt",
+    "device": "cpu",
+    "p_guidance": 0.05,
+    "ddim_steps": 5,
+    "check_every": 100,
+    "grid_search": null
+  }
+}

@@ -1,0 +1,74 @@
+# Model weights and checkpoints (large files)
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# Dataset files
+data/*.pt
+data/*.npy
+data/*.npz
+data/*.h5
+data/*.hdf5
+
+# Model checkpoints
+models/**/*.pt
+models/**/*.pth
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Log files
+*.log
+training_output.log
+
+# Temporary files
+*.tmp
+*.bak
+*.zip
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Figures (keep png, ignore other formats)
+figures/*.emf
+figures/*.svg.bak
+
+# OS files
+Thumbs.db
+.claude/
+.superpowers/
+# Large result dump files
+results_p03.json
+results_*.json
+
+# Binary documents (not code)
+*.pptx
+*.docx
+*.pdf
+create_defense_ppt*.js

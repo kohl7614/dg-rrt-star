@@ -1,0 +1,90 @@
+\documentclass[10pt]{standalone}
+\usepackage[linesnumbered,ruled,noend]{algorithm2e}
+\usepackage{amsmath,mathtools}
+\usepackage{fontspec}
+\setmainfont{Arial}
+
+\begin{document}
+\begin{minipage}{13cm}
+\begin{algorithm}[H]
+\SetKwInOut{Input}{Input}
+\SetKwInOut{Output}{Output}
+\SetKwFunction{SampleGuided}{SampleGuided}
+\SetKwFunction{RejectSample}{RejectSample}
+\SetKwFunction{ClampEllipse}{ClampEllipse}
+
+% ------------------------------------------------------------------
+% Subroutine: SAMPLE_GUIDED
+% ------------------------------------------------------------------
+\SetKwProg{Fn}{Function}{}{}
+\Fn{\SampleGuided{$\mathbf{H}$, $M$, $p_{\text{guidance}}$, $s$, $g$, $c_{\text{best}}$, $\text{found}$}}{
+    \eIf{$\text{Random}() < p_{\text{guidance}}$}{
+        \Repeat{accepted}{
+            $x_{\text{cand}} \leftarrow \text{UniformSample}(M)$\;
+            \If{$\text{Random}() < \mathbf{H}(x_{\text{cand}})$}{
+                $x \leftarrow x_{\text{cand}}$\;
+                $\text{accepted} \leftarrow \text{true}$\;
+            }
+        }
+    }{
+        $x \leftarrow \text{UniformSample}(M)$\;
+    }
+
+    \If{$\text{found}$}{
+        $x \leftarrow \ClampEllipse(x, s, g, c_{\text{best}})$
+        \tcp*{Elliptical constraint after first solution}
+    }
+    \Return{$x$}\;
+}
+
+\vspace{4pt}
+% ------------------------------------------------------------------
+% Main: PLAN_DG_RRT*
+% ------------------------------------------------------------------
+\SetKwFunction{UNetForward}{UNetForward}
+\SetKwFunction{Sigmoid}{Sigmoid}
+\SetKwFunction{ResizeHeatmap}{ResizeHeatmap}
+
+\BlankLine
+\SetAlgoLined
+\Input{Obstacle map $M$, start $s$, goal $g$}
+\Output{Path $P$ from $s$ to $g$}
+
+\BlankLine
+% Phase 1
+\textbf{// Phase 1: Heatmap Generation}\;
+$\mathbf{L} \leftarrow \UNetForward(M)$ \tcp*{Single forward pass}
+$\mathbf{H} \leftarrow \Sigmoid(\mathbf{L})$ \tcp*{$\mathbf{H} \in [0,1]^{H \times W}$}
+$\mathbf{H}_s \leftarrow \ResizeHeatmap(\mathbf{H})$\;
+
+\BlankLine
+% Phase 2
+\textbf{// Phase 2: DG-RRT* Planning}\;
+$\mathcal{T}.\text{init}(s)$\;
+$c_{\text{best}} \leftarrow \infty$, $\text{found} \leftarrow \text{false}$\;
+
+\For{$i \leftarrow 1$ \KwTo $N_{\max}$}{
+    $x_{\text{rand}} \leftarrow \SampleGuided(\mathbf{H}_s, M, 0.3, s, g, c_{\text{best}}, \text{found})$\;
+
+    $x_{\text{nearest}} \leftarrow \text{Nearest}(\mathcal{T}, x_{\text{rand}})$\;
+    $x_{\text{new}} \leftarrow \text{Steer}(x_{\text{nearest}}, x_{\text{rand}})$\;
+
+    \If{$\text{CollisionFree}(x_{\text{nearest}}, x_{\text{new}})$}{
+        $\mathcal{T}.\text{addNode}(x_{\text{new}})$\;
+        $\text{Rewire}(\mathcal{T}, x_{\text{new}})$\;
+
+        \If{$\text{Reached}(x_{\text{new}}, g)$ \textbf{and not} $\text{found}$}{
+            $\text{found} \leftarrow \text{true}$\;
+            $c_{\text{best}} \leftarrow \text{Cost}(\mathcal{T}, g)$\;
+        }
+    }
+}
+
+\BlankLine
+$P \leftarrow \text{ExtractPath}(\mathcal{T}, g)$\;
+\Return{$P$}\;
+
+\caption{DG-RRT*: Data-Guided RRT* with Heatmap-Guided Sampling}
+\end{algorithm}
+\end{minipage}
+\end{document}

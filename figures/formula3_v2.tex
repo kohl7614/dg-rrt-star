@@ -1,0 +1,12 @@
+\documentclass[border=5pt]{standalone}
+\input{math_commands.tex}
+\begin{document}
+\begin{minipage}{14cm}
+\vspace{-\baselineskip}
+\begin{align*}
+&\text{The ground-truth heatmap label } \mathbf{Y}(x) \text{ is computed from the Gaussian path mask:}\\[6pt]
+&\mathbf{H}(i,j) = \operatorname{clip}\!\Big( \sum_{k=1}^{K} \exp\!\Big(-\frac{\|(i,j) - p_k\|^2}{2\sigma^2}\Big),\; 0,\; 1 \Big),\quad \sigma = 1.0 \\[4pt]
+&\text{where } K = 20 \text{ points } \{p_k\} \text{ are sampled equidistantly along each successful path.}
+\end{align*}
+\end{minipage}
+\end{document}

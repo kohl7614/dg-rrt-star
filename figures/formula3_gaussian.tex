@@ -1,0 +1,24 @@
+\documentclass[12pt,border=10pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\begin{document}
+\begin{minipage}{14cm}
+\raggedright
+For each successful path $\sigma$, $K = 20$ points $\{\,p_k\,\}_{k=1}^{K}$ are sampled
+equidistantly along $\sigma$. The ground-truth heatmap $\mathbf{Y} \in [0,1]^{H \times W}$
+is the normalized sum of isotropic Gaussian kernels centered at each $p_k$:
+
+\begin{equation}\label{eq:gaussian}
+\mathbf{Y}(x) = \frac{1}{K} \sum_{k=1}^{K}
+\exp\!\left(-\frac{\lVert x - p_k \rVert^{2}}{2\sigma^{2}}\right),
+\qquad \sigma = 1.0,\;\; r_{\mathrm{cutoff}} = 1.0
+\end{equation}
+
+\noindent Values beyond radius $r_{\mathrm{cutoff}}$ are truncated to zero. The dataset
+$\mathcal{D} = \{\,(M_i, \mathbf{Y}_i)\,\}_{i=1}^{N}$ contains $N = 4500$ map-mask pairs
+spanning narrow passage, maze, and extreme narrow environments.
+
+\end{minipage}
+\end{document}

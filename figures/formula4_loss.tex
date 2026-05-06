@@ -1,0 +1,29 @@
+\documentclass[12pt,border=10pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\DeclareMathOperator{\sigmoid}{sigmoid}
+
+\begin{document}
+\begin{minipage}{14cm}
+\raggedright
+The training objective combines Dice loss and weighted Binary Cross-Entropy
+to handle extreme positive-negative imbalance (path pixels typically ${}<5\%$):
+
+\begin{align}
+\mathcal{L} &= \mathcal{L}_{\mathrm{Dice}} + \mathcal{L}_{\mathrm{BCE}}^{\,w} \label{eq:loss} \\[4pt]
+\mathcal{L}_{\mathrm{Dice}} &= 1 - \frac{2\sum_i \mathbf{Y}_i \hat{\mathbf{Y}}_i + \epsilon}
+                                      {\sum_i \mathbf{Y}_i + \sum_i \hat{\mathbf{Y}}_i + \epsilon} \label{eq:dice} \\[4pt]
+\mathcal{L}_{\mathrm{BCE}}^{\,w} &= -\frac{1}{N_p} \sum_i \Bigl[
+   w_p \cdot \mathbf{Y}_i \log\hat{\mathbf{Y}}_i
+ + (1 - \mathbf{Y}_i) \log(1 - \hat{\mathbf{Y}}_i) \Bigr] \label{eq:bce}
+\end{align}
+
+\noindent where $\hat{\mathbf{Y}} = \sigmoid(f_\theta(M))$, $\epsilon = 10^{-6}$,
+$w_p = (1 - p_{\mathrm{pos}}) / p_{\mathrm{pos}}$ is the per-batch adaptive positive weight,
+$p_{\mathrm{pos}} = \frac{1}{N_p}\sum_i \mathbf{Y}_i$ is the positive pixel fraction,
+and $N_p = H \times W$ is the total number of pixels.
+
+\end{minipage}
+\end{document}

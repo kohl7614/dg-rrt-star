@@ -1,0 +1,109 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage{fontspec}
+\usepackage{amssymb}
+\setmainfont{Arial}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds,calc,shadows}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=0.55cm and 2.4cm,
+    train/.style={
+        rectangle, draw=#1!60!black, fill=#1!12,
+        text=#1!65!black, rounded corners=4pt,
+        minimum width=3.0cm, minimum height=0.75cm,
+        font=\footnotesize\sffamily, thick, align=center,
+    },
+    infer/.style={
+        rectangle, draw=#1!60!black, fill=#1!12,
+        text=#1!65!black, rounded corners=4pt,
+        minimum width=3.0cm, minimum height=0.75cm,
+        font=\footnotesize\sffamily, thick, align=center,
+    },
+    data/.style={
+        rectangle, draw=gray!70, fill=gray!8,
+        text=black!75, rounded corners=3pt, dashed,
+        minimum width=3.0cm, minimum height=0.65cm,
+        font=\footnotesize\sffamily, align=center,
+    },
+    arrow/.style={->, >=stealth, thick, color=#1},
+    label/.style={font=\scriptsize\sffamily, text=black!60},
+    title/.style={font=\small\sffamily\bfseries},
+    group/.style={draw=gray!30, rounded corners=8pt, inner sep=10pt},
+]
+
+\definecolor{tblue}{HTML}{2563EB}
+\definecolor{tgreen}{HTML}{059669}
+\definecolor{torange}{HTML}{D97706}
+
+% ====== LEFT: Training Phase ======
+\begin{scope}[local bounding box=training]
+\node[title] (train_label) at (0, 0) {Training Phase (Offline)};
+
+\node[data, below=0.3cm of train_label] (maps) {Obstacle Maps $\{M_i\}$\\{\footnotesize(32$\times$32 grid, 3 types)}};
+
+\node[data, below=0.35cm of maps] (paths) {Informed RRT* Paths $\{\sigma_i\}$\\{\footnotesize(2000 iters $\times$ 4500 samples)}};
+
+\node[data, below=0.35cm of paths] (masks) {Gaussian Path Masks $\{\mathbf{Y}_i\}$\\{\footnotesize(Eq.~3, $\sigma{=}1.0$, $K{=}20$)}};
+
+\node[train=tblue, below=0.35cm of masks] (unet_train) {UNet\_Medium\\{\footnotesize(13.7M params, $f_\theta$)}};
+
+\node[data, below=0.35cm of unet_train] (loss) {$\mathcal{L} = \mathcal{L}_{\text{Dice}} + \mathcal{L}_{\text{BCE}}^{\,w}$\\{\footnotesize(Eq.~4--6, AdamW, batch=8, 200 ep)}};
+
+\draw[arrow=black!60] (maps) -- (paths);
+\draw[arrow=black!60] (paths) -- (masks);
+\draw[arrow=tblue] (masks) -- (unet_train);
+\draw[arrow=black!60] (unet_train) -- (loss);
+
+% Loss feedback loop
+\draw[arrow=torange, dashed] (loss.east) to[out=0, in=0] node[midway, right, font=\tiny\sffamily, text=torange] {backprop} (unet_train.east);
+\end{scope}
+
+% ====== RIGHT: Inference Phase ======
+\begin{scope}[local bounding box=inference, xshift=6.5cm]
+\node[title] (infer_label) at (0, 0) {Inference Phase (Online)};
+
+\node[data, below=0.3cm of infer_label] (query_map) {Query Obstacle Map $M$\\{\footnotesize(start $s$, goal $g$)}};
+
+\node[infer=tgreen, below=0.35cm of query_map] (unet_infer) {Trained UNet\_Medium $f_\theta$\\{\footnotesize(Single forward pass)}};
+
+\node[data, below=0.35cm of unet_infer] (heatmap) {Path Heatmap $\mathbf{H}$\\{\footnotesize(sigmoid $\rightarrow$ resize to 20$\times$20)}};
+
+\node[infer=tgreen, below=0.35cm of heatmap] (sampler) {Guided Sampling\\{\footnotesize(Eq.~2, $p_{\text{guidance}}{=}0.3$)}};
+
+\node[infer=torange, below=0.35cm of sampler] (ellipse) {Elliptical Constraint\\{\footnotesize(after first solution)}};
+
+\node[infer=tgreen, below=0.35cm of ellipse] (rrt_star) {RRT* Tree Expansion\\{\footnotesize(Steer, Rewire, ExtractPath)}};
+
+\node[data, below=0.35cm of rrt_star] (output) {Optimal Path $P$\\{\footnotesize(cost $c_{\text{best}}$)}};
+
+\draw[arrow=tgreen] (query_map) -- (unet_infer);
+\draw[arrow=tgreen] (unet_infer) -- (heatmap);
+\draw[arrow=tgreen] (heatmap) -- (sampler);
+\draw[arrow=torange] (sampler) -- (ellipse);
+\draw[arrow=tgreen] (ellipse) -- (rrt_star);
+\draw[arrow=tgreen] (rrt_star) -- (output);
+
+% Feedback loop: first solution triggers ellipse
+\draw[arrow=torange, dashed] (rrt_star.east) to[out=0, in=0] node[midway, right, font=\tiny\sffamily, text=torange] {found $\rightarrow$ enable} (ellipse.east);
+\end{scope}
+
+% ====== Connector between phases ======
+\draw[arrow=black!50, line width=1.5pt, dashed] (unet_train.east) -- node[above, font=\tiny\sffamily] {weights} (unet_infer.west);
+
+% Group backgrounds
+\begin{scope}[on background layer]
+\node[group, fit=(train_label)(maps)(paths)(masks)(unet_train)(loss), inner sep=8pt] {};
+\node[group, fit=(infer_label)(query_map)(unet_infer)(heatmap)(sampler)(ellipse)(rrt_star)(output), inner sep=8pt] {};
+\end{scope}
+
+% Legend
+\node[font=\tiny\sffamily, text=black!60, below=0.5cm of training.south west, anchor=north west] {
+  \textcolor{tblue}{$\blacksquare$} Training \quad
+  \textcolor{tgreen}{$\blacksquare$} Inference \quad
+  \textcolor{torange}{$\blacksquare$} Control flow \quad
+  $\square$ Data/Tensor
+};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,65 @@
+{
+  "narrow_passage/RRT*": {
+    "success_rate": 1.0,
+    "avg_cost": 28.228678416871386,
+    "avg_first_solution_iter": 280.38,
+    "avg_time": 0.1331382131576538,
+    "trials": 50
+  },
+  "narrow_passage/Informed RRT*": {
+    "success_rate": 1.0,
+    "avg_cost": 27.32863441243636,
+    "avg_first_solution_iter": 280.38,
+    "avg_time": 0.37926679611206054,
+    "trials": 50
+  },
+  "narrow_passage/DG-RRT* (ours)": {
+    "success_rate": 1.0,
+    "avg_cost": 26.936184120793573,
+    "avg_first_solution_iter": 202.68,
+    "avg_time": 2.199177613258362,
+    "trials": 50
+  },
+  "maze/RRT*": {
+    "success_rate": 1.0,
+    "avg_cost": 53.288371411964974,
+    "avg_first_solution_iter": 1101.54,
+    "avg_time": 0.10745478630065917,
+    "trials": 50
+  },
+  "maze/Informed RRT*": {
+    "success_rate": 1.0,
+    "avg_cost": 51.84873072189194,
+    "avg_first_solution_iter": 1101.54,
+    "avg_time": 0.19806705474853514,
+    "trials": 50
+  },
+  "maze/DG-RRT* (ours)": {
+    "success_rate": 1.0,
+    "avg_cost": 50.613686462166555,
+    "avg_first_solution_iter": 879.62,
+    "avg_time": 2.1699232149124144,
+    "trials": 50
+  },
+  "extreme_narrow/RRT*": {
+    "success_rate": 1.0,
+    "avg_cost": 29.531090271221196,
+    "avg_first_solution_iter": 232.44,
+    "avg_time": 0.05698543071746826,
+    "trials": 50
+  },
+  "extreme_narrow/Informed RRT*": {
+    "success_rate": 1.0,
+    "avg_cost": 28.319908356566916,
+    "avg_first_solution_iter": 232.44,
+    "avg_time": 0.30527777671813966,
+    "trials": 50
+  },
+  "extreme_narrow/DG-RRT* (ours)": {
+    "success_rate": 1.0,
+    "avg_cost": 28.55763195892476,
+    "avg_first_solution_iter": 215.92,
+    "avg_time": 2.112842950820923,
+    "trials": 50
+  }
+}

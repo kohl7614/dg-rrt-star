@@ -1,0 +1,12 @@
+\documentclass[border=5pt]{standalone}
+\input{math_commands.tex}
+\begin{document}
+\begin{minipage}{14cm}
+\vspace{-\baselineskip}
+\begin{align*}
+&\text{Given } M \in \{0,1\}^{H \times W},\ s, g \in \Cfree,\ \text{find } \sigma^* \text{ where:}\\[4pt]
+&\sigma^* = \argmin_{\sigma} \sum_{i=1}^{n-1} \|\sigma(\tau_{i+1}) - \sigma(\tau_i)\| \\[4pt]
+&\text{subject to } \sigma(0) = s,\ \sigma(1) = g,\ \sigma \subset \Cfree
+\end{align*}
+\end{minipage}
+\end{document}

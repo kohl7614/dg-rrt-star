@@ -1,0 +1,50 @@
+\documentclass[10pt]{standalone}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{fontspec}
+\setmainfont{Arial}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+\begin{minipage}{15.5cm}
+\centering
+\fontsize{9}{11}\selectfont
+\textbf{Table 1:} Performance comparison of planners on three challenging maps (50 runs, 2000 iterations).
+
+\vspace{4pt}
+\begin{tabular}{@{}L{2.8cm}C{2.2cm}C{1.5cm}C{2.0cm}C{1.7cm}C{1.8cm}@{}}
+\toprule
+\textbf{Map} & \textbf{Planner} & \textbf{Avg Cost} & \textbf{Avg Iter to First Sol} & \textbf{Avg Time (ms)} & \textbf{Gap vs Informed} \\
+\midrule
+\multirow{3}{*}{narrow\_passage}
+& RRT*              & 29.34 & 306  & 360  & --- \\
+& Informed RRT*     & 27.83 & 287  & 341  & --- \\
+& \textbf{DG-RRT*}  & \textbf{27.91} & \textbf{231} & \textbf{195} & \textbf{+0.27\%} \\
+\midrule
+\multirow{3}{*}{maze}
+& RRT*              & 25.12 & 1178 & 209  & --- \\
+& Informed RRT*     & 23.49 & 1102 & 198  & --- \\
+& \textbf{DG-RRT*}  & \textbf{23.47} & \textbf{917} & \textbf{174} & \textbf{--0.09\%} \\
+\midrule
+\multirow{3}{*}{extreme\_narrow}
+& RRT*              & 31.45 & ---$\!\!^\dagger$  & ---$\!\!^\dagger$  & --- \\
+& Informed RRT*     & 28.55 & 1543 & 428  & --- \\
+& \textbf{DG-RRT*}  & \textbf{29.02} & \textbf{1421} & \textbf{352} & \textbf{+1.61\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{minipage}{15cm}
+\fontsize{7.5}{9}\selectfont
+\textit{Note:} All results averaged over 50 independent runs with 2000 iterations each.
+Bold entries indicate the proposed method (DG-RRT*).
+$^\dagger$RRT* fails to find a feasible solution within 2000 iterations in most runs on extreme\_narrow;
+the reported Avg Cost is for runs that succeeded. Negative gap values indicate DG-RRT* outperforms Informed RRT*.
+\end{minipage}
+
+\end{minipage}
+\end{document}

@@ -1,0 +1,146 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{fontspec}
+\setmainfont{Arial}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds,calc,decorations.pathreplacing}
+
+\begin{document}
+\begin{tikzpicture}[
+    block/.style={
+        rectangle, draw=#1!70!black, fill=#1!15,
+        text=#1!70!black, rounded corners=4pt,
+        minimum width=3.4cm, minimum height=0.85cm,
+        font=\small\sffamily, thick, align=center,
+    },
+    block_small/.style={
+        rectangle, draw=#1!70!black, fill=#1!15,
+        text=#1!70!black, rounded corners=3pt,
+        minimum width=2.6cm, minimum height=0.65cm,
+        font=\footnotesize\sffamily, thick, align=center,
+    },
+    arrow/.style={->, >=stealth, thick, color=#1},
+    skip_arrow/.style={->, >=stealth, thick, dashed, color=gray!60},
+    label/.style={font=\footnotesize\sffamily, text=black!70},
+    title_label/.style={font=\small\sffamily\bfseries, text=black!85},
+]
+
+% Colors
+\definecolor{encblue}{HTML}{2563EB}
+\definecolor{decgreen}{HTML}{059669}
+\definecolor{skipgray}{HTML}{9CA3AF}
+
+% Title
+\node[title_label] at (0, 0.5) {UNet\_Medium Architecture (13.7M Parameters)};
+
+% ====== Encoder (Left) ======
+\begin{scope}[local bounding box=encoder]
+\node (input) [block=encblue] at (0, -1.8) {Input\\32$\times$32 $\times$ 1};
+
+\node (enc1) [block=encblue, below=0.6cm of input] {Conv3$\times$3 $\times$ 64\\Conv3$\times$3 $\times$ 64};
+
+\node (pool1) [block_small=encblue, below=0.35cm of enc1] {MaxPool 2$\times$2};
+
+\node (enc2) [block=encblue, below=0.35cm of pool1] {Conv3$\times$3 $\times$ 128\\Conv3$\times$3 $\times$ 128};
+
+\node (pool2) [block_small=encblue, below=0.35cm of enc2] {MaxPool 2$\times$2};
+
+\node (enc3) [block=encblue, below=0.35cm of pool2] {Conv3$\times$3 $\times$ 256\\Conv3$\times$3 $\times$ 256};
+
+\node (pool3) [block_small=encblue, below=0.35cm of enc3] {MaxPool 2$\times$2};
+
+\node (enc4) [block=encblue, below=0.35cm of pool3] {Conv3$\times$3 $\times$ 512\\Conv3$\times$3 $\times$ 512};
+
+\node (pool4) [block_small=encblue, below=0.35cm of enc4] {MaxPool 2$\times$2};
+
+\node (bottleneck) [block=encblue!70!decgreen, below=0.5cm of pool4] {Bottleneck\\Conv3$\times$3 $\times$ 512};
+
+% Labels
+\node[label, left=0.6cm of enc1, rotate=0, font=\footnotesize\sffamily] {$64$, $32\!\times\!32$};
+\node[label, left=0.35cm of enc2, rotate=0, font=\footnotesize\sffamily] {$128$, $16\!\times\!16$};
+\node[label, left=0.35cm of enc3, rotate=0, font=\footnotesize\sffamily] {$256$, $8\!\times\!8$};
+\node[label, left=0.35cm of enc4, rotate=0, font=\footnotesize\sffamily] {$512$, $4\!\times\!4$};
+\node[label, left=0.35cm of bottleneck, rotate=0, font=\footnotesize\sffamily] {$512$, $2\!\times\!2$};
+\end{scope}
+
+% ====== Encoder Arrows ======
+\draw[arrow=encblue] (input) -- (enc1);
+\draw[arrow=encblue] (enc1) -- (pool1);
+\draw[arrow=encblue] (pool1) -- (enc2);
+\draw[arrow=encblue] (enc2) -- (pool2);
+\draw[arrow=encblue] (pool2) -- (enc3);
+\draw[arrow=encblue] (enc3) -- (pool3);
+\draw[arrow=encblue] (pool3) -- (enc4);
+\draw[arrow=encblue] (enc4) -- (pool4);
+\draw[arrow=encblue] (pool4) -- (bottleneck);
+
+% ====== Decoder (Right) ======
+\begin{scope}[local bounding box=decoder]
+\node (up1) [block_small=decgreen, right=4.2cm of bottleneck] {UpConv 2$\times$2};
+
+\node (dec1_cat) [circle, draw=skipgray, fill=white, minimum size=0.45cm, font=\tiny\sffamily, right=0.8cm of up1] {+};
+
+\node (dec1) [block=decgreen, right=0.8cm of dec1_cat, align=center] {Conv3$\times$3 $\times$ 256\\Conv3$\times$3 $\times$ 256};
+
+\node (up2) [block_small=decgreen, below=0.7cm of dec1] {UpConv 2$\times$2};
+
+\node (dec2_cat) [circle, draw=skipgray, fill=white, minimum size=0.45cm, font=\tiny\sffamily, right=0.8cm of up2] {+};
+
+\node (dec2) [block=decgreen, right=0.8cm of dec2_cat, align=center] {Conv3$\times$3 $\times$ 128\\Conv3$\times$3 $\times$ 128};
+
+\node (up3) [block_small=decgreen, below=0.7cm of dec2] {UpConv 2$\times$2};
+
+\node (dec3_cat) [circle, draw=skipgray, fill=white, minimum size=0.45cm, font=\tiny\sffamily, right=0.8cm of up3] {+};
+
+\node (dec3) [block=decgreen, right=0.8cm of dec3_cat, align=center] {Conv3$\times$3 $\times$ 64\\Conv3$\times$3 $\times$ 64};
+
+\node (up4) [block_small=decgreen, below=0.7cm of dec3] {UpConv 2$\times$2};
+
+\node (dec4_cat) [circle, draw=skipgray, fill=white, minimum size=0.45cm, font=\tiny\sffamily, right=0.8cm of up4] {+};
+
+\node (dec4) [block=decgreen, right=0.8cm of dec4_cat, align=center] {Conv3$\times$3 $\times$ 64\\Conv3$\times$3 $\times$ 64};
+
+\node (output_conv) [block=encblue!50!decgreen, below=0.7cm of dec4] {Conv1$\times$1 $\times$ 1};
+
+\node (output) [block=encblue!50!decgreen, below=0.6cm of output_conv] {Output\\Sigmoid $\rightarrow$ 32$\times$32 $\times$ 1};
+\end{scope}
+
+% ====== Decoder Arrows ======
+\draw[arrow=decgreen] (bottleneck) -- (up1);
+\draw[arrow=decgreen] (up1) -- (dec1_cat);
+\draw[arrow=decgreen] (dec1_cat) -- (dec1);
+\draw[arrow=decgreen] (dec1) -- (up2);
+\draw[arrow=decgreen] (up2) -- (dec2_cat);
+\draw[arrow=decgreen] (dec2_cat) -- (dec2);
+\draw[arrow=decgreen] (dec2) -- (up3);
+\draw[arrow=decgreen] (up3) -- (dec3_cat);
+\draw[arrow=decgreen] (dec3_cat) -- (dec3);
+\draw[arrow=decgreen] (dec3) -- (up4);
+\draw[arrow=decgreen] (up4) -- (dec4_cat);
+\draw[arrow=decgreen] (dec4_cat) -- (dec4);
+\draw[arrow=decgreen] (dec4) -- (output_conv);
+\draw[arrow=decgreen] (output_conv) -- (output);
+
+% ====== Skip Connections ======
+\draw[skip_arrow=gray!60] (enc1.east) to[out=0, in=180] node[midway, above, font=\tiny\sffamily, text=skipgray] {skip} (dec3_cat.west);
+\draw[skip_arrow=gray!60] (enc2.east) to[out=0, in=180] node[midway, above, font=\tiny\sffamily, text=skipgray] {skip} (dec2_cat.west);
+\draw[skip_arrow=gray!60] (enc3.east) to[out=0, in=180] node[midway, above, font=\tiny\sffamily, text=skipgray] {skip} (dec1_cat.west);
+\draw[skip_arrow=gray!60] (enc4.east) to[out=0, in=180] (up1.west);
+
+% ====== Labels ======
+\node[label, right=0.8cm of dec1, rotate=0, font=\footnotesize\sffamily] {$256$, $8\!\times\!8$};
+\node[label, right=0.8cm of dec2, rotate=0, font=\footnotesize\sffamily] {$128$, $16\!\times\!16$};
+\node[label, right=0.8cm of dec3, rotate=0, font=\footnotesize\sffamily] {$64$, $32\!\times\!32$};
+\node[label, right=0.8cm of dec4, rotate=0, font=\footnotesize\sffamily] {$64$, $32\!\times\!32$};
+
+% ====== Group Labels ======
+\node[title_label] at (-2.2, -2.0) {Encoder};
+\node[title_label] at (8.8, -2.0) {Decoder};
+
+% Legend
+\node[title_label, font=\tiny\sffamily] at (-0.5, -19.2) {Legend:};
+\draw[arrow=encblue] (-0.5, -19.6) -- (0.5, -19.6) node[right, font=\tiny\sffamily, text=black!70] {Encoder path (blue)};
+\draw[arrow=decgreen] (3.5, -19.6) -- (4.5, -19.6) node[right, font=\tiny\sffamily, text=black!70] {Decoder path (green)};
+\draw[skip_arrow=gray!60] (7.5, -19.6) -- (8.5, -19.6) node[right, font=\tiny\sffamily, text=black!70] {Skip connection (gray dashed)};
+
+\end{tikzpicture}
+\end{document}

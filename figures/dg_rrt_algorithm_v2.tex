@@ -1,0 +1,36 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[lined,linesnumbered,ruled]{algorithm2e}
+\usepackage{amsmath}
+\SetKwComment{Comment}{// }{}
+\begin{document}
+\begin{minipage}{14cm}
+\begin{algorithm}[H]
+\SetAlgoLined
+\KwIn{Obstacle map $M$, start $s$, goal $g$, model $f_\theta$, guidance prob $p$}
+\KwOut{Path $\sigma$}
+$\mathbf{H} \gets f_\theta(M)$ \Comment*[r]{Predict heatmap}
+$\mathcal{T}.\text{init}(s)$\;
+$c_{\text{best}} \gets \infty$\;
+\For{$\text{iter} \gets 1$ \KwTo $\text{max\_iter}$}{
+    $x_{\text{rand}} \gets$ \texttt{SampleGuided}($\mathbf{H}, p$)\;
+    \If{$c_{\text{best}} < \infty$}{
+        $x_{\text{rand}} \gets$ \texttt{ClampToEllipse}($x_{\text{rand}}, s, g, c_{\text{best}}$)\;
+    }
+    $x_{\text{nearest}} \gets$ \texttt{Nearest}($\mathcal{T}, x_{\text{rand}}$)\;
+    $x_{\text{new}} \gets$ \texttt{Steer}($x_{\text{nearest}}, x_{\text{rand}}$)\;
+    \If{$\texttt{CollisionFree}(x_{\text{nearest}}, x_{\text{new}})$}{
+        $\mathcal{T}.\texttt{add}(x_{\text{new}})$\;
+        \texttt{Rewire}($\mathcal{T}, x_{\text{new}}$)\;
+        \If{$\texttt{GoalReached}(x_{\text{new}}, g)$}{
+            $c_{\text{new}} \gets \texttt{Cost}(\mathcal{T}, g)$\;
+            \If{$c_{\text{new}} < c_{\text{best}}$}{
+                $c_{\text{best}} \gets c_{\text{new}}$\;
+            }
+        }
+    }
+}
+\Return{$\sigma \gets \texttt{ExtractPath}(\mathcal{T}, g)$}\;
+\caption{DG-RRT*: Data-Guided RRT* with Heatmap-Based Sampling}
+\end{algorithm}
+\end{minipage}
+\end{document}

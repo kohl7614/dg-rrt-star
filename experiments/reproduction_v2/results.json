@@ -1,0 +1,79 @@
+{
+  "config": {
+    "runs": 50,
+    "max_iter": 2000,
+    "seed": 42,
+    "model": "C:\\Users\\kohl\\dg_rrt_star\\models\\final_32_v2\\model_best.pt"
+  },
+  "maps": {
+    "narrow_passage": {
+      "RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.457955893299673,
+        "std_path_length": 0.44766328952430756,
+        "mean_time_ms": 215.1081139998132,
+        "mean_first_sol_iter": 336.0
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.274946928707827,
+        "std_path_length": 0.3715183219135811,
+        "mean_time_ms": 545.2279359998647,
+        "mean_first_sol_iter": 350.0
+      },
+      "DG-RRT* (Ours)": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.40654352089895,
+        "std_path_length": 0.3096791306095495,
+        "mean_time_ms": 516.0462460000417,
+        "mean_first_sol_iter": 276.0
+      }
+    },
+    "maze": {
+      "RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 53.20136839452417,
+        "std_path_length": 0.8423876284694995,
+        "mean_time_ms": 142.93615800015687,
+        "mean_first_sol_iter": 1254.0
+      },
+      "Informed RRT*": {
+        "success_rate": 0.98,
+        "mean_path_length": 51.79340442536863,
+        "std_path_length": 0.6838307966608869,
+        "mean_time_ms": 282.315267999802,
+        "mean_first_sol_iter": 1112.2448979591836
+      },
+      "DG-RRT* (Ours)": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.49747035051775,
+        "std_path_length": 0.6262392228105653,
+        "mean_time_ms": 412.00971799997205,
+        "mean_first_sol_iter": 1020.0
+      }
+    },
+    "extreme_narrow": {
+      "RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.50207751378177,
+        "std_path_length": 0.4161932563388705,
+        "mean_time_ms": 72.6814420001756,
+        "mean_first_sol_iter": 274.0
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.2995178090513,
+        "std_path_length": 0.17740056385814015,
+        "mean_time_ms": 408.1654900003923,
+        "mean_first_sol_iter": 284.0
+      },
+      "DG-RRT* (Ours)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.79884893223448,
+        "std_path_length": 0.206479381756429,
+        "mean_time_ms": 364.2610260001675,
+        "mean_first_sol_iter": 282.0
+      }
+    }
+  }
+}

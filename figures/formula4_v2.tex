@@ -1,0 +1,13 @@
+\documentclass[border=5pt]{standalone}
+\input{math_commands.tex}
+\begin{document}
+\begin{minipage}{14cm}
+\vspace{-\baselineskip}
+\begin{align*}
+&\text{The training objective combines Dice loss and weighted Binary Cross-Entropy:}\\[6pt]
+\mathcal{L}_{\text{Dice}} &= 1 - \frac{2\sum (\mathbf{H}_{\text{pred}} \odot \mathbf{H}_{\text{true}}) + \varepsilon}{\sum \mathbf{H}_{\text{pred}} + \sum \mathbf{H}_{\text{true}} + \varepsilon} \\[6pt]
+\mathcal{L}_{\text{BCE}}   &= -\sum \Big[ w_{\text{pos}} \cdot \mathbf{H}_{\text{true}} \log \mathbf{H}_{\text{pred}} + (1 - \mathbf{H}_{\text{true}}) \log(1 - \mathbf{H}_{\text{pred}}) \Big] \\[6pt]
+w_{\text{pos}}             &= \frac{1 - p_{\text{pos}}}{p_{\text{pos}}},\qquad \varepsilon = 10^{-6}
+\end{align*}
+\end{minipage}
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass[12pt,border=10pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\begin{document}
+\begin{minipage}{14cm}
+\raggedright
+Let $\mathcal{C} \subset \mathbb{R}^2$ be the configuration space partitioned into
+obstacle space $\mathcal{C}_{\mathrm{obs}} = \{\,x \in \mathcal{C} \mid M(x) = 1\,\}$ and
+free space $\mathcal{C}_{\mathrm{free}} = \mathcal{C} \setminus \mathcal{C}_{\mathrm{obs}}$.
+Given a start state $s \in \mathcal{C}_{\mathrm{free}}$ and a goal state $g \in \mathcal{C}_{\mathrm{free}}$,
+the path planning problem is to find a continuous path $\sigma \colon [0,1] \to \mathcal{C}_{\mathrm{free}}$
+such that $\sigma(0) = s$, $\sigma(1) = g$, and $\sigma$ minimizes the cost functional:
+
+\begin{equation}\label{eq:problem}
+\sigma^* = \argmin_{\sigma}\; \int_{0}^{1} c\bigl(\sigma(t)\bigr) \, dt
+\quad \text{s.t.} \quad \sigma(t) \in \mathcal{C}_{\mathrm{free}} \;\; \forall\,t \in [0,1]
+\end{equation}
+
+\noindent where $c(\cdot)$ is a positive cost function (here, Euclidean path length).
+
+\end{minipage}
+\end{document}

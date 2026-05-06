@@ -1,0 +1,29 @@
+\documentclass[12pt,border=10pt]{standalone}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\DeclareMathOperator{\Uniform}{Uniform}
+\DeclareMathOperator{\RejectSample}{RejectSample}
+
+\begin{document}
+\begin{minipage}{14cm}
+\raggedright
+Given the predicted heatmap $\mathbf{H} = f_\theta(M) \in [0,1]^{H \times W}$, the DG-RRT*
+sampling distribution at iteration $i$ is defined as:
+
+\begin{equation}\label{eq:sampling}
+x_{\mathrm{rand}}^{(i)} \sim
+\begin{cases}
+\RejectSample(\mathbf{H})      & \text{with probability } p_{\mathrm{guidance}} = 0.3 \\[6pt]
+\Uniform(\mathcal{C}_{\mathrm{free}}) & \text{with probability } 1 - p_{\mathrm{guidance}}
+\end{cases}
+\end{equation}
+
+\noindent where $\RejectSample(\mathbf{H})$ draws a candidate $x \sim \Uniform(\mathcal{C}_{\mathrm{free}})$
+and accepts it with probability $\mathbf{H}(x)$. Once a feasible solution is found
+($c_{\mathrm{best}} < \infty$), $x_{\mathrm{rand}}^{(i)}$ is further clamped to the informed
+ellipse $\{\,x \in \mathcal{C} \mid \lVert x - s\rVert + \lVert x - g\rVert \leq c_{\mathrm{best}}\,\}$.
+
+\end{minipage}
+\end{document}

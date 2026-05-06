@@ -1,0 +1,98 @@
+{
+  "maps": {
+    "narrow_passage": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.457955893299673,
+        "std_path_length": 0.44766328952430756,
+        "mean_time_ms": 147.89624000084586,
+        "mean_first_iter": 282.7
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.274946928707827,
+        "std_path_length": 0.3715183219135811,
+        "mean_time_ms": 370.58563200058416,
+        "mean_first_iter": 305.92
+      },
+      "DG-RRT* v2 (p=0.3+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.412058293616806,
+        "std_path_length": 0.5234098553963834,
+        "mean_time_ms": 338.5871400000178,
+        "mean_first_iter": 324.74
+      },
+      "DG-RRT* v2 (p=0.3->0.8+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.613022457764014,
+        "std_path_length": 0.48520755214305394,
+        "mean_time_ms": 346.19136799912667,
+        "mean_first_iter": 344.4
+      }
+    },
+    "maze": {
+      "RRT* (baseline)": {
+        "success_rate": 0.98,
+        "mean_path_length": 53.14125726086934,
+        "std_path_length": 0.7969459878083033,
+        "mean_time_ms": 106.59897399804322,
+        "mean_first_iter": 1105.3673469387754
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.81100744457853,
+        "std_path_length": 0.5996478852132776,
+        "mean_time_ms": 205.14586199860787,
+        "mean_first_iter": 1068.9
+      },
+      "DG-RRT* v2 (p=0.3+ellipse)": {
+        "success_rate": 0.98,
+        "mean_path_length": 52.869392621972786,
+        "std_path_length": 0.7537038730479803,
+        "mean_time_ms": 327.38535800017416,
+        "mean_first_iter": 1261.4285714285713
+      },
+      "DG-RRT* v2 (p=0.3->0.8+ellipse)": {
+        "success_rate": 0.98,
+        "mean_path_length": 53.148643991301554,
+        "std_path_length": 0.8463740947933003,
+        "mean_time_ms": 316.7011140001705,
+        "mean_first_iter": 1253.1020408163265
+      }
+    },
+    "extreme_narrow": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.58760782513293,
+        "std_path_length": 0.3778621978966631,
+        "mean_time_ms": 57.65428599959705,
+        "mean_first_iter": 230.78
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.294647646807967,
+        "std_path_length": 0.168364230371707,
+        "mean_time_ms": 306.3556220001192,
+        "mean_first_iter": 223.5
+      },
+      "DG-RRT* v2 (p=0.3+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.59219368452273,
+        "std_path_length": 0.4994967346601193,
+        "mean_time_ms": 270.7052619988099,
+        "mean_first_iter": 234.14
+      },
+      "DG-RRT* v2 (p=0.3->0.8+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.35737095504141,
+        "std_path_length": 0.45381593686957006,
+        "mean_time_ms": 272.71846000192454,
+        "mean_first_iter": 221.68
+      }
+    }
+  },
+  "config": {
+    "runs": 50,
+    "max_iter": 2000
+  }
+}

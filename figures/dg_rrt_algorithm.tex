@@ -1,0 +1,69 @@
+\documentclass[10pt]{standalone}
+\usepackage[linesnumbered,ruled,noend]{algorithm2e}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Arial}
+
+\begin{document}
+\begin{minipage}{13cm}
+\begin{algorithm}[H]
+\SetAlgoLined
+\SetKwInOut{Input}{Input}
+\SetKwInOut{Output}{Output}
+\SetKwFunction{UNetForward}{UNetForward}
+\SetKwFunction{Sigmoid}{Sigmoid}
+\SetKwFunction{Resize}{Resize}
+\SetKwFunction{Random}{Random}
+\SetKwFunction{NearestNeighbor}{NearestNeighbor}
+\SetKwFunction{Steer}{Steer}
+\SetKwFunction{ObstacleFree}{ObstacleFree}
+\SetKwFunction{Rewire}{Rewire}
+\SetKwFunction{InEllipse}{InEllipse}
+\SetKwFunction{AcceptReject}{AcceptReject}
+
+\Input{Obstacle map $M \in \{0,1\}^{H \times W}$, start $s$, goal $g$}
+\Output{Optimal path $P$ from $s$ to $g$}
+
+\BlankLine
+% Phase 1: Heatmap generation
+$\text{logits} \leftarrow \UNetForward(M)$ \tcp*{Single forward pass}
+$\mathbf{H} \leftarrow \Sigmoid(\text{logits})$ \tcp*{Heatmap $\in [0,1]^{H\times W}$}
+$\mathbf{H}_{\text{sample}} \leftarrow \Resize(\mathbf{H}, 20 \times 20)$ \tcp*{Resize to sampling space}
+
+\BlankLine
+% Phase 2: RRT* with guided sampling
+$\mathcal{T}.\text{init}(s)$, $c_{\text{best}} \leftarrow \infty$, $\text{found} \leftarrow \text{false}$
+
+\For{$i \leftarrow 1$ \KwTo $N_{\max}$}{
+    \eIf{$\Random() < p_{\text{guidance}}$}{
+        $x_{\text{rand}} \leftarrow \AcceptReject(\mathbf{H}_{\text{sample}})$ \tcp*{$p_{\text{guidance}} = 0.3$}
+    }{
+        $x_{\text{rand}} \leftarrow \text{UniformSample}()$
+    }
+
+    \If{$\text{found}$}{
+        $x_{\text{rand}} \leftarrow \text{ClampToEllipse}(x_{\text{rand}}, s, g, c_{\text{best}})$
+    }
+
+    $x_{\text{nearest}} \leftarrow \NearestNeighbor(\mathcal{T}, x_{\text{rand}})$
+    $x_{\text{new}} \leftarrow \Steer(x_{\text{nearest}}, x_{\text{rand}})$
+
+    \If{$\ObstacleFree(x_{\text{nearest}}, x_{\text{new}})$}{
+        $\mathcal{T}.\text{add}(x_{\text{new}})$
+        $\Rewire(\mathcal{T}, x_{\text{new}})$
+
+        \If{$\text{ReachedGoal}(x_{\text{new}}, g)$ \textbf{and not} $\text{found}$}{
+            $\text{found} \leftarrow \text{true}$
+            $c_{\text{best}} \leftarrow \text{PathCost}(\mathcal{T}, g)$
+        }
+    }
+}
+
+\BlankLine
+$P \leftarrow \text{ExtractPath}(\mathcal{T}, g)$
+\Return{$P$}
+
+\caption{DG-RRT*: Data-Guided RRT* with Heatmap-Guided Sampling}
+\end{algorithm}
+\end{minipage}
+\end{document}

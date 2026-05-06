@@ -1,0 +1,86 @@
+{
+  "maps": {
+    "narrow_passage": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.457955893299673,
+        "std_path_length": 0.44766328952430756,
+        "mean_time_ms": 135.26992999977665
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.274946928707827,
+        "std_path_length": 0.3715183219135811,
+        "mean_time_ms": 404.0852499988978
+      },
+      "DG-RRT* path-mask (p=0.3+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.911379027960976,
+        "std_path_length": 0.32566277829895585,
+        "mean_time_ms": 280.5446579994168
+      },
+      "DG-RRT* old (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.178492691421475,
+        "std_path_length": 0.38851581372737365,
+        "mean_time_ms": 225.06938800011994
+      }
+    },
+    "maze": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 53.22452221026959,
+        "std_path_length": 0.8070094568424002,
+        "mean_time_ms": 109.99766399880173
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.94472586002703,
+        "std_path_length": 0.665296890544466,
+        "mean_time_ms": 192.59152400190942
+      },
+      "DG-RRT* path-mask (p=0.3+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 52.553549508959556,
+        "std_path_length": 0.8291709371249106,
+        "mean_time_ms": 215.92517000070075
+      },
+      "DG-RRT* old (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 53.065726596693494,
+        "std_path_length": 0.9165274814743389,
+        "mean_time_ms": 189.2928300006315
+      }
+    },
+    "extreme_narrow": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.602878374353264,
+        "std_path_length": 0.4209914850638447,
+        "mean_time_ms": 59.51143599842908
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.311852628190874,
+        "std_path_length": 0.15084652314624858,
+        "mean_time_ms": 302.2760020007263
+      },
+      "DG-RRT* path-mask (p=0.3+ellipse)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.02616283343748,
+        "std_path_length": 0.2684273961299026,
+        "mean_time_ms": 185.02494599873899
+      },
+      "DG-RRT* old (p=0.05)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.273627069886306,
+        "std_path_length": 0.3166298509315994,
+        "mean_time_ms": 150.81964000011794
+      }
+    }
+  },
+  "config": {
+    "runs": 50,
+    "max_iter": 2000
+  }
+}

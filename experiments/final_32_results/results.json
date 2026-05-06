@@ -1,0 +1,68 @@
+{
+  "maps": {
+    "narrow_passage": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.457955893299673,
+        "std_path_length": 0.44766328952430756,
+        "mean_time_ms": 125.42568800068693
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.274946928707827,
+        "std_path_length": 0.3715183219135811,
+        "mean_time_ms": 353.59935999964364
+      },
+      "DG-RRT* final_32 (p=0.3)": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.40781314869612,
+        "std_path_length": 0.35550799470930844,
+        "mean_time_ms": 398.78242600068916
+      }
+    },
+    "maze": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 53.084612803874876,
+        "std_path_length": 0.6125384831652071,
+        "mean_time_ms": 100.21946799999569
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.79522948688637,
+        "std_path_length": 0.6444759514682833,
+        "mean_time_ms": 207.4920519994339
+      },
+      "DG-RRT* final_32 (p=0.3)": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.58227537930021,
+        "std_path_length": 0.6730487277280436,
+        "mean_time_ms": 388.33073599933414
+      }
+    },
+    "extreme_narrow": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.680341416372013,
+        "std_path_length": 0.5438152566128011,
+        "mean_time_ms": 54.41319600271527
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.269378451584934,
+        "std_path_length": 0.17132757929755948,
+        "mean_time_ms": 292.1498799993424
+      },
+      "DG-RRT* final_32 (p=0.3)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.84260807228411,
+        "std_path_length": 0.23866278245363032,
+        "mean_time_ms": 338.4108299994841
+      }
+    }
+  },
+  "config": {
+    "runs": 50,
+    "max_iter": 2000
+  }
+}

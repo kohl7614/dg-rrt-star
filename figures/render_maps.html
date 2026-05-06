@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>DG-RRT* Maps — Branded Academic</title>
+<style>
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #E5E7EB; margin: 0; padding: 24px; }
+  h1 { text-align: center; color: #003377; font-size: 20px; margin-bottom: 4px; }
+  .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 28px; }
+  .maps { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+  .map-card { background: white; border-radius: 6px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .map-title { text-align: center; font-weight: 700; color: #003377; font-size: 12px; padding: 4px 0 8px; border-bottom: 1px solid #E5E7EB; margin-bottom: 8px; }
+  .map-title span { color: #888; font-weight: 400; }
+  canvas { display: block; border: 2px solid #000; margin: 0 auto; }
+  .btns { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+  button { padding: 6px 16px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  .btn-png { background: #003377; color: white; }
+  .btn-svg { background: #E5E7EB; color: #003377; }
+  button:hover { opacity: 0.85; }
+</style>
+</head>
+<body>
+<h1>DG-RRT* 测试地图 — 品牌学术风格</h1>
+<p class="sub">数据来源：data/generate_training_data.py · 32×32 栅格 · 点击按钮下载高分辨率文件</p>
+<div class="maps" id="container"></div>
+
+<script>
+const SIZE = 32, SC = 32/20;
+
+function _wallH(m, r, gc, gw) { for(let c=0;c<20;c++) if(c<gc||c>=gc+gw) m[r][c]=true; }
+
+function buildMaps20() {
+  const maps = {};
+  const m1=Array.from({length:20},()=>Array(20).fill(false));
+  _wallH(m1,5,7,3);_wallH(m1,10,12,2);_wallH(m1,15,6,3);
+  maps.narrow_passage={grid:m1,start:[3,2],goal:[17,18],gaps:[[5,7,10],[10,12,14],[15,6,9]]};
+  const m2=Array.from({length:20},()=>Array(20).fill(false));
+  _wallH(m2,3,14,3);_wallH(m2,7,3,3);_wallH(m2,11,14,3);_wallH(m2,16,5,3);
+  maps.maze={grid:m2,start:[2,2],goal:[18,18],gaps:[[3,14,17],[7,3,6],[11,14,17],[16,5,8]]};
+  const m3=Array.from({length:20},()=>Array(20).fill(true)),ch=[3,6,9,12,15,17];
+  ch.forEach((c,i)=>{if(i%2===0)for(let r=1;r<19;r++)m3[r][c]=false;else for(let r=18;r>0;r--)m3[r][c]=false});
+  for(let c=ch[0];c<=ch[ch.length-1];c++){if(!ch.includes(c)){m3[1][c]=false;m3[18][c]=false}}
+  maps.extreme_narrow={grid:m3,start:[ch[0],1],goal:[ch[ch.length-1],18],gaps:[]};
+  return maps;
+}
+
+function upsample(g20){
+  const g32=Array.from({length:SIZE},()=>Array(SIZE).fill(false));
+  for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){g32[y][x]=g20[Math.min(Math.floor(y/SC),19)][Math.min(Math.floor(x/SC),19)]}
+  return g32;
+}
+
+function rrect(ctx,x,y,w,h,r){
+  ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+
+function drawMap(ctx, CELL, PAD, name, mapData) {
+  const g32=upsample(mapData.grid);
+  const sx=mapData.start[0]*SC, sy=mapData.start[1]*SC;
+  const gx=mapData.goal[0]*SC, gy=mapData.goal[1]*SC;
+  const ox=PAD,oy=PAD,csz=SIZE*CELL;
+
+  ctx.fillStyle='#FFF'; ctx.fillRect(0,0,csz+PAD*2,csz+PAD*2);
+
+  // Grid
+  ctx.strokeStyle='#F4F4F4';ctx.lineWidth=CELL*0.018;
+  for(let i=0;i<=SIZE;i++){ctx.beginPath();ctx.moveTo(ox,oy+i*CELL);ctx.lineTo(ox+csz,oy+i*CELL);ctx.stroke();ctx.beginPath();ctx.moveTo(ox+i*CELL,oy);ctx.lineTo(ox+i*CELL,oy+csz);ctx.stroke()}
+
+  // Channel highlights
+  ctx.fillStyle='rgba(34,197,94,0.16)';ctx.strokeStyle='rgba(34,197,94,0.30)';ctx.lineWidth=CELL*0.06;ctx.setLineDash([CELL*0.18,CELL*0.18]);
+  if(name==='extreme_narrow'){
+    [3,6,9,12,15,17].forEach(c=>{let cx=Math.floor(c*SC);ctx.fillRect(ox+cx*CELL,oy+CELL,CELL,(SIZE-2)*CELL);ctx.strokeRect(ox+cx*CELL,oy+CELL,CELL,(SIZE-2)*CELL)})
+  }else{
+    mapData.gaps.forEach(([r20,cs20,ce20])=>{let r=Math.floor(r20*SC),cs=Math.floor(cs20*SC),ce=Math.floor(ce20*SC);ctx.fillRect(ox+cs*CELL,oy+r*CELL,(ce-cs)*CELL,CELL);ctx.strokeRect(ox+cs*CELL,oy+r*CELL,(ce-cs)*CELL,CELL)})
+  }
+  ctx.setLineDash([]);
+
+  // Obstacles
+  for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)if(g32[y][x]){
+    ctx.fillStyle='#003377';ctx.fillRect(ox+x*CELL,oy+y*CELL,CELL,CELL);
+    ctx.strokeStyle='#002244';ctx.lineWidth=CELL*0.03;ctx.strokeRect(ox+x*CELL,oy+y*CELL,CELL,CELL);
+  }
+
+  // Markers
+  const ms=CELL*0.38;
+  function marker(cx,cy,fill,label){
+    ctx.fillStyle=fill;ctx.strokeStyle='#FFF';ctx.lineWidth=CELL*0.14;
+    rrect(ctx,cx-ms,cy-ms,ms*2,ms*2,CELL*0.18);ctx.fill();ctx.stroke();
+    ctx.fillStyle=fill;ctx.font=`bold ${CELL*0.7}px system-ui`;ctx.textAlign='center';ctx.fillText(label,cx,cy+ms+CELL*0.8);
+  }
+  marker(ox+Math.floor(sx)*CELL+CELL/2,oy+Math.floor(sy)*CELL+CELL/2,'#22C55E','S');
+  marker(ox+Math.floor(gx)*CELL+CELL/2,oy+Math.floor(gy)*CELL+CELL/2,'#EF4444','G');
+
+  // Legend
+  const lx=ox+CELL*0.35,ly=oy+CELL*0.35;
+  [['#003377','Obstacle','#003377'],['#22C55E','Start','#22C55E'],['#EF4444','Goal','#EF4444']].forEach(([c,lb,tc],i)=>{
+    let ly2=ly+i*CELL*1.05;
+    ctx.fillStyle=c;ctx.fillRect(lx,ly2,CELL*0.55,CELL*0.55);ctx.strokeStyle=c==='#003377'?'#002244':'#FFF';ctx.lineWidth=CELL*0.05;ctx.strokeRect(lx,ly2,CELL*0.55,CELL*0.55);
+    ctx.fillStyle=tc;ctx.font=`bold ${CELL*0.62}px system-ui`;ctx.textAlign='left';ctx.fillText(lb,lx+CELL*0.8,ly2+CELL*0.45);
+  });
+}
+
+function makeSVG(name,mapData){
+  const C=18,P=32,SZ=SIZE*C+P*2,g32=upsample(mapData.grid);
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${SZ}" height="${SZ}" viewBox="0 0 ${SZ} ${SZ}"><rect width="${SZ}" height="${SZ}" fill="#FFF"/>`;
+  s+=`<g stroke="#F4F4F4" stroke-width="0.3">`;
+  for(let i=0;i<=SIZE;i++){s+=`<line x1="${P}" y1="${P+i*C}" x2="${P+SIZE*C}" y2="${P+i*C}"/><line x1="${P+i*C}" y1="${P}" x2="${P+i*C}" y2="${P+SIZE*C}"/>`}
+  s+=`</g>`;
+  for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++)if(g32[y][x])s+=`<rect x="${P+x*C}" y="${P+y*C}" width="${C}" height="${C}" fill="#003377" stroke="#002244" stroke-width="0.5"/>`;
+  function marker(cx,cy,fill,label){
+    let m=C*0.38; s+=`<rect x="${cx-m}" y="${cy-m}" width="${m*2}" height="${m*2}" rx="${C*0.18}" fill="${fill}" stroke="#FFF" stroke-width="2.5"/>`;
+    s+=`<text x="${cx}" y="${cy+m+C*0.8}" text-anchor="middle" font-weight="bold" font-size="${C*0.7}" fill="${fill}">${label}</text>`;
+  }
+  marker(P+Math.floor(mapData.start[0]*SC)*C+C/2,P+Math.floor(mapData.start[1]*SC)*C+C/2,'#22C55E','S');
+  marker(P+Math.floor(mapData.goal[0]*SC)*C+C/2,P+Math.floor(mapData.goal[1]*SC)*C+C/2,'#EF4444','G');
+  [['#003377','Obstacle','#003377'],['#22C55E','Start','#22C55E'],['#EF4444','Goal','#EF4444']].forEach(([c,lb,tc],i)=>{
+    let ly=P+6+i*18; s+=`<rect x="${P+6}" y="${ly}" width="10" height="10" fill="${c}" stroke="${c==='#003377'?'#002244':'#FFF'}" stroke-width="1"/>`;
+    s+=`<text x="${P+20}" y="${ly+9}" font-weight="bold" font-size="11" fill="${tc}">${lb}</text>`;
+  });
+  return s+`</svg>`;
+}
+
+// BUILD
+const maps=buildMaps20(),container=document.getElementById('container');
+const DISP_CELL=18,DISP_PAD=32,DISP_SZ=SIZE*DISP_CELL+DISP_PAD*2;
+const HI_CELL=45,HI_PAD=80,HI_SZ=SIZE*HI_CELL+HI_PAD*2;
+
+Object.entries(maps).forEach(([name,data])=>{
+  const card=document.createElement('div');card.className='map-card';
+  const title=document.createElement('div');title.className='map-title';title.innerHTML=`${name} <span>(32×32 grid)</span>`;card.appendChild(title);
+  const canvas=document.createElement('canvas');canvas.style.width='420px';canvas.style.height='420px';canvas.width=DISP_SZ;canvas.height=DISP_SZ;
+  drawMap(canvas.getContext('2d'),DISP_CELL,DISP_PAD,name,data);card.appendChild(canvas);
+  const btns=document.createElement('div');btns.className='btns';
+  const btnPNG=document.createElement('button');btnPNG.className='btn-png';btnPNG.textContent='下载 PNG (300DPI)';
+  btnPNG.onclick=()=>{
+    const hi=document.createElement('canvas');hi.width=HI_SZ;hi.height=HI_SZ;
+    drawMap(hi.getContext('2d'),HI_CELL,HI_PAD,name,data);
+    hi.toBlob(b=>{const a=document.createElement('a');a.download=`${name}_map.png`;a.href=URL.createObjectURL(b);a.click()},'image/png');
+  };btns.appendChild(btnPNG);
+  const btnSVG=document.createElement('button');btnSVG.className='btn-svg';btnSVG.textContent='下载 SVG (矢量)';
+  btnSVG.onclick=()=>{const svg=makeSVG(name,data);const b=new Blob([svg],{type:'image/svg+xml'});const a=document.createElement('a');a.download=`${name}_map.svg`;a.href=URL.createObjectURL(b);a.click()};btns.appendChild(btnSVG);
+  card.appendChild(btns);container.appendChild(card);
+});
+console.log('3 maps ready. Click download buttons.');
+</script>
+</body>
+</html>

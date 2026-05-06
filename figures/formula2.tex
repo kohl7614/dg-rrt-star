@@ -1,0 +1,14 @@
+\documentclass[border=5pt]{standalone}
+\input{math_commands.tex}
+\begin{document}
+\begin{minipage}{12cm}
+\vspace{-\baselineskip}
+\[
+x_{\text{rand}} \sim
+\begin{cases}
+P_{\text{guided}}(\cdot \mid \mathbf{H}) & \text{w.p. } \pguide \\[8pt]
+\operatorname{Uniform}(\Cfree) & \text{w.p. } 1-\pguide
+\end{cases}
+\]
+\end{minipage}
+\end{document}

@@ -1,0 +1,10 @@
+\documentclass[border=5pt]{standalone}
+\input{math_commands.tex}
+\begin{document}
+\begin{minipage}{12cm}
+\vspace{-\baselineskip}
+\[
+\mathbf{H}(i,j) = \operatorname{clip}\!\Big( \sum_{k=1}^{K} \exp\!\Big(-\frac{\|(i,j) - p_k\|^2}{2\sigma^2}\Big),\ 0,\ 1 \Big),\ \sigma = 1.0
+\]
+\end{minipage}
+\end{document}

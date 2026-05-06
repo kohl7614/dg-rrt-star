@@ -1,0 +1,15 @@
+\documentclass[border=5pt]{standalone}
+\input{math_commands.tex}
+\begin{document}
+\begin{minipage}{14cm}
+\vspace{-\baselineskip}
+\begin{align*}
+&\text{Given the predicted heatmap } \mathbf{H} = f_\theta(M) \in [0,1]^{H \times W},\text{ the sample } x_{\text{rand}} \text{ is drawn from:}\\[6pt]
+&x_{\text{rand}} \sim
+\begin{cases}
+P_{\text{guided}}(\,\cdot \mid \mathbf{H}\,)      & \text{w.p. } \pguide \\[8pt]
+\operatorname{Uniform}(\Cfree)                      & \text{w.p. } 1 - \pguide
+\end{cases}
+\end{align*}
+\end{minipage}
+\end{document}

@@ -1,0 +1,73 @@
+{
+  "maps": {
+    "narrow_passage": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.457955893299673,
+        "std_path_length": 0.44766328952430756,
+        "mean_time_ms": 126.5672440014896,
+        "mean_first_iter": 282.7
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.274946928707827,
+        "std_path_length": 0.3715183219135811,
+        "mean_time_ms": 369.74419199978,
+        "mean_first_iter": 305.92
+      },
+      "DG-RRT* attention (p=0.1->0.5)": {
+        "success_rate": 1.0,
+        "mean_path_length": 27.3481883795484,
+        "std_path_length": 0.3581993414328548,
+        "mean_time_ms": 409.146708001208,
+        "mean_first_iter": 253.68
+      }
+    },
+    "maze": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 53.007404659189596,
+        "std_path_length": 0.6468747319014009,
+        "mean_time_ms": 103.07220399816288,
+        "mean_first_iter": 1173.06
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.798740392797,
+        "std_path_length": 0.6578965506216661,
+        "mean_time_ms": 203.96734199981438,
+        "mean_first_iter": 1061.58
+      },
+      "DG-RRT* attention (p=0.1->0.5)": {
+        "success_rate": 1.0,
+        "mean_path_length": 51.7540730185611,
+        "std_path_length": 0.4586785780145516,
+        "mean_time_ms": 388.1728640003712,
+        "mean_first_iter": 1031.14
+      }
+    },
+    "extreme_narrow": {
+      "RRT* (baseline)": {
+        "success_rate": 1.0,
+        "mean_path_length": 29.53801109330709,
+        "std_path_length": 0.4731429429738829,
+        "mean_time_ms": 58.1621599997743,
+        "mean_first_iter": 238.34
+      },
+      "Informed RRT*": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.300801356567586,
+        "std_path_length": 0.17014750039382356,
+        "mean_time_ms": 336.3965039997129,
+        "mean_first_iter": 223.42
+      },
+      "DG-RRT* attention (p=0.1->0.5)": {
+        "success_rate": 1.0,
+        "mean_path_length": 28.81838002163196,
+        "std_path_length": 0.1832482294956389,
+        "mean_time_ms": 378.02077999920584,
+        "mean_first_iter": 256.08
+      }
+    }
+  }
+}

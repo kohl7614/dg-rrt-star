@@ -1,0 +1,37 @@
+{
+  "maps": {
+    "narrow_passage": {
+      "successful_runs": 200,
+      "samples": 5900,
+      "original_points": 2085,
+      "augmented_points": 3815
+    },
+    "maze": {
+      "successful_runs": 200,
+      "samples": 10345,
+      "original_points": 3686,
+      "augmented_points": 6659
+    },
+    "cluttered": {
+      "successful_runs": 200,
+      "samples": 5344,
+      "original_points": 1898,
+      "augmented_points": 3446
+    },
+    "extreme_narrow": {
+      "successful_runs": 200,
+      "samples": 5545,
+      "original_points": 2146,
+      "augmented_points": 3399
+    }
+  },
+  "augment_std": 0.3,
+  "num_augment": 2,
+  "runs_per_map": 200,
+  "max_iter": 3000,
+  "seed": 42,
+  "planner": "informed_rrt_star",
+  "total_samples": 27134,
+  "total_original_points": 9815,
+  "total_augmented_points": 17319
+}
