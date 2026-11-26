@@ -1,0 +1,14 @@
+# DG-RRT* 运行环境
+#
+# 说明：
+#   * torch 请按你的 CUDA 版本安装（https://pytorch.org/get-started/locally/），
+#     例如 CUDA 11.8： pip install torch --index-url https://download.pytorch.org/whl/cu118
+#   * 其余包直接 pip install -r requirements.txt 即可。
+#   * 只跑规划器（不加载模型）时，torch 只在 import 阶段被用到；
+#     无 GPU 也能跑，规划器会自动回退到 CPU。
+
+torch>=2.0
+numpy>=1.24
+scipy>=1.10          # utils/grid_map.py 的障碍物膨胀用 ndimage
+matplotlib>=3.7      # 收敛曲线与地图可视化
+scikit-image>=0.21   # 可选：热力图骨架化（最终方案未启用，缺失时会自动降级）

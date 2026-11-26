@@ -1,0 +1,21 @@
+opened PHLCSLJN-201012B-G2-终稿.docx  (83 paragraphs, 3 tables)
+  [F2 conclusion overclaim] ok: 'matches or exceeds Informed RRT* on every metric'
+  [F3 typo] ok: 'lnizhearned'
+  [F4 lost em dash] ok: 'improvementvalidation'
+  [F4 lost em dash] ok: 'epochsand'
+  [F5 spacing] ok: 'RRT*[6],which'
+  [F5 spacing] ok: 'needed.To'
+  [F5 spacing] ok: 'paths.The final'
+  [F5 spacing] ok: 'samples.With this data,the'
+  [F5 spacing] ok: 'along the path,σ=3.0'
+  [F6 citation NRRT* -> [4]] ok: 'Inspired by the learned sampling distribution in NRRT* [6]'
+  [F6 citation NRRT* -> [4]] ok: 'Unlike NRRT* [6], which relies on A* optimal paths'
+  [F6 citation Dice -> [8]] ok: 'the loss function combines the Dice loss [10]'
+  [F6 citation Dice weighting -> [8]] ok: 'gradient signals coming from positive and negative samples ['
+  [F7] C_free set operator: 1 equation node(s) rewritten (U+222A -> U+2216)
+  [F8] 'cilp' -> 'clip': 1 equation node(s)
+  [F10] removed duplicated tail of the eq.(5) paragraph
+  [F9] moved 'Table 2' caption + table in front of '4 Discussion'
+  [F1] removed trailing peer-review table (3 rows, 3306 chars)
+
+saved -> D:\Harness\阅读科研项目\research\revised\PHLCSLJN-201012B-G2-终稿-修订副件.docx  (3.99 MB)

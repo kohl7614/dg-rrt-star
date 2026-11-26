@@ -1,0 +1,254 @@
+[
+  {
+    "map": "narrow_passage",
+    "prior": "oracle \u03c3=0.75",
+    "n_cache": 200,
+    "n_unique_cells": 176,
+    "dup_frac": 0.12
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "oracle \u03c3=1",
+    "n_cache": 200,
+    "n_unique_cells": 179,
+    "dup_frac": 0.10499999999999998
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "oracle \u03c3=1.5",
+    "n_cache": 200,
+    "n_unique_cells": 184,
+    "dup_frac": 0.07999999999999996
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "oracle \u03c3=2",
+    "n_cache": 200,
+    "n_unique_cells": 188,
+    "dup_frac": 0.06000000000000005
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "oracle \u03c3=3",
+    "n_cache": 200,
+    "n_unique_cells": 193,
+    "dup_frac": 0.03500000000000003
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "oracle \u03c3=5",
+    "n_cache": 200,
+    "n_unique_cells": 196,
+    "dup_frac": 0.020000000000000018
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "corridor \u03c4=0.02",
+    "n_cache": 200,
+    "n_unique_cells": 191,
+    "dup_frac": 0.04500000000000004
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "corridor \u03c4=0.05",
+    "n_cache": 200,
+    "n_unique_cells": 193,
+    "dup_frac": 0.03500000000000003
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "corridor \u03c4=0.1",
+    "n_cache": 200,
+    "n_unique_cells": 197,
+    "dup_frac": 0.015000000000000013
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "corridor \u03c4=0.2",
+    "n_cache": 200,
+    "n_unique_cells": 194,
+    "dup_frac": 0.030000000000000027
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "random",
+    "n_cache": 200,
+    "n_unique_cells": 196,
+    "dup_frac": 0.020000000000000018
+  },
+  {
+    "map": "narrow_passage",
+    "prior": "flat",
+    "n_cache": 200,
+    "n_unique_cells": 199,
+    "dup_frac": 0.0050000000000000044
+  },
+  {
+    "map": "maze",
+    "prior": "oracle \u03c3=0.75",
+    "n_cache": 200,
+    "n_unique_cells": 167,
+    "dup_frac": 0.16500000000000004
+  },
+  {
+    "map": "maze",
+    "prior": "oracle \u03c3=1",
+    "n_cache": 200,
+    "n_unique_cells": 183,
+    "dup_frac": 0.08499999999999996
+  },
+  {
+    "map": "maze",
+    "prior": "oracle \u03c3=1.5",
+    "n_cache": 200,
+    "n_unique_cells": 183,
+    "dup_frac": 0.08499999999999996
+  },
+  {
+    "map": "maze",
+    "prior": "oracle \u03c3=2",
+    "n_cache": 200,
+    "n_unique_cells": 192,
+    "dup_frac": 0.040000000000000036
+  },
+  {
+    "map": "maze",
+    "prior": "oracle \u03c3=3",
+    "n_cache": 200,
+    "n_unique_cells": 191,
+    "dup_frac": 0.04500000000000004
+  },
+  {
+    "map": "maze",
+    "prior": "oracle \u03c3=5",
+    "n_cache": 200,
+    "n_unique_cells": 193,
+    "dup_frac": 0.03500000000000003
+  },
+  {
+    "map": "maze",
+    "prior": "corridor \u03c4=0.02",
+    "n_cache": 200,
+    "n_unique_cells": 194,
+    "dup_frac": 0.030000000000000027
+  },
+  {
+    "map": "maze",
+    "prior": "corridor \u03c4=0.05",
+    "n_cache": 200,
+    "n_unique_cells": 196,
+    "dup_frac": 0.020000000000000018
+  },
+  {
+    "map": "maze",
+    "prior": "corridor \u03c4=0.1",
+    "n_cache": 200,
+    "n_unique_cells": 197,
+    "dup_frac": 0.015000000000000013
+  },
+  {
+    "map": "maze",
+    "prior": "corridor \u03c4=0.2",
+    "n_cache": 200,
+    "n_unique_cells": 198,
+    "dup_frac": 0.010000000000000009
+  },
+  {
+    "map": "maze",
+    "prior": "random",
+    "n_cache": 200,
+    "n_unique_cells": 197,
+    "dup_frac": 0.015000000000000013
+  },
+  {
+    "map": "maze",
+    "prior": "flat",
+    "n_cache": 200,
+    "n_unique_cells": 195,
+    "dup_frac": 0.025000000000000022
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "oracle \u03c3=0.75",
+    "n_cache": 200,
+    "n_unique_cells": 118,
+    "dup_frac": 0.41000000000000003
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "oracle \u03c3=1",
+    "n_cache": 200,
+    "n_unique_cells": 124,
+    "dup_frac": 0.38
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "oracle \u03c3=1.5",
+    "n_cache": 200,
+    "n_unique_cells": 123,
+    "dup_frac": 0.385
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "oracle \u03c3=2",
+    "n_cache": 200,
+    "n_unique_cells": 130,
+    "dup_frac": 0.35
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "oracle \u03c3=3",
+    "n_cache": 200,
+    "n_unique_cells": 131,
+    "dup_frac": 0.345
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "oracle \u03c3=5",
+    "n_cache": 200,
+    "n_unique_cells": 153,
+    "dup_frac": 0.235
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "corridor \u03c4=0.02",
+    "n_cache": 200,
+    "n_unique_cells": 172,
+    "dup_frac": 0.14
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "corridor \u03c4=0.05",
+    "n_cache": 200,
+    "n_unique_cells": 172,
+    "dup_frac": 0.14
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "corridor \u03c4=0.1",
+    "n_cache": 200,
+    "n_unique_cells": 172,
+    "dup_frac": 0.14
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "corridor \u03c4=0.2",
+    "n_cache": 200,
+    "n_unique_cells": 172,
+    "dup_frac": 0.14
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "random",
+    "n_cache": 200,
+    "n_unique_cells": 170,
+    "dup_frac": 0.15000000000000002
+  },
+  {
+    "map": "extreme_narrow",
+    "prior": "flat",
+    "n_cache": 200,
+    "n_unique_cells": 179,
+    "dup_frac": 0.10499999999999998
+  }
+]
