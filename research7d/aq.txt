@@ -1,0 +1,12 @@
+﻿queries: 30
+tube from cheap  prior: success=100%  cost=6.98
+tube from retr   prior: success=100%  cost=6.87
+prior cost  cheap median=11.66   retrieved median=28.01 (n=30)
+retrieval failures: 0/30
+  sparse_a       cheap 100%/  7.25   retr 100%/  6.59
+  cluttered_a    cheap 100%/  7.72   retr 100%/  7.21
+  wall_a         cheap 100%/  5.95   retr 100%/  6.81
+
+retrieval query time: median=26 ms
+cheap prior time:     median=17 ms
+library build amortised per query: median=62.8 s
