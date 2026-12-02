@@ -1,0 +1,27 @@
+{
+  "cluttered_m": {
+    "solvable": false,
+    "cost": null,
+    "build_s": 22.010065200003737
+  },
+  "cluttered_p": {
+    "solvable": false,
+    "cost": null,
+    "build_s": 56.15400189999491
+  },
+  "cluttered_q": {
+    "solvable": true,
+    "cost": 10.275871044969135,
+    "build_s": 54.244224800000666
+  },
+  "cluttered_u": {
+    "solvable": true,
+    "cost": 18.591723664582478,
+    "build_s": 40.381138500000816
+  },
+  "cluttered_v": {
+    "solvable": true,
+    "cost": 18.98367361062246,
+    "build_s": 4.989339400002791
+  }
+}
