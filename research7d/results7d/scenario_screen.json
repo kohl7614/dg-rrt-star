@@ -1,0 +1,38 @@
+{
+  "sparse_a": {
+    "success": 1.0,
+    "cost": 4.9
+  },
+  "sparse_b": {
+    "success": 1.0,
+    "cost": 5.23
+  },
+  "cluttered_a": {
+    "success": 1.0,
+    "cost": 6.24
+  },
+  "cluttered_b": {
+    "success": 0.08,
+    "cost": 17.25
+  },
+  "cluttered_c": {
+    "success": 1.0,
+    "cost": 10.95
+  },
+  "cluttered_d": {
+    "success": 1.0,
+    "cost": 5.95
+  },
+  "cluttered_e": {
+    "success": 0.0,
+    "cost": null
+  },
+  "wall_a": {
+    "success": 1.0,
+    "cost": 6.75
+  },
+  "wall_b": {
+    "success": 1.0,
+    "cost": 7.97
+  }
+}

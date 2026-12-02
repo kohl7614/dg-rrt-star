@@ -1,0 +1,13 @@
+﻿
+opening=0.16: valid=1163
+   EE z: min=0.05 p05=0.19 median=0.75 max=1.27
+   EE x: min=-0.90 max=0.84   |y|max=0.89
+   configs with EE z<0.5: 283  (x there: [-0.1  -0.62  0.22 -0.49 -0.49  0.74  0.11  0.35])
+   configs with EE z<0.5 and x>0.55: 25
+opening=0.32: valid=1163
+   EE z: min=0.05 p05=0.19 median=0.75 max=1.27
+   EE x: min=-0.90 max=0.84   |y|max=0.89
+   configs with EE z<0.5: 283  (x there: [-0.1  -0.62  0.22 -0.49 -0.49  0.74  0.11  0.35])
+   configs with EE z<0.5 and x>0.55: 25
+
+

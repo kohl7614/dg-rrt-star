@@ -1,0 +1,12 @@
+﻿
+scenarios: ['slot_a', 'sparse_a', 'sparse_b', 'cluttered_a', 'cluttered_b', 'wall_a', 'wall_b']
+Traceback (most recent call last):
+  File "D:\Harness\阅读科研项目\research7d\_slot2.py", line 5, in <module>
+    prob = P.Arm7Problem("slot_a", self_collision=True)
+  File "D:\Harness\阅读科研项目\research7d\problem.py", line 233, in __init__
+    q0, q1 = self._fallback_pair()
+  File "D:\Harness\阅读科研项目\research7d\problem.py", line 259, in _fallback_pair
+    raise RuntimeError(f"could not bootstrap a start/goal pair for {self.scenario}")
+RuntimeError: could not bootstrap a start/goal pair for slot_a
+
+

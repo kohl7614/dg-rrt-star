@@ -99,11 +99,48 @@ def _scenario_wall(v: int, gap_lo: float = 0.60, gap_hi: float = 1.05):
     ]}
 
 
+# NOTE: WIP. The bin cannot currently be entered by the wrist (0 reachable
+# "inside" configurations in 4 000 samples at any opening size tested), so it is
+# left out of SCENARIOS until the geometry is tuned.
+def _scenario_slot(v: int = 0, opening: float = 0.18, cx: float = 0.72,
+                   cz: float = 0.40):
+    """A bin beside the robot: open top, narrow square opening, reachable by
+    leaning over.  This is the bin-picking regime where greedy RRT-Connect
+    tends to fail and a demonstrated prior should pay off.
+
+    The bin sits *beside* the base (cx > 0); a bin centred on the base is
+    infeasible because its floor would intersect the robot's lower links.
+    """
+    half = 0.17
+    wall = 0.02
+    h = height
+    boxes = [
+        ([cx + half, 0.0, cz], [wall, half, h / 2]),      # +x wall
+        ([cx - half, 0.0, cz], [wall, half, h / 2]),      # -x wall
+        ([cx, half, cz], [half, wall, h / 2]),            # +y wall
+        ([cx, -half, cz], [half, wall, h / 2]),           # -y wall
+        ([cx, 0.0, cz - h / 2], [half, half, wall]),      # floor
+    ]
+    zl = cz + h / 2                                       # lid height
+    g = opening / 2.0
+    boxes += [
+        ([cx + (g + half) / 2, 0.0, zl], [(half - g) / 2, half, 0.012]),
+        ([cx - (g + half) / 2, 0.0, zl], [(half - g) / 2, half, 0.012]),
+        ([cx, (g + half) / 2, zl], [g, (half - g) / 2, 0.012]),
+        ([cx, -(g + half) / 2, zl], [g, (half - g) / 2, 0.012]),
+    ]
+    return {"boxes": boxes, "meta": {"cx": cx, "cz": cz, "zl": zl,
+                                     "opening": opening}}
+
+
 SCENARIOS = {
     "sparse_a": lambda: _scenario_sparse(0),
     "sparse_b": lambda: _scenario_sparse(1),
     "cluttered_a": lambda: _scenario_cluttered(0),
     "cluttered_b": lambda: _scenario_cluttered(1),
+    "cluttered_c": lambda: _scenario_cluttered(2),
+    "cluttered_d": lambda: _scenario_cluttered(3),
+    "cluttered_e": lambda: _scenario_cluttered(4),
     "wall_a": lambda: _scenario_wall(0),
     "wall_b": lambda: _scenario_wall(1),
 }
@@ -115,6 +152,7 @@ FAMILY = {name: name.split("_")[0] for name in SCENARIOS}
 SIDE_CONSTRAINTS = {
     "wall_a": lambda ea, eb: ea[1] < -0.10 and eb[1] > 0.42,
     "wall_b": lambda ea, eb: ea[1] < -0.10 and eb[1] > 0.42,
+    # slot: end-effector starts above the lid, goal must be inside the box
 }
 
 #: hand-picked fallbacks; ``scenarios.json`` (produced by ``make_scenarios.py``)
