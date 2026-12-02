@@ -141,6 +141,12 @@ SCENARIOS = {
     "cluttered_c": lambda: _scenario_cluttered(2),
     "cluttered_d": lambda: _scenario_cluttered(3),
     "cluttered_e": lambda: _scenario_cluttered(4),
+    "cluttered_f": lambda: _scenario_cluttered(5),
+    "cluttered_g": lambda: _scenario_cluttered(6),
+    "cluttered_h": lambda: _scenario_cluttered(7),
+    "cluttered_i": lambda: _scenario_cluttered(8),
+    "cluttered_j": lambda: _scenario_cluttered(9),
+    "cluttered_k": lambda: _scenario_cluttered(10),
     "wall_a": lambda: _scenario_wall(0),
     "wall_b": lambda: _scenario_wall(1),
 }

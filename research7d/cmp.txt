@@ -1,0 +1,12 @@
+﻿start/goal identical across cluttered_* ?
+  cluttered_a: |start-start_a|=0.0000  |goal-goal_a|=0.0000
+  cluttered_b: |start-start_a|=7.3779  |goal-goal_a|=4.8938
+  cluttered_c: |start-start_a|=3.7347  |goal-goal_a|=6.8669
+  cluttered_d: |start-start_a|=4.4537  |goal-goal_a|=3.6677
+  cluttered_e: |start-start_a|=5.5332  |goal-goal_a|=6.1703
+  cluttered_f: |start-start_a|=4.7911  |goal-goal_a|=4.9739
+  cluttered_g: |start-start_a|=5.0246  |goal-goal_a|=4.4600
+  cluttered_h: |start-start_a|=2.2163  |goal-goal_a|=5.5752
+  cluttered_i: |start-start_a|=4.4215  |goal-goal_a|=5.7952
+  cluttered_j: |start-start_a|=2.8183  |goal-goal_a|=4.4728
+  cluttered_k: |start-start_a|=4.2772  |goal-goal_a|=7.3807

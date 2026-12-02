@@ -1,38 +1,62 @@
 {
   "sparse_a": {
     "success": 1.0,
-    "cost": 4.9
+    "cost": 4.8992632080965555
   },
   "sparse_b": {
     "success": 1.0,
-    "cost": 5.23
+    "cost": 5.231062730354377
   },
   "cluttered_a": {
     "success": 1.0,
-    "cost": 6.24
+    "cost": 6.239924772427924
   },
   "cluttered_b": {
-    "success": 0.08,
-    "cost": 17.25
+    "success": 0.08333333333333333,
+    "cost": 17.25474790727231
   },
   "cluttered_c": {
     "success": 1.0,
-    "cost": 10.95
+    "cost": 10.950684348782962
   },
   "cluttered_d": {
     "success": 1.0,
-    "cost": 5.95
+    "cost": 5.953341889315545
   },
   "cluttered_e": {
     "success": 0.0,
     "cost": null
   },
+  "cluttered_f": {
+    "success": 1.0,
+    "cost": 5.1630090065985605
+  },
+  "cluttered_g": {
+    "success": 0.5,
+    "cost": 11.44413292809522
+  },
+  "cluttered_h": {
+    "success": 1.0,
+    "cost": 6.003091739141198
+  },
+  "cluttered_i": {
+    "success": 1.0,
+    "cost": 11.244511714148658
+  },
+  "cluttered_j": {
+    "success": 0.0,
+    "cost": null
+  },
+  "cluttered_k": {
+    "success": 1.0,
+    "cost": 6.903969276403694
+  },
   "wall_a": {
     "success": 1.0,
-    "cost": 6.75
+    "cost": 6.751197397387892
   },
   "wall_b": {
     "success": 1.0,
-    "cost": 7.97
+    "cost": 7.9734106232652096
   }
 }
