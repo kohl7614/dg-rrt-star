@@ -1,5 +1,0 @@
-﻿
-n=6000  EE in target box=9  of which collision-free=0
-  x range 0.64..0.81  y -0.10..0.07  z 0.37..0.45
-
-

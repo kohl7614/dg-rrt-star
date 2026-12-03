@@ -1,6 +1,0 @@
-﻿
-k=25 b=100 <20000: batches= 61 conn=  25 succ=True raw= 5.04 short= 4.58 t= 0.6s
-k=40 b=100 <20000: batches= 74 conn=  16 succ=True raw= 5.04 short= 4.58 t= 0.6s
-k=40 b=100 <40000: batches= 21 conn=  11 succ=True raw= 5.87 short= 5.87 t= 0.2s
-
-

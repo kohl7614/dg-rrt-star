@@ -1,5 +1,0 @@
-﻿
-valid fraction over 600 random configs: 22.7%
-num obstacles: 9
-
-
