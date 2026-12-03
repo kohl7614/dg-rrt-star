@@ -1,5 +1,15 @@
 # 学习引导采样式路径规划的收益边界：一个跨 2D 与 7-DOF 的实证评测
 
+> **修订说明（v0.2）**：英文稿 `draft_en.md` 是投稿版，统计口径以它为准。
+> 本轮按模拟审稿意见做了三处实质修改：
+> 1. §4.6 的"100% 成功率"改为机制说明（可行种子 ⇒ 必然成功），主结果改为
+>    **精修在先验基础上的增益 4.8–25.2%**；
+> 2. 全部比较补配对 bootstrap 95% CI，并对 17 项检验做 Holm 校正——
+>    **"2.4% 代价优势"校正后不显著（p = 0.25）**；
+> 3. 时序改为单进程重测（0.39 s vs 2.74 s，7.0×），并补齐经验型规划文献
+>    （Lightning / Thunder / LazySP / AIT\*）。
+> 详见 `research7d/README.md` §16 与 `research7d/results7d/significance.md`。
+
 > 草稿 v0.1 · 所有数字见 `paper/tables.md`（由 `paper/build_tables.py` 从逐次运行记录生成）
 > TODO 标记处需要在阶段 2 用公开 benchmark 补实验
 

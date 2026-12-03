@@ -210,6 +210,76 @@ def table_insurance():
             md_table(["方法", "场景", "成功率", "代价", "时间 (s)"], body))
 
 
+def table_refine_gain():
+    """The non-trivial part of the insurance experiment: refinement improves a
+    *feasible* prior, whereas the 100% success rate is guaranteed by seeding."""
+    path = os.path.join(R7, "insurance_suite.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    pri, rows = d["priors"], d["runs"]
+    body = []
+    for sc in sorted(pri):
+        if not pri[sc].get("cost"):
+            continue
+        sub = [r for r in rows if r["scenario"] == sc]
+        costs = [r["exp"]["cost"] for r in sub
+                 if r["exp"]["success"] and r["exp"].get("cost")]
+        if not costs:
+            continue
+        pc, fc = pri[sc]["cost"], float(np.mean(costs))
+        body.append([sc, f"{pc:.2f}", f"{fc:.2f}",
+                     f"{(pc - fc) / pc * 100:.1f}%",
+                     f"{pri[sc]['build_ms']/1000:.1f}"])
+    return ("表 11  精修在*可行先验*之上的增益（成功率由播种机制保证，非经验发现）",
+            os.path.join("research7d/results7d", "insurance_suite.json"),
+            md_table(["场景", "先验代价", "精修后代价", "改善", "先验构建 (s)"], body))
+
+
+def table_premium_retries():
+    path = os.path.join(R7, "premium_vs_retries.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    budget, rows = d["budget"], d["runs"]
+    body = []
+    for sc in sorted(budget):
+        sub = [r for r in rows if r["scenario"] == sc]
+        c = np.mean([r["cheap"]["success"] for r in sub]) * 100
+        b = np.mean([r["budgeted"]["success"] for r in sub]) * 100
+        p = np.mean([r["prior"]["success"] for r in sub]) * 100
+        k = np.mean([r["budgeted"]["restarts"] for r in sub])
+        body.append([sc, f"{budget[sc]:.2f}", f"{c:.0f}%", f"{k:.1f}",
+                     f"{b:.0f}%", f"{p:.0f}%"])
+    return ("表 10  把保险费花在重试上：等摊销预算的对照",
+            os.path.join("research7d/results7d", "premium_vs_retries.json"),
+            md_table(["场景", "摊销预算 (s)", "经典×5", "重试次数",
+                      "等预算重试", "先验+精修"], body))
+
+
+def table_timing():
+    path = os.path.join(R7, "timing_single.json")
+    if not os.path.exists(path):
+        return None
+    rows = load(path)
+    labels = {"classical_light": "RRT-Connect + shortcut",
+              "classical_heavy": "RRT-Connect x5 + shortcut",
+              "informed": "Informed RRT* (4k)",
+              "tube": "prior + tube (4k)"}
+    body = []
+    for arm in ("classical_light", "classical_heavy", "informed", "tube"):
+        rs = [r for r in rows if r["arm"] == arm]
+        if not rs:
+            continue
+        ms = np.array([r["ms"] for r in rs])
+        body.append([labels[arm], len(rs),
+                     f"{np.mean([r['success'] for r in rs])*100:.0f}%",
+                     f"{ms.mean()/1000:.2f}", f"{ms.std()/1000:.2f}"])
+    return ("表 12  单进程墙钟时间（6 场景 × 5 次，无并行争用）",
+            os.path.join("research7d/results7d", "timing_single.json"),
+            md_table(["方案", "n", "成功率", "均值 (s)", "标准差 (s)"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -241,6 +311,7 @@ def main():
     fns = [table_2d_priors, table_2d_mechanisms, table_7d_planners,
            table_7d_classical, table_7d_prior_ablation,
            table_7d_equal_time, table_quality_transfer, table_insurance,
+           table_refine_gain, table_premium_retries, table_timing,
            table_movingai]
     for fn in fns:
         res = fn()

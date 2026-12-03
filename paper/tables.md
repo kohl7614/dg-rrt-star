@@ -159,6 +159,20 @@ n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈
 | 昂贵先验+精修 | cluttered_v | 100% | 14.20 | 4.23 |
 
 
+## 表 11  精修在*可行先验*之上的增益（成功率由播种机制保证，非经验发现）
+
+来源：`research7d/results7d\insurance_suite.json`
+
+| 场景 | 先验代价 | 精修后代价 | 改善 | 先验构建 (s) |
+|---|---|---|---|---|
+| cluttered_b | 16.47 | 15.62 | 5.2% | 8.6 |
+| cluttered_e | 19.28 | 16.05 | 16.7% | 7.1 |
+| cluttered_g | 9.61 | 9.15 | 4.8% | 2.2 |
+| cluttered_q | 10.28 | 8.91 | 13.2% | 57.3 |
+| cluttered_u | 18.59 | 16.35 | 12.1% | 42.3 |
+| cluttered_v | 18.98 | 14.20 | 25.2% | 6.6 |
+
+
 ## 表 10  把保险费花在重试上：等摊销预算的对照
 
 来源：`research7d/results7d\premium_vs_retries.json`
@@ -171,6 +185,18 @@ n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈
 | cluttered_q | 4.69 | 3% | 7.6 | 0% | 100% |
 | cluttered_u | 5.17 | 0% | 7.2 | 0% | 100% |
 | cluttered_v | 4.45 | 40% | 6.9 | 53% | 100% |
+
+
+## 表 12  单进程墙钟时间（6 场景 × 5 次，无并行争用）
+
+来源：`research7d/results7d\timing_single.json`
+
+| 方案 | n | 成功率 | 均值 (s) | 标准差 (s) |
+|---|---|---|---|---|
+| RRT-Connect + shortcut | 30 | 83% | 0.06 | 0.07 |
+| RRT-Connect x5 + shortcut | 30 | 83% | 0.39 | 0.40 |
+| Informed RRT* (4k) | 30 | 40% | 2.29 | 0.91 |
+| prior + tube (4k) | 30 | 100% | 2.74 | 0.42 |
 
 
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）

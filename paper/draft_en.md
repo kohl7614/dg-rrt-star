@@ -17,15 +17,16 @@ including the optimal path itself — and measure the headroom. Across roughly 5
 planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that
 (i) a perfect prior lowers final path cost by only ~3%, concentrating its benefit in
 iterations-to-first-solution; (ii) in 7-DOF, the prior's real value is reliability:
-success rises from 12% to 100%; (iii) a 0.74 s training-free pipeline
-(multi-restart RRT-Connect plus shortcutting) attains 97.6% of the cost and the same
-success rate as a prior-plus-refinement pipeline that needs 5.3 s. On eight public
+success rises from 12% to 100%; (iii) a 0.39 s training-free pipeline
+(multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement
+pipeline that needs 2.74 s, at the same success rate. On eight public
 MovingAI mazes the prior cuts first-solution iterations by 58–60% while leaving final
-cost unchanged (+0.4%). Finally, we identify the regime where priors do pay: scenes
-that the classical pipeline cannot solve at all, where an offline-built prior
-restores 100% success from 0–47% — and we show this is not merely extra compute,
-since granting the classical pipeline the same amortised budget buys almost
-nothing (0→0, 3→3, 3→0 percentage points) while the prior reaches 100%. We conclude that priors buy **reliability and
+cost unchanged (+0.4%). Finally, we identify the regime where priors do pay: scenes the classical
+pipeline solves only 0–47% of the time. There a feasible prior guarantees a
+solution — success becomes 100% **by construction**, not by discovery — so we
+measure what is not tautological: refinement improves the prior's cost by
+4.8–25.2%, and buying the same computation as retries instead does not help
+(+3.3 pp, 95% CI [−2.8, +9.4]). We conclude that priors buy **reliability and
 time-to-first-solution, not asymptotic optimality**, and that the bar any learned
 prior must clear is set by near-free classical pipelines.
 
@@ -76,28 +77,34 @@ the prior's source while holding the planner fixed.
 ### 2 Related Work
 
 **Sampling-based planning.** RRT is probabilistically complete [1]; RRT\* adds asymptotic
-optimality through parent selection and rewiring [2]; RRT-Connect trades optimality for
-very fast first solutions via bidirectional greedy growth [3]. Informed RRT\* focuses
-sampling on the ellipsoid that can still improve the incumbent [4]. BIT\* organises
-sampling-based planning as heuristic search over an implicit random geometric graph [5]
-and is the strongest asymptotically-optimal baseline in this family.
+optimality through parent selection and rewiring [2]; RRT-Connect trades optimality for very
+fast first solutions via bidirectional greedy growth [3]. Informed RRT\* focuses sampling on
+the ellipsoid that can still improve the incumbent [4]. BIT\* organises sampling-based
+planning as heuristic search over an implicit random geometric graph [5], and AIT\* makes
+that heuristic adaptive by reusing information from the tree [12]; together they are the
+strongest asymptotically-optimal baselines in this family.
 
-**Learning-guided sampling.** Ichter et al. learn a conditional VAE sampling distribution
-from example paths [6]. Neural RRT\* regresses a path probability map with a CNN [7].
-Neural Informed RRT\* processes point clouds with PointNet++ inside the admissible
-ellipsoid [8]. SIL-RRT\* removes external supervision by imitating its own successful
-paths [9]. HAGRRT\* adds multi-scale and cross-attention features [10].
+**Learning-guided sampling.** Ichter et al. learn a conditional VAE sampling distribution from
+example paths [6]. Neural RRT\* regresses a path probability map with a CNN [7]. Neural
+Informed RRT\* processes point clouds with PointNet++ inside the admissible ellipsoid [8].
+SIL-RRT\* removes external supervision by imitating its own successful paths [9]. HAGRRT\*
+adds multi-scale and cross-attention features [10]. Across these papers the reported benefit
+has the same shape — fewer iterations to the first solution — while an upper bound on that
+benefit and a strong training-free baseline are typically absent.
 
-Across these papers the reported benefit has the same shape: fewer iterations to the first
-solution. What is typically absent is an upper bound on that benefit and a strong
-training-free baseline — the two things this paper contributes.
+**Experience-based and lazy planning.** Reusing a previously computed solution to accelerate
+later queries is an old idea: Lightning stores and repairs paths from earlier queries [13],
+Thunder builds a sparse roadmap spanner from experience [14], and LazySP formalises when an
+edge is worth evaluating at all [15]. Our §4.6 result — a feasible prior guarantees success,
+while refinement improves its cost by 4.8–25.2% — is best read as a **measurement of the value
+of exactly this reuse** on a 7-DOF manipulator, at a stated amortisation horizon. To our
+knowledge that magnitude has not previously been reported alongside an upper bound and a
+strong non-learned baseline.
 
-**Reproducible evaluation.** The MovingAI grid benchmarks [11] are the de facto public
-standard for 2D pathfinding and are used for the public-benchmark part of this study.
+**Reproducible evaluation.** The MovingAI grid benchmarks [11] are the de facto public standard
+for 2D pathfinding and are used for the public-benchmark part of this study.
 
----
-
-### 3 Evaluation Methodology
+## 3 Evaluation Methodology
 
 **3.1 Framework.** Priors enter in two forms: a *heatmap* (probability over cells, sampled
 with probability $p$) or a *path* (used to seed the tree, or as a trust region for local
@@ -105,7 +112,11 @@ refinement). The planner is the repository's unmodified RRT\*, so the tree updat
 rewiring and goal test are identical across methods; only the sampling layer changes.
 
 **3.2 2D setting.** 100×100 grids, three map families (narrow passage, maze, extremely
-narrow corridor), 50 runs per cell, 2 000 iterations. Priors: oracle (A\* path plus a
+narrow corridor), 50 runs per cell, 2 000 iterations. The public-benchmark setting (§4.0) is
+**not** the same protocol: 100×100 crops of 512×512 mazes need `max_step` ≈ one corridor width
+and 6 000–8 000 iterations, because a 2 000-iteration budget barely grows a tree in a 1-cell-wide
+maze. The two 2D experiments are therefore each internally paired but **not** directly comparable
+across settings, and are reported separately for that reason. Priors: oracle (A\* path plus a
 Gaussian corridor), geodesic corridor (two Dijkstra passes — training-free), random, and
 flat. Baselines: RRT\*, Informed RRT\*.
 
@@ -116,8 +127,10 @@ checking and **self-collision enabled** (`URDF_USE_SELF_COLLISION`). Six benchma
 RRT-Connect (≈19 ms), a long-RRT\* reference, another query's path, and random.
 
 **3.4 Metrics and statistics.** All comparisons use paired seeds. Path cost is compared
-with a Wilcoxon signed-rank test over seeds where *both* methods succeed; success rates
-with an exact McNemar test. Every method's final path receives the *same* random
+with a Wilcoxon signed-rank test over seeds where *both* methods succeed; success rates with an
+exact McNemar test. Every comparison also carries a **paired percentile bootstrap** 95% confidence
+interval (10 000 resamples) of the mean difference, and Holm–Bonferroni adjustment is applied
+across all 17 tests in the paper; §4.4 discusses one claim that does not survive it. Every method's final path receives the *same* random
 shortcutting post-processing, and both raw and shortened costs are reported. Collision
 checks are counted separately so that comparisons are algorithmic rather than
 implementation-speed contests.
@@ -141,8 +154,9 @@ the cache-based sampling mechanism. An incidental finding: Informed RRT\* spends
 collision checks against 63–66 k for guided sampling — in mazes the ellipsoid wastes
 substantial validity checking that a prior avoids.
 
-**4.1 Upper bound (Table 1).** With the optimal path as a prior on 2D maps, first-solution
-iterations fall by at most 30% (maze: 1369 → 946) while final cost falls by 3%
+**4.1 Upper bound (Table 1).** With an oracle prior — a Gaussian corridor (σ = 3 cells) around the
+A\*-optimal path, *not* the optimal path itself, so the bound is if anything conservative — on 2D
+maps, first-solution iterations fall by at most 30% (maze: 1369 → 946) while final cost falls by 3%
 (196.1 → 190.0). On the extremely narrow map every method — including random priors —
 lands within 0.2% of every other: that map saturates and cannot discriminate.
 
@@ -164,10 +178,17 @@ log scale. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad in 0.74 
 prior-plus-refinement pipeline reaches 6.13 rad in 5.33 s — 7.2× the time for 2.4% of cost,
 at the same success rate.
 
-**4.4 The strong baseline catches up (Table 4).** Multi-restart RRT-Connect plus
-shortcutting (0.74 s) reaches 6.28 rad at 84% success; the prior-plus-refinement pipeline
-reaches 6.13 rad at 84% success in 5.33 s. That is **2.4% of cost for 7.6× the time**,
-at equal success.
+**4.4 The strong baseline catches up (Tables 4, 12).** Multi-restart RRT-Connect plus
+shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured
+**single-process** (Table 12, 6 scenes × 5 runs, no worker contention) these take 0.39 s and
+2.74 s respectively — **7.0× the time for 3.3% of cost** (paired bootstrap CI [+0.7, +6.1]%).
+
+That 3.3% does not survive correction: across the 17 tests in this paper, Holm-adjusted
+p = 0.25. The honest statement is therefore not "the prior buys 2.4%", but **"the prior's cost
+advantage is too small to distinguish from noise, while a 7× time difference is unambiguous."**
+Note that the same correction leaves the prior's advantage over **Informed RRT\*** intact
+(+18.7%, CI [+13.0, +25.4]%, adjusted p < 0.001), so the strong baseline, not the absent benefit,
+is what closes the gap.
 
 **4.5 Prior content versus prior quality (Tables 5, 7).** Replacing the prior with another
 query's path changes nothing (84% success, 6.13 rad, $p=0.745$): route identity is
@@ -181,13 +202,20 @@ quartile finishes at 4.84 rad versus 7.55 rad for the worst.
 on 0–47% of seeds and the cheap-prior arm on 0–10%; an offline prior built once per scene
 (1.6–57.3 s, annotated) restores 100% success in every scene.
 
-**4.6 Priors as insurance (Tables 8, 10).** Screening 27 scenes with the classical pipeline
-leaves six that are both hard (0–47% success) and solvable. There, an expensive offline
-prior (built once per scene, 2.2–57.3 s) raises success to **100% in every scene**, while
-final cost among successes is unchanged (13.38 vs 13.01). Amortised over 30 replans the
-premium is 0.07–1.91 s per query (mean 0.69 s). The cheap-prior arm is *worse* than the
-classical pipeline (8% vs 16%) because a single RRT-Connect run often produces no prior
-at all — the premise "a prior exists" fails first precisely in hard scenes.
+**4.6 A feasible prior: what is guaranteed and what is not (Tables 8, 10, 11).** Screening 27
+scenes with the classical pipeline leaves six that are both hard (0–47% success) and solvable.
+An offline prior built once per scene (2.2–57.3 s) raises success to 100% in every scene.
+
+**This 100% is a mechanism, not a finding.** Seeding the tree with a feasible path gives the
+planner a feasible solution at iteration zero, so the success rate is 100% by construction,
+regardless of how good the prior or the planner is. Reporting it as an empirical result — as an
+earlier draft of this paper did — mistakes an identity for a discovery. The questions that are not
+tautological are: can such a prior be obtained, at what cost, and does refinement improve it?
+
+Table 11 answers the third. Refinement reduces the prior's cost by **4.8–25.2%** (e.g. 19.28 →
+16.05 rad, 18.98 → 14.20 rad). On the seeds where both the classical pipeline and the prior arm
+succeed, the classical pipeline actually finds **12.5% lower-cost paths** (CI [+4.6, +19.9]%, n = 28):
+prior seeding buys success, and costs path quality where success was available anyway.
 
 **Is the prior just more compute?** The obvious objection to the insurance result is that the
 prior is simply wall clock: give the classical pipeline the same time and it will catch up. We
@@ -205,7 +233,8 @@ times as fit (5–11 restarts of 1 500 iterations plus shortcutting).
 | cluttered_v | 4.45 s | 40% | 6.9 | **53%** | **100%** |
 
 Retries barely move the success rate in the genuinely hard scenes (0→0, 3→3, 3→0, 0→0) and help
-only where the scene is already moderately solvable (47→57, 40→53). The reason is mechanical: a
+only where the scene is already moderately solvable (47→57, 40→53); pooled, the gain is +3.3 pp
+with a 95% CI of [−2.8, +9.4] pp, i.e. indistinguishable from zero. The reason is mechanical: a
 restart re-runs the same failing search, and RRT-Connect's greedy bidirectional growth stalls at
 the same opening from the same side; a different seed changes the details of the stall, not the
 stall. A prior carries the topology of one *successful* search — which side to go around — and
@@ -278,6 +307,41 @@ a better prior with a slower version of the same planner. The regime worth inves
 is the one where the classical pipeline fails outright.
 
 ---
+
+---
+
+## References
+
+[1] S. M. LaValle, "Rapidly-exploring random trees: A new tool for path planning," TR 98-11, Iowa State University, 1998.
+
+[2] S. Karaman and E. Frazzoli, "Sampling-based algorithms for optimal motion planning," *Int. J. Robotics Research*, 30(7):846–894, 2011.
+
+[3] J. J. Kuffner and S. M. LaValle, "RRT-Connect: An efficient approach to single-query path planning," in *Proc. IEEE ICRA*, 2000, pp. 995–1001.
+
+[4] J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, "Informed RRT\*: Optimal sampling-based path planning focused via direct sampling of an admissible ellipsoidal heuristic," in *Proc. IEEE/RSJ IROS*, 2014, pp. 2997–3004.
+
+[5] J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, "Batch Informed Trees (BIT\*): Sampling-based optimal planning via the heuristically guided search of implicit random geometric graphs," in *Proc. IEEE ICRA*, 2015, pp. 3067–3074.
+
+[6] B. Ichter, J. Harrison, and M. Pavone, "Learning sampling distributions for robot motion planning," in *Proc. IEEE ICRA*, 2018, pp. 7087–7094.
+
+[7] J. Wang, W. Chi, C. Li, C. Wang, and M. Q.-H. Meng, "Neural RRT\*: Learning-based optimal path planning," *IEEE Trans. Automation Science and Engineering*, 17(4):1748–1758, 2020.
+
+[8] Z. Huang et al., "Neural Informed RRT\*: Learning-based path planning with point cloud state representations under admissible ellipsoidal constraints," in *Proc. IEEE ICRA*, 2024, pp. 8742–8748.
+
+[9] X. Dang and S. Edelkamp, "SIL-RRT\*: Learning sampling distribution through self imitation learning," arXiv:2411.17293, 2024.
+
+[10] A. Loulou and M. Ünel, "Hybrid attention-guided RRT\*: Learning spatial sampling priors for accelerated path planning," *Robotics and Autonomous Systems*, 198:105338, 2026.
+
+[11] N. R. Sturtevant, "Benchmarks for grid-based pathfinding," *IEEE Trans. Computational Intelligence and AI in Games*, 4(2):144–148, 2012.
+
+[12] M. P. Strub and J. D. Gammell, "Adaptively Informed Trees (AIT\*): Fast asymptotically optimal path planning through adaptive heuristics," in *Proc. IEEE ICRA*, 2020, pp. 3191–3198.
+
+[13] D. Berenson, P. Abbeel, and K. Goldberg, "A robot path planning framework that learns from experience," in *Proc. IEEE ICRA*, 2012, pp. 3671–3678.
+
+[14] D. Coleman, I. A. Şucan, M. Moll, K. Okada, and N. Correll, "Experience-based planning with sparse roadmap spanners," in *Proc. IEEE ICRA*, 2015, pp. 900–905.
+
+[15] C. M. Dellin and S. S. Srinivasa, "A unifying formalism for shortest path problems with expensive edge evaluations via lazy best-first search over paths with edge selectors," in *Proc. ICAPS*, 2016; arXiv:1603.03490.
+
 
 ### Appendix A: Reproduction
 
