@@ -352,10 +352,13 @@ argument for evaluation work of this kind.
 2. **Prior proxy, and why the reproduction is blocked.** We inject priors rather than reproduce
    a published method end to end. Public code exists only for Neural Informed RRT\* [8]
    (`tedhuang96/nirrt_star`, MIT); SIL-RRT\* [9] and Neural RRT\* [7] have no official release.
-   The NIRRT\* repository ships neither trained weights nor the evaluation data, and requires
-   PyTorch 2.0.1 on CUDA — three installation attempts on this CPU-only Windows machine failed on
-   download. Its baselines do run here (124 iterations to first solution on a test scene), so the
-   blocker is weights and compute, not integration. As a partial check we trained a small numpy
+   The NIRRT\* repository ships neither trained weights nor its evaluation data. We regenerated
+   its dataset (240/40/60 scenes, 224x224, 240 A\* reference paths) and ran its Informed RRT\*
+   baseline on this machine (5 350 iterations to first solution on average, n = 14) — so the
+   pipeline is verified up to the training step. Training needs a CUDA build of PyTorch for the
+   installed RTX 5060 (Blackwell, sm_120): the repository pins 2.0.1, which predates that
+   architecture, and four attempts to fetch the cu128 wheel (2.5 GB) failed on download. The
+   blocker is therefore a 2.5 GB wheel, not integration or methodology. As a partial check we trained a small numpy
    MLP prior (12 features, A\*-labelled) on the same maps: it reaches AUC 0.64–0.85 against the
    geodesic prior's 0.72–0.90 and changes first-solution iterations by −29% to +21%, i.e. it sits
    on the weak end of the quality-transfer curve rather than representing a trained CNN. This makes
