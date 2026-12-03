@@ -1,7 +1,0 @@
-﻿runs with prior: 152
-|other - own| < 1e-9 : 0/152   <- should be small
-|weak  - own| < 1e-9 : 108/152
-|straight-own|< 1e-9 : 152/152   <- expected == n (fallback)
-prior cost median: own=11.79 other=11.79 weak=11.20
-|cost_short other-own| < 1e-6 : 0/152
-sample: [(('cluttered_a', 0), 8.71, 8.37), (('cluttered_a', 1), 8.37, 7.88), (('cluttered_a', 2), 7.88, 9.73), (('cluttered_a', 3), 9.73, 6.51)]

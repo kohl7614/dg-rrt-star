@@ -1,0 +1,12 @@
+# 评测研究部分的依赖（research/、research7d/、paper/）
+#
+# 与 requirements.txt 的区别：这里 **不需要 torch**，也不训练任何模型。
+# 验证环境：Python 3.10.11、24 逻辑核、Windows 10。
+#
+#   pip install -r requirements-research.txt
+
+numpy>=1.24,<2.0        # 1.26.4 验证通过；numpy 2.x 与部分旧 scipy 有冲突
+scipy>=1.10             # Wilcoxon / McNemar / KD-tree（BIT* 与统计检验）
+matplotlib>=3.7         # 论文图（make_figures.py）
+scikit-image>=0.21      # 热力图骨架化（可选，缺失会自动降级）
+pybullet>=3.2           # 7-DOF 机械臂与碰撞检测（OMPL 无 Windows/3.10 wheel）

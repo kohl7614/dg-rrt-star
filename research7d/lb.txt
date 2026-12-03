@@ -1,3 +1,0 @@
-﻿sparse_a       entries=24 solved=24 cost median=6.83 build median=33.3s
-cluttered_a    entries=24 solved=21 cost median=7.56 build median=17.1s
-wall_a         entries=24 solved=24 cost median=6.75 build median=26.3s

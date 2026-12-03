@@ -1,3 +1,0 @@
-﻿  50/72  8.3s
-  72/72  14.5s
-study_f done in 14.5s -> D:\Harness\阅读科研项目\research\results\study_f.json
