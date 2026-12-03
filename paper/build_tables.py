@@ -280,6 +280,45 @@ def table_timing():
             md_table(["方案", "n", "成功率", "均值 (s)", "标准差 (s)"], body))
 
 
+def table_metric_dependence():
+    """Paired comparison of four path metrics, tube vs each baseline."""
+    path = os.path.join(R7, "path_metrics.json")
+    if not os.path.exists(path):
+        return None
+    rows = load(path)
+    ok = {(r["scene"], r["seed"], r["arm"]): r for r in rows if r.get("success")}
+    metrics = [("length", "路径长度"), ("smooth", "平滑度 (越小越好)"),
+               ("duration", "时间参数化时长"), ("clearance", "避障裕度 (越大越好)")]
+    rng = np.random.default_rng(7)
+    body = []
+    for base in ("classical_heavy", "informed"):
+        for m, ml in metrics:
+            xs, ys = [], []
+            for (sc, seed, arm) in list(ok):
+                if arm != "tube":
+                    continue
+                b = ok.get((sc, seed, base))
+                if b is None:
+                    continue
+                xs.append(ok[(sc, seed, "tube")][m])
+                ys.append(b[m])
+            if len(xs) < 8:
+                continue
+            d = np.array(xs) / np.array(ys) - 1.0
+            idx = rng.integers(0, len(d), size=(10_000, len(d)))
+            lo, hi = np.percentile(d[idx].mean(axis=1), [2.5, 97.5]) * 100
+            from scipy.stats import wilcoxon
+            try:
+                p = float(wilcoxon(xs, ys).pvalue)
+            except ValueError:
+                p = 1.0
+            body.append([base, ml, len(xs), f"{d.mean()*100:+.1f}%",
+                         f"[{lo:+.1f}, {hi:+.1f}]%", f"{p:.4f}"])
+    return ("表 13  指标依赖：换四种代价定义后，先验+tube 相对基线的变化",
+            os.path.join("research7d/results7d", "path_metrics.json"),
+            md_table(["基线", "指标", "n", "变化", "95% CI", "p"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -312,7 +351,7 @@ def main():
            table_7d_classical, table_7d_prior_ablation,
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
-           table_movingai]
+           table_metric_dependence, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:

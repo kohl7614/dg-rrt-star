@@ -225,6 +225,9 @@ class Arm7Problem:
             highs.append(float(info[9]))
         self.lower = np.array(lows)
         self.upper = np.array(highs)
+        vmax = [info[11] for info in
+                (p.getJointInfo(self.robot, j) for j in range(self.n_joints))]
+        self.vmax = np.array([v if v and v > 0 else 1.0 for v in vmax])
         self.center = (self.lower + self.upper) / 2.0
 
         # counters and the state-validity cache must exist before any query

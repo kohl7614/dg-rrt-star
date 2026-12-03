@@ -245,7 +245,33 @@ pipeline does get the full 57 s and can find a solution itself — but that sear
 build. A prior converts one expensive search into a cheap per-query policy; what it saves is not
 the first search but the second through the $N$-th.
 
-**4.7 Spending compute (Table 6).** Raising the refinement budget from 4 k to 12 k
+**4.7 Is the conclusion an artefact of the cost metric? (Table 13).** Every result above scores a
+path by its Euclidean length in joint space after shortcutting, and shortcutting compresses that
+metric. We therefore re-scored the four arms on three further metrics: joint-space smoothness (mean
+squared acceleration after arclength resampling), time-optimal duration under per-joint velocity
+limits, and obstacle clearance (minimum distance to the environment). Comparison is paired on seeds
+where both arms succeed.
+
+| vs baseline | metric | n | change | 95% CI | p |
+|---|---|---|---|---|---|
+| RRT-Connect ×5 | length | 50 | −0.7% | [−4.6, +3.4]% | 0.47 |
+| RRT-Connect ×5 | smoothness | 50 | +24.0% | [−7.2, +59.4]% | 0.45 |
+| RRT-Connect ×5 | duration | 50 | +1.3% | [−3.5, +6.5]% | 0.82 |
+| RRT-Connect ×5 | clearance | 50 | +32.9% | [−0.7, +72.4]% | 0.15 |
+| Informed RRT\* | length | 22 | −14.6% | [−20.4, −8.5]% | 0.0001 |
+| Informed RRT\* | smoothness | 22 | −19.4% | [−66.5, +58.7]% | 0.0017 |
+| Informed RRT\* | duration | 22 | −14.0% | [−20.5, −7.3]% | 0.0005 |
+| Informed RRT\* | clearance | 22 | **−20.3%** | [−40.4, +2.1]% | 0.0056 |
+
+The conclusion is **not** metric-dependent in a way that rescues the method: against the strong
+classical baseline, the prior arm differs on **no** metric (all CIs straddle zero), so the earlier
+finding was not an artefact of scoring by length. Against Informed RRT\* the prior arm is shorter,
+faster and smoother, but it also **hugs obstacles 20% more closely** — a real trade-off that a
+length-only evaluation would have hidden. Note that the pooled means suggest the opposite for
+clearance (0.035 vs 0.039 rad); pairing on common successes reverses it, which is a further reminder
+that pooled means over different success sets are not comparable.
+
+**4.8 Spending compute (Table 6).** Raising the refinement budget from 4 k to 12 k
 iterations buys −4% cost for 5.6× the wall clock, while the good-versus-poor prior gap
 narrows by only 24%. A "good prior" built with a long RRT\* run is not competitive:
 its prior (6.5–7.5) is worse than what cheap-prior plus 4 k refinement already
@@ -290,7 +316,11 @@ argument for evaluation work of this kind.
 3. **BIT\* is a spot check.** Our BIT\* implementation matches the prior pipeline on a
    sparse scene (4.58 vs 4.54 rad) but fails on cluttered scenes and produced a 249 s
    outlier, so it is not used as a formal baseline.
-4. **Cost is averaged over successes**, mitigated by paired tests but not eliminated.
+4. **Cost is averaged over successes**, mitigated by paired tests but not eliminated; §4.7 shows
+   that pairing on common successes can reverse a pooled-mean comparison.
+5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all of
+   which are geometric. Execution-level costs — tracking error, torque limits, dynamic feasibility —
+   are not measured because no controller is present.
 5. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision
    analogue, so the two levels are not directly comparable in that respect.
 
