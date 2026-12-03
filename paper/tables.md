@@ -1,0 +1,172 @@
+# 论文用表（自动生成，勿手改）
+
+所有数字由 `paper/build_tables.py` 从逐次运行记录重新计算。
+
+
+## 表 1  2D 先验对比（100×100，p=0.3，每格 50 次）
+
+来源：`research/results\study_a.json`
+
+| 地图 | 先验 | 成功率 | 路径代价 | 首解迭代 |
+|---|---|---|---|---|
+| narrow_passage | RRT* | 90% | 173.94 ± 1.95 | 1231 |
+| narrow_passage | Informed RRT* | 90% | 173.90 ± 2.00 | 1231 |
+| narrow_passage | Guided-oracle σ=3 | 94% | 173.22 ± 1.25 | 1108 |
+| narrow_passage | Guided-oracle σ=1 | 76% | 173.09 ± 2.99 | 1365 |
+| narrow_passage | Guided-corridor | 96% | 174.06 ± 1.72 | 1051 |
+| narrow_passage | Guided-random | 90% | 174.64 ± 2.36 | 1205 |
+| narrow_passage | Guided-flat | 90% | 174.81 ± 1.77 | 1276 |
+| narrow_passage | Guided-oracle σ=1 (no ellipse) | 76% | 173.09 ± 2.99 | 1365 |
+| maze | RRT* | 98% | 196.37 ± 4.94 | 1369 |
+| maze | Informed RRT* | 98% | 196.06 ± 4.94 | 1369 |
+| maze | Guided-oracle σ=3 | 100% | 193.41 ± 3.13 | 956 |
+| maze | Guided-oracle σ=1 | 100% | 189.99 ± 2.71 | 946 |
+| maze | Guided-corridor | 100% | 194.80 ± 3.64 | 1088 |
+| maze | Guided-random | 88% | 197.48 ± 3.95 | 1363 |
+| maze | Guided-flat | 86% | 196.89 ± 3.79 | 1293 |
+| maze | Guided-oracle σ=1 (no ellipse) | 100% | 189.99 ± 2.71 | 946 |
+| extreme_narrow | RRT* | 98% | 168.64 ± 0.32 | 634 |
+| extreme_narrow | Informed RRT* | 98% | 168.13 ± 0.30 | 634 |
+| extreme_narrow | Guided-oracle σ=3 | 100% | 168.35 ± 0.31 | 627 |
+| extreme_narrow | Guided-oracle σ=1 | 100% | 168.22 ± 0.36 | 656 |
+| extreme_narrow | Guided-corridor | 100% | 168.49 ± 0.28 | 660 |
+| extreme_narrow | Guided-random | 100% | 168.52 ± 0.35 | 650 |
+| extreme_narrow | Guided-flat | 100% | 168.48 ± 0.25 | 676 |
+| extreme_narrow | Guided-oracle σ=1 (no ellipse) | 100% | 168.22 ± 0.36 | 656 |
+
+
+## 表 2  2D 机制对比：先验当采样分布 vs 当初始解（每格 30 次）
+
+来源：`research/results\study_f.json`
+
+| 方法 | 成功率 | 最终代价 | 提案代价 |
+|---|---|---|---|
+| informed | 96% | 179.34 ± 12.08 | — |
+| guided | 92% | 177.67 ± 10.03 | — |
+| adaptive | 91% | 178.05 ± 10.64 | — |
+| warm:1 | 100% | 175.21 ± 7.06 | 175.72 |
+| warm:1.1 | 100% | 178.15 ± 12.41 | 188.73 |
+| warm:1.25 | 100% | 175.96 ± 8.20 | 208.09 |
+| warm:1.45 | 97% | 175.08 ± 6.98 | 229.69 |
+| tube:1 | 100% | 173.20 ± 6.28 | 175.72 |
+| tube:1.1 | 100% | 173.03 ± 7.10 | 188.73 |
+| tube:1.25 | 100% | 173.37 ± 7.17 | 208.09 |
+| tube:1.45 | 100% | 173.16 ± 7.24 | 229.69 |
+
+
+## 表 3  7-DOF 主结果（KUKA iiwa，自碰撞开，6 场景 × 30 次，按家族汇总）
+
+来源：`research7d/results7d\baselines_v3.json`
+
+| 家族 | 规划器 | 成功率 | 短化后代价 | 规划时间 (s) |
+|---|---|---|---|---|
+| cluttered | rrt_connect | 50% | 6.50 | 0.21 |
+| cluttered | rrt_star | 12% | 8.51 | 1.82 |
+| cluttered | informed | 12% | 8.64 | 1.91 |
+| cluttered | warm | 53% | 7.20 | 2.62 |
+| cluttered | tube | 53% | 6.70 | 3.79 |
+| sparse | rrt_connect | 100% | 5.39 | 0.02 |
+| sparse | rrt_star | 77% | 5.76 | 3.58 |
+| sparse | informed | 77% | 5.77 | 4.58 |
+| sparse | warm | 100% | 5.20 | 3.63 |
+| sparse | tube | 100% | 4.91 | 4.44 |
+| wall | rrt_connect | 100% | 8.23 | 0.14 |
+| wall | rrt_star | 22% | 6.57 | 3.45 |
+| wall | informed | 22% | 6.59 | 3.69 |
+| wall | warm | 100% | 7.89 | 3.63 |
+| wall | tube | 100% | 7.05 | 4.53 |
+
+
+## 表 4  最强非学习基线对比（6 场景 × 30 次）
+
+来源：`research7d/results7d\classical_baseline.json`
+
+| 方案 | 成功率 | 短化后代价 | 时间 (s) |
+|---|---|---|---|
+| classical_light | 83% | 6.75 | 0.17 |
+| classical_heavy | 84% | 6.28 | 0.74 |
+| informed | 37% | 6.21 | 4.14 |
+| tube | 84% | 6.13 | 5.33 |
+
+
+## 表 5  先验来源消融（6 场景 × 30 次）
+
+来源：`research7d/results7d\prior_ablation.json`
+
+| 变体 | 成功率 | 短化后代价 | 先验/最终 代价比（中位） |
+|---|---|---|---|
+| informed | 37% | 6.19 | — |
+| tube_own | 84% | 6.13 | 1.86 |
+| tube_other | 84% | 6.13 | 1.86 |
+| tube_weak | 84% | 6.13 | 1.80 |
+| tube_straight | 84% | 6.13 | 1.86 |
+
+
+## 表 6  预算分配：便宜先验+4k / +12k / 好先验+4k（6 场景 × 30 次）
+
+来源：`research7d/results7d\equal_time.json`
+
+| 方案 | 成功率 | 短化后代价 | 精修耗时 (s) | 先验构建 (s) |
+|---|---|---|---|---|
+| cheap+4k | 84% | 6.13 | 13.6 | 0.0 |
+| cheap+12k | 84% | 5.90 | 76.9 | 0.0 |
+| ref+4k | 100% | 7.37 | 11.3 | 49.6 |
+
+
+## 表 7  先验质量传递（tube_own 的成功运行）
+
+来源：`research7d/results7d\prior_ablation.json`
+
+n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈ 0.233 × 先验 + 3.27
+
+| 先验分位 | n | 先验代价 | 最终代价 |
+|---|---|---|---|
+| 最好 25% | 38 | 6.48 | 4.84 |
+| 第二 | 38 | 9.69 | 5.61 |
+| 第三 | 38 | 13.67 | 6.53 |
+| 最差 25% | 38 | 19.26 | 7.55 |
+
+
+## 表 8  硬场景上的【保险】实验（经典管线失败的场景）
+
+来源：`research7d/results7d\insurance_suite.json`
+
+| 方法 | 场景 | 成功率 | 代价 | 时间 (s) |
+|---|---|---|---|---|
+| （先验） | cluttered_b | - | 16.47 | 8.6 |
+| 经典管线 | cluttered_b | 3% | 17.25 | 2.16 |
+| 便宜先验+精修 | cluttered_b | 0% | - | 0.00 |
+| 昂贵先验+精修 | cluttered_b | 100% | 15.62 | 3.74 |
+| （先验） | cluttered_e | - | 19.28 | 7.1 |
+| 经典管线 | cluttered_e | 0% | - | 3.99 |
+| 便宜先验+精修 | cluttered_e | 0% | - | 0.00 |
+| 昂贵先验+精修 | cluttered_e | 100% | 16.05 | 3.34 |
+| （先验） | cluttered_g | - | 9.61 | 2.2 |
+| 经典管线 | cluttered_g | 47% | 11.96 | 3.43 |
+| 便宜先验+精修 | cluttered_g | 10% | 10.45 | 0.44 |
+| 昂贵先验+精修 | cluttered_g | 100% | 9.15 | 3.96 |
+| （先验） | cluttered_q | - | 10.28 | 57.3 |
+| 经典管线 | cluttered_q | 3% | 12.15 | 3.28 |
+| 便宜先验+精修 | cluttered_q | 0% | - | 0.00 |
+| 昂贵先验+精修 | cluttered_q | 100% | 8.91 | 2.78 |
+| （先验） | cluttered_u | - | 18.59 | 42.3 |
+| 经典管线 | cluttered_u | 0% | - | 3.64 |
+| 便宜先验+精修 | cluttered_u | 0% | - | 0.00 |
+| 昂贵先验+精修 | cluttered_u | 100% | 16.35 | 3.76 |
+| （先验） | cluttered_v | - | 18.98 | 6.6 |
+| 经典管线 | cluttered_v | 40% | 13.97 | 3.59 |
+| 便宜先验+精修 | cluttered_v | 7% | 10.19 | 0.28 |
+| 昂贵先验+精修 | cluttered_v | 100% | 14.20 | 4.23 |
+
+
+## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
+
+来源：`research/results\movingai_runs.json`
+
+| 方法 | 成功率 | 最终代价 | 首解迭代 | 碰撞检测 |
+|---|---|---|---|---|
+| RRT* | 100% | 93.44 | 1460 | 71614 |
+| Informed RRT* | 100% | 92.66 | 1460 | 265003 |
+| oracle 先验 | 100% | 93.07 | 608 | 66265 |
+| corridor 先验 | 100% | 92.79 | 578 | 63272 |
+| random 先验（对照） | 100% | 93.95 | 1484 | 94396 |
