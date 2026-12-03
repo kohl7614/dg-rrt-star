@@ -319,6 +319,31 @@ def table_metric_dependence():
             md_table(["基线", "指标", "n", "变化", "95% CI", "p"], body))
 
 
+def table_forward():
+    path = os.path.join(R7, "forward_validation.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    priors, runs = d["priors"], d["runs"]
+    body = []
+    for sc in sorted(priors):
+        sub = [r for r in runs if r["scene"] == sc]
+        pc = np.mean([r["classical"]["success"] for r in sub])
+        pp = np.mean([r["prior"]["success"] for r in sub])
+        common = [(r["classical"]["cost"], r["prior"]["cost"]) for r in sub
+                  if r["classical"]["success"] and r["prior"]["success"]
+                  and r["classical"]["cost"] and r["prior"]["cost"]]
+        dc = (f"{(np.mean([a for _, a in common]) / np.mean([b for b, _ in common]) - 1) * 100:+.1f}%"
+              if common else "—")
+        body.append([sc, f"{pc:.0%}", f"{pp:.0%}", f"{(pp - pc) * 100:+.0f} pp", dc,
+                     f"{priors[sc]['build_s']:.1f}"
+                     + ("" if priors[sc]["path"] else "（无解）")])
+    return ("表 14  前瞻验证：8 个未参与归纳的新场景（预注册）",
+            os.path.join("research7d/results7d", "forward_validation.json"),
+            md_table(["场景", "经典成功率", "先验成功率", "Δ", "代价变化",
+                      "先验构建 (s)"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -351,7 +376,7 @@ def main():
            table_7d_classical, table_7d_prior_ablation,
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
-           table_metric_dependence, table_movingai]
+           table_metric_dependence, table_forward, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:

@@ -215,6 +215,22 @@ n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈
 | informed | 避障裕度 (越大越好) | 22 | -20.3% | [-40.4, +2.1]% | 0.0056 |
 
 
+## 表 14  前瞻验证：8 个未参与归纳的新场景（预注册）
+
+来源：`research7d/results7d\forward_validation.json`
+
+| 场景 | 经典成功率 | 先验成功率 | Δ | 代价变化 | 先验构建 (s) |
+|---|---|---|---|---|---|
+| cluttered_x1 | 0% | 0% | +0 pp | — | 66.3（无解） |
+| cluttered_x2 | 0% | 0% | +0 pp | — | 60.6（无解） |
+| cluttered_x3 | 100% | 100% | +0 pp | -3.9% | 0.1 |
+| cluttered_x4 | 0% | 100% | +100 pp | — | 49.7 |
+| cluttered_x5 | 100% | 100% | +0 pp | -2.4% | 0.8 |
+| cluttered_x6 | 100% | 100% | +0 pp | +1.8% | 0.8 |
+| cluttered_x7 | 100% | 100% | +0 pp | -8.5% | 0.1 |
+| cluttered_x8 | 100% | 100% | +0 pp | -9.6% | 0.1 |
+
+
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
 
 来源：`research/results\movingai_runs.json`

@@ -21,8 +21,10 @@ success rises from 12% to 100%; (iii) a 0.39 s training-free pipeline
 (multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement
 pipeline that needs 2.74 s, at the same success rate. On eight public
 MovingAI mazes the prior cuts first-solution iterations by 58–60% while leaving final
-cost unchanged (+0.4%). Finally, we identify the regime where priors do pay: scenes the classical
-pipeline solves only 0–47% of the time. There a feasible prior guarantees a
+cost unchanged (+0.4%). Finally, we identify the regime where priors do pay — scenes the classical
+pipeline solves only 0–47% of the time and that are solvable at all — and we
+pre-register and forward-validate the rule: of twelve such hard scenes, 42%
+admit no solution at any budget tried, and a prior buys nothing there. There a feasible prior guarantees a
 solution — success becomes 100% **by construction**, not by discovery — so we
 measure what is not tautological: refinement improves the prior's cost by
 4.8–25.2%, and buying the same computation as retries instead does not help
@@ -137,7 +139,7 @@ implementation-speed contests.
 
 ---
 
-### 4 Results
+## 4 Results
 
 ![Figure 2](figures/fig2_movingai.png)
 
@@ -213,9 +215,10 @@ earlier draft of this paper did — mistakes an identity for a discovery. The qu
 tautological are: can such a prior be obtained, at what cost, and does refinement improve it?
 
 Table 11 answers the third. Refinement reduces the prior's cost by **4.8–25.2%** (e.g. 19.28 →
-16.05 rad, 18.98 → 14.20 rad). On the seeds where both the classical pipeline and the prior arm
-succeed, the classical pipeline actually finds **12.5% lower-cost paths** (CI [+4.6, +19.9]%, n = 28):
-prior seeding buys success, and costs path quality where success was available anyway.
+16.05 rad, 18.98 → 14.20 rad). On the seeds where both arms succeed, the classical pipeline finds lower-cost paths in the
+*induction* set (+12.5%, CI [+4.6, +19.9]%, n = 28) — but the forward set reverses the sign
+(§4.9: −2.3%, CI [−4.7, +0.3]%, n = 150). The honest reading is that **cost is a wash whose sign
+depends on the scene set**, not that prior seeding damages path quality.
 
 **Is the prior just more compute?** The obvious objection to the insurance result is that the
 prior is simply wall clock: give the classical pipeline the same time and it will catch up. We
@@ -279,7 +282,43 @@ reaches (6.13).
 
 ---
 
-### 5 Discussion: Where Priors Pay
+**4.9 Forward validation of the boundary condition (Table 14).** The boundary condition in §5 —
+"priors pay where the classical pipeline cannot retry its way to a solution" — was induced from six
+scenes that had been *selected* because the classical pipeline failed there. Testing it on that same
+set is circular, so the rule, its quantitative thresholds and the analysis plan were **registered
+before** generating any new data (`research7d/PREREGISTRATION.md`), and then evaluated on eight fresh
+cluttered scenes (generator seeds 23–30, never used in the induction set).
+
+| scene | classical | prior | Δ | cost change | build |
+|---|---|---|---|---|---|
+| x1 | 0% | **0%** | +0 pp | — | 66.3 s (no solution) |
+| x2 | 0% | **0%** | +0 pp | — | 60.6 s (no solution) |
+| x3 | 100% | 100% | +0 pp | −3.9% | 0.1 s |
+| x4 | 0% | **100%** | +100 pp | — | 49.7 s |
+| x5 | 100% | 100% | +0 pp | −2.4% | 0.8 s |
+| x6 | 100% | 100% | +0 pp | +1.8% | 0.8 s |
+| x7 | 100% | 100% | +0 pp | −8.5% | 0.1 s |
+| x8 | 100% | 100% | +0 pp | −9.6% | 0.1 s |
+
+Three of the five registered predictions held (no gain in easy scenes; expensive builds and
+lower solvability concentrated in hard scenes; a negative rank correlation, ρ = −0.49). **Two
+failed, and both failures are informative:**
+
+1. **P1a failed**: of the three hard scenes, only x4 gained from the prior. x1 and x2 are
+   *unsolvable* — no feasible prior could be built in 60 s, so the prior arm scored 0%. In the
+   induction set the same thing happened to 3 of 9 hard scenes (j, m, p), which we had excluded as
+   "unusable". Across both sets **5 of 12 hard scenes (42%) admit no solution at any budget tried**.
+   The boundary condition is therefore too optimistic as stated: a prior helps only in
+   **hard-but-solvable** scenes, and roughly half of the scenes where the classical pipeline fails
+   are simply infeasible, where a prior buys nothing.
+2. **P2 failed**: the cost change on common successes ranges from −9.6% to +1.8% across scenes, so
+   the earlier +12.5% "prior costs quality" finding does not transfer. Pooled over the forward set the
+   prior arm is −2.3% (CI [−4.7, +0.3]%) — a wash.
+
+Pooled success gain over the forward set is **+12.5 pp** (CI [+8.3, +16.7], n = 240), but it is
+entirely carried by one scene; the median scene gains nothing.
+
+## 5 Discussion: Where Priors Pay
 
 The results combine into a single boundary condition. A prior pays when the classical
 pipeline **cannot retry its way to a solution**:
@@ -335,8 +374,6 @@ are direct: use a prior as an initial solution and a local search corridor rathe
 a sampling distribution, and do not spend additional planning time trying to manufacture
 a better prior with a slower version of the same planner. The regime worth investing in
 is the one where the classical pipeline fails outright.
-
----
 
 ---
 
