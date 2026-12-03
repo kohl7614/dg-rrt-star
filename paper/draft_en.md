@@ -29,6 +29,16 @@ prior must clear is set by near-free classical pipelines.
 
 **Keywords**: sampling-based planning; RRT\*; learning-guided sampling; empirical evaluation; reproducibility
 
+![Figure 1](figures/fig1_decoupling.png)
+
+**Figure 1 — What a prior buys.** (a) Relative change in iterations-to-first-solution
+(green) and in final path cost (grey diamonds) when the same planner is given a prior, on
+the three 2-D map families and on the public MovingAI set. The two quantities move on
+completely different scales: first-solution iterations fall by 13–60%, while final cost
+stays inside ±1%. (b) In 7-DOF the prior's benefit shows up as success rate
+(cluttered 12→53%, sparse 77→100%, wall 22→100%); the cost among successes moves only
+from 7.00 to 6.22 rad.
+
 ---
 
 ### 1 Introduction
@@ -114,6 +124,12 @@ implementation-speed contests.
 
 ### 4 Results
 
+![Figure 2](figures/fig2_movingai.png)
+
+**Figure 2 — Public benchmark.** Eight 100×100 crops of MovingAI `maze512-8-*`, ten seeds
+each. (a) A prior cuts the iterations to the first solution by 58–60%; a random prior does
+not (+1.7%). (b) The final path cost is indistinguishable from the baselines (+0.4%).
+
 **4.0 Public benchmark (Table 9).** Eight 100×100 crops from MovingAI `maze512-8-*`,
 pre-screened for solvability, 10 seeds each (400 runs). First-solution iterations fall by
 **58.4%** (oracle) and **60.4%** (geodesic corridor), $p<0.001$, while final cost changes
@@ -139,6 +155,13 @@ essentially unchanged.
 22% → 100%, sparse 77% → 100%. Final cost improves only on the sparse family
 (5.77 → 4.91).
 
+![Figure 3](figures/fig3_pareto.png)
+
+**Figure 3 — The strong baseline is not beaten.** Final cost against wall clock per query,
+log scale. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad in 0.74 s; the
+prior-plus-refinement pipeline reaches 6.13 rad in 5.33 s — 7.2× the time for 2.4% of cost,
+at the same success rate.
+
 **4.4 The strong baseline catches up (Table 4).** Multi-restart RRT-Connect plus
 shortcutting (0.74 s) reaches 6.28 rad at 84% success; the prior-plus-refinement pipeline
 reaches 6.13 rad at 84% success in 5.33 s. That is **2.4% of cost for 7.6× the time**,
@@ -149,6 +172,12 @@ query's path changes nothing (84% success, 6.13 rad, $p=0.745$): route identity 
 irrelevant. Prior *quality* is not: Pearson $r=+0.72$ between prior cost and final cost,
 slope 0.233, i.e. only ~23% of a prior's excess cost survives refinement; the best prior
 quartile finishes at 4.84 rad versus 7.55 rad for the worst.
+
+![Figure 4](figures/fig4_insurance.png)
+
+**Figure 4 — Prior as insurance.** On the six hard scenes the classical pipeline succeeds
+on 0–47% of seeds and the cheap-prior arm on 0–10%; an offline prior built once per scene
+(1.6–57.3 s, annotated) restores 100% success in every scene.
 
 **4.6 Priors as insurance (Table 8).** Screening 27 scenes with the classical pipeline
 leaves six that are both hard (0–47% success) and solvable. There, an expensive offline
