@@ -1,0 +1,6 @@
+﻿
+opening=0.14: valid=76.2% above=  73 inside=   0
+opening=0.18: valid=76.2% above=  73 inside=   0
+opening=0.24: valid=76.2% above=  73 inside=   0
+
+

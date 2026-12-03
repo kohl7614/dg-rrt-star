@@ -1,0 +1,6 @@
+﻿
+BIT* <  3000 batches=947 verts=56822 conn=  176 succ=True cost=  7.11 t=  8.7s
+BIT* < 10000 batches= 21 verts= 1262 conn=   14 succ=True cost=  7.11 t=  0.1s
+BIT* < 25000 batches= 21 verts= 1262 conn=   14 succ=True cost=  7.11 t=  0.1s
+
+

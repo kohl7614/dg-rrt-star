@@ -159,6 +159,20 @@ n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈
 | 昂贵先验+精修 | cluttered_v | 100% | 14.20 | 4.23 |
 
 
+## 表 10  把保险费花在重试上：等摊销预算的对照
+
+来源：`research7d/results7d\premium_vs_retries.json`
+
+| 场景 | 摊销预算 (s) | 经典×5 | 重试次数 | 等预算重试 | 先验+精修 |
+|---|---|---|---|---|---|
+| cluttered_b | 4.03 | 3% | 10.9 | 3% | 100% |
+| cluttered_e | 3.57 | 0% | 5.4 | 0% | 100% |
+| cluttered_g | 4.04 | 47% | 6.5 | 57% | 100% |
+| cluttered_q | 4.69 | 3% | 7.6 | 0% | 100% |
+| cluttered_u | 5.17 | 0% | 7.2 | 0% | 100% |
+| cluttered_v | 4.45 | 40% | 6.9 | 53% | 100% |
+
+
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
 
 来源：`research/results\movingai_runs.json`

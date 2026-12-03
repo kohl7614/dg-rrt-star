@@ -1,0 +1,15 @@
+﻿n=152
+prior cost:  mean=12.28 std=5.03 range=[4.65,27.04]
+final cost:  mean=6.13 std=1.63
+Pearson(prior, final) = +0.719 (p=0.000)
+Spearman             = +0.806 (p=0.000)
+  best 25% priors  n= 38  prior=  6.48  final=  4.84
+  2nd              n= 38  prior=  9.69  final=  5.61
+  3rd              n= 38  prior= 13.67  final=  6.53
+  worst 25%        n= 38  prior= 19.26  final=  7.55
+
+  cluttered_a    n=30  r=+0.25  prior_mean=10.62 final_mean=6.11
+  sparse_a       n=30  r=+0.35  prior_mean=6.66 final_mean=4.54
+  sparse_b       n=30  r=+0.42  prior_mean=10.70 final_mean=5.28
+  wall_a         n=30  r=+0.57  prior_mean=16.01 final_mean=6.67
+  wall_b         n=30  r=+0.17  prior_mean=16.50 final_mean=7.43

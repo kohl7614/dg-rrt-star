@@ -1,0 +1,7 @@
+﻿
+opening=0.20: valid=24.6%  above=   0  inside=   0
+opening=0.26: valid=23.5%  above=   0  inside=   0
+opening=0.32: valid=25.5%  above=   0  inside=   0
+opening=0.40: valid=24.4%  above=   0  inside=   0
+
+

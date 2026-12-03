@@ -23,7 +23,9 @@ success rate as a prior-plus-refinement pipeline that needs 5.3 s. On eight publ
 MovingAI mazes the prior cuts first-solution iterations by 58–60% while leaving final
 cost unchanged (+0.4%). Finally, we identify the regime where priors do pay: scenes
 that the classical pipeline cannot solve at all, where an offline-built prior
-restores 100% success from 0–47%. We conclude that priors buy **reliability and
+restores 100% success from 0–47% — and we show this is not merely extra compute,
+since granting the classical pipeline the same amortised budget buys almost
+nothing (0→0, 3→3, 3→0 percentage points) while the prior reaches 100%. We conclude that priors buy **reliability and
 time-to-first-solution, not asymptotic optimality**, and that the bar any learned
 prior must clear is set by near-free classical pipelines.
 
@@ -179,13 +181,40 @@ quartile finishes at 4.84 rad versus 7.55 rad for the worst.
 on 0–47% of seeds and the cheap-prior arm on 0–10%; an offline prior built once per scene
 (1.6–57.3 s, annotated) restores 100% success in every scene.
 
-**4.6 Priors as insurance (Table 8).** Screening 27 scenes with the classical pipeline
+**4.6 Priors as insurance (Tables 8, 10).** Screening 27 scenes with the classical pipeline
 leaves six that are both hard (0–47% success) and solvable. There, an expensive offline
 prior (built once per scene, 2.2–57.3 s) raises success to **100% in every scene**, while
 final cost among successes is unchanged (13.38 vs 13.01). Amortised over 30 replans the
 premium is 0.07–1.91 s per query (mean 0.69 s). The cheap-prior arm is *worse* than the
 classical pipeline (8% vs 16%) because a single RRT-Connect run often produces no prior
 at all — the premise "a prior exists" fails first precisely in hard scenes.
+
+**Is the prior just more compute?** The obvious objection to the insurance result is that the
+prior is simply wall clock: give the classical pipeline the same time and it will catch up. We
+tested this directly by granting the classical pipeline the *same amortised per-query budget* as
+the prior arm — $\text{build}/30 + \text{refinement}$ — and letting it restart RRT-Connect as many
+times as fit (5–11 restarts of 1 500 iterations plus shortcutting).
+
+| scene | budget | classical ×5 | restarts | equal-budget retries | prior + refine |
+|---|---|---|---|---|---|
+| cluttered_b | 4.03 s | 3% | 10.9 | **3%** | **100%** |
+| cluttered_e | 3.57 s | 0% | 5.4 | **0%** | **100%** |
+| cluttered_g | 4.04 s | 47% | 6.5 | **57%** | **100%** |
+| cluttered_q | 4.69 s | 3% | 7.6 | **0%** | **100%** |
+| cluttered_u | 5.17 s | 0% | 7.2 | **0%** | **100%** |
+| cluttered_v | 4.45 s | 40% | 6.9 | **53%** | **100%** |
+
+Retries barely move the success rate in the genuinely hard scenes (0→0, 3→3, 3→0, 0→0) and help
+only where the scene is already moderately solvable (47→57, 40→53). The reason is mechanical: a
+restart re-runs the same failing search, and RRT-Connect's greedy bidirectional growth stalls at
+the same opening from the same side; a different seed changes the details of the stall, not the
+stall. A prior carries the topology of one *successful* search — which side to go around — and
+that is not something restarts can synthesise.
+
+The honest boundary: the budget is amortised over 30 replans. With a single query the classical
+pipeline does get the full 57 s and can find a solution itself — but that search *is* the prior
+build. A prior converts one expensive search into a cheap per-query policy; what it saves is not
+the first search but the second through the $N$-th.
 
 **4.7 Spending compute (Table 6).** Raising the refinement budget from 4 k to 12 k
 iterations buys −4% cost for 5.6× the wall clock, while the good-versus-poor prior gap
