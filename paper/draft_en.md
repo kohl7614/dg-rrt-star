@@ -349,9 +349,18 @@ argument for evaluation work of this kind.
 1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.0), but the
    7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on
    Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt.
-2. **Prior proxy.** We inject priors rather than reproduce NRRT\*/SIL-RRT\* end to end.
-   This makes the conclusions conservative (a proxy prior is usually stronger than a real
-   model) and means we do **not** claim that any specific published method fails.
+2. **Prior proxy, and why the reproduction is blocked.** We inject priors rather than reproduce
+   a published method end to end. Public code exists only for Neural Informed RRT\* [8]
+   (`tedhuang96/nirrt_star`, MIT); SIL-RRT\* [9] and Neural RRT\* [7] have no official release.
+   The NIRRT\* repository ships neither trained weights nor the evaluation data, and requires
+   PyTorch 2.0.1 on CUDA — three installation attempts on this CPU-only Windows machine failed on
+   download. Its baselines do run here (124 iterations to first solution on a test scene), so the
+   blocker is weights and compute, not integration. As a partial check we trained a small numpy
+   MLP prior (12 features, A\*-labelled) on the same maps: it reaches AUC 0.64–0.85 against the
+   geodesic prior's 0.72–0.90 and changes first-solution iterations by −29% to +21%, i.e. it sits
+   on the weak end of the quality-transfer curve rather than representing a trained CNN. This makes
+   our conclusions conservative but is **not** a reproduction, and we do not claim that any
+   specific published method fails.
 3. **BIT\* is a spot check.** Our BIT\* implementation matches the prior pipeline on a
    sparse scene (4.58 vs 4.54 rad) but fails on cluttered scenes and produced a 249 s
    outlier, so it is not used as a formal baseline.
