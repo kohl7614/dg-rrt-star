@@ -318,6 +318,32 @@ failed, and both failures are informative:**
 Pooled success gain over the forward set is **+12.5 pp** (CI [+8.3, +16.7], n = 240), but it is
 entirely carried by one scene; the median scene gains nothing.
 
+**4.10 Reproduction of a published learned method (Table 15).** The preceding sections use an
+injected prior proxy. To check that the conclusions transfer to a real learned method, we ran the
+public implementation of Neural Informed RRT\* [8] (MIT, `tedhuang96/nirrt_star`). That repository
+implements the U-Net variant only for **Neural RRT\*** [7], not for the informed version, so we
+reproduced Neural RRT\*: we regenerated its 224×224 benchmark (240 train / 40 val / 60 test scenes,
+240 A\* reference paths), trained its ResNet-U-Net for 100 epochs on the RTX 5060 (17 s/epoch;
+validation path-IoU 0.19 — a weaker prior than the paper's 1 000-scene training), and evaluated
+30 test scenes with their own scripts.
+
+| planner | n | first solution (mean) | median | cost of first solution | final cost |
+|---|---|---|---|---|---|
+| RRT\* | 30 | 245 | 208 | 229.9 | 170.4 |
+| Informed RRT\* | 60 | 326 | 261 | 227.1 | 165.0 |
+| **Neural RRT\* + U-Net** | 30 | **206** | **110** | **201.7** | 169.9 |
+
+Paired against RRT\*: **first-solution iterations −21.5%** (p = 0.0006), **cost of the first
+solution −11.4%** (p < 0.0001), and **final cost −0.4%** (p = 0.66). All three planners were
+recorded over a similar budget (median 5 111–5 262 iterations), so the final-cost comparison is
+budget-matched.
+
+This is the paper's thesis in a published method's own code: a learned prior buys **time to the
+first solution and the quality of that first solution**, not the quality of the converged path.
+The −21.5% is also consistent with the −13% to −17% our 2D proxies produced, and far below the
+−58% to −60% the oracle corridor achieves on the public MovingAI mazes — as it must be, since the
+prior here is a trained model rather than near-optimal information.
+
 ## 5 Discussion: Where Priors Pay
 
 The results combine into a single boundary condition. A prior pays when the classical
@@ -349,21 +375,13 @@ argument for evaluation work of this kind.
 1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.0), but the
    7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on
    Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt.
-2. **Prior proxy, and why the reproduction is blocked.** We inject priors rather than reproduce
-   a published method end to end. Public code exists only for Neural Informed RRT\* [8]
-   (`tedhuang96/nirrt_star`, MIT); SIL-RRT\* [9] and Neural RRT\* [7] have no official release.
-   The NIRRT\* repository ships neither trained weights nor its evaluation data. We regenerated
-   its dataset (240/40/60 scenes, 224x224, 240 A\* reference paths) and ran its Informed RRT\*
-   baseline on this machine (5 350 iterations to first solution on average, n = 14) — so the
-   pipeline is verified up to the training step. Training needs a CUDA build of PyTorch for the
-   installed RTX 5060 (Blackwell, sm_120): the repository pins 2.0.1, which predates that
-   architecture, and four attempts to fetch the cu128 wheel (2.5 GB) failed on download. The
-   blocker is therefore a 2.5 GB wheel, not integration or methodology. As a partial check we trained a small numpy
-   MLP prior (12 features, A\*-labelled) on the same maps: it reaches AUC 0.64–0.85 against the
-   geodesic prior's 0.72–0.90 and changes first-solution iterations by −29% to +21%, i.e. it sits
-   on the weak end of the quality-transfer curve rather than representing a trained CNN. This makes
-   our conclusions conservative but is **not** a reproduction, and we do not claim that any
-   specific published method fails.
+2. **Prior proxy and one reproduction.** Most experiments inject priors rather than run a
+   published method; §4.10 closes that gap for Neural RRT\* [7] using the authors' own code, but
+   the reproduction is at reduced scale (240 training scenes, 30 test scenes, one training run) and
+   its U-Net is weaker than theirs (validation path-IoU 0.19). SIL-RRT\* [9] has no public
+   implementation. We therefore do not claim that any specific published method fails — only that
+   the *measured* benefit of a learned prior, in the one method we could run, has the same shape as
+   our proxies.
 3. **BIT\* is a spot check.** Our BIT\* implementation matches the prior pipeline on a
    sparse scene (4.58 vs 4.54 rad) but fails on cluttered scenes and produced a 249 s
    outlier, so it is not used as a formal baseline.

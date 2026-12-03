@@ -344,6 +344,26 @@ def table_forward():
                       "先验构建 (s)"], body))
 
 
+def table_reproduction():
+    path = os.path.join(R2, "nirrt_reproduction.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    rows, tests = d["per_method"], d["tests"]
+    body = [[r["name"], r["n"], f"{r['first_iter']:.0f}",
+             f"{r['median_first_iter']:.0f}", f"{r['initial_cost']:.1f}",
+             f"{r['final_cost']:.1f}"] for r in rows]
+    head = md_table(["规划器", "n", "首解迭代（均值）", "中位", "首解代价", "最终代价"], body)
+    if tests:
+        head += "\n\n配对比较（Neural RRT\\* vs RRT\\*）：\n\n"
+        head += md_table(["指标", "变化", "95% CI", "p"],
+                         [[t["label"], f"{t['pct']:+.1f}%",
+                           f"[{t['lo']:+.1f}, {t['hi']:+.1f}]%",
+                           f"{t['p']:.4f}"] for t in tests])
+    return ("表 15  复现已发表学习方法：Neural RRT\\*（作者 U-Net 流水线）vs RRT\\*",
+            os.path.join("research/results", "nirrt_reproduction.json"), head)
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -376,7 +396,8 @@ def main():
            table_7d_classical, table_7d_prior_ablation,
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
-           table_metric_dependence, table_forward, table_movingai]
+           table_metric_dependence, table_forward, table_reproduction,
+           table_movingai]
     for fn in fns:
         res = fn()
         if res is None:
