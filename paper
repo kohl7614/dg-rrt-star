@@ -1,127 +1,260 @@
-# 论文用表（自动生成，勿手改）
+"""Build every table for the evaluation paper straight from the raw run records.
 
-所有数字由 `paper/build_tables.py` 从逐次运行记录重新计算。
+Each table states its source file, so a reader (or a reviewer) can trace every
+number back to a per-run record.  Run from the workspace root:
 
+    python paper/build_tables.py
+"""
 
-## 表 1  2D 先验对比（100×100，p=0.3，每格 50 次）
+from __future__ import annotations
 
-来源：`research/results\study_a.json`
+import json
+import os
+from collections import defaultdict
 
-| 地图 | 先验 | 成功率 | 路径代价 | 首解迭代 |
-|---|---|---|---|---|
-| narrow_passage | RRT* | 90% | 173.94 ± 1.95 | 1231 |
-| narrow_passage | Informed RRT* | 90% | 173.90 ± 2.00 | 1231 |
-| narrow_passage | Guided-oracle σ=3 | 94% | 173.22 ± 1.25 | 1108 |
-| narrow_passage | Guided-oracle σ=1 | 76% | 173.09 ± 2.99 | 1365 |
-| narrow_passage | Guided-corridor | 96% | 174.06 ± 1.72 | 1051 |
-| narrow_passage | Guided-random | 90% | 174.64 ± 2.36 | 1205 |
-| narrow_passage | Guided-flat | 90% | 174.81 ± 1.77 | 1276 |
-| narrow_passage | Guided-oracle σ=1 (no ellipse) | 76% | 173.09 ± 2.99 | 1365 |
-| maze | RRT* | 98% | 196.37 ± 4.94 | 1369 |
-| maze | Informed RRT* | 98% | 196.06 ± 4.94 | 1369 |
-| maze | Guided-oracle σ=3 | 100% | 193.41 ± 3.13 | 956 |
-| maze | Guided-oracle σ=1 | 100% | 189.99 ± 2.71 | 946 |
-| maze | Guided-corridor | 100% | 194.80 ± 3.64 | 1088 |
-| maze | Guided-random | 88% | 197.48 ± 3.95 | 1363 |
-| maze | Guided-flat | 86% | 196.89 ± 3.79 | 1293 |
-| maze | Guided-oracle σ=1 (no ellipse) | 100% | 189.99 ± 2.71 | 946 |
-| extreme_narrow | RRT* | 98% | 168.64 ± 0.32 | 634 |
-| extreme_narrow | Informed RRT* | 98% | 168.13 ± 0.30 | 634 |
-| extreme_narrow | Guided-oracle σ=3 | 100% | 168.35 ± 0.31 | 627 |
-| extreme_narrow | Guided-oracle σ=1 | 100% | 168.22 ± 0.36 | 656 |
-| extreme_narrow | Guided-corridor | 100% | 168.49 ± 0.28 | 660 |
-| extreme_narrow | Guided-random | 100% | 168.52 ± 0.35 | 650 |
-| extreme_narrow | Guided-flat | 100% | 168.48 ± 0.25 | 676 |
-| extreme_narrow | Guided-oracle σ=1 (no ellipse) | 100% | 168.22 ± 0.36 | 656 |
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R2 = os.path.join(ROOT, "research", "results")
+R7 = os.path.join(ROOT, "research7d", "results7d")
+OUT = os.path.join(ROOT, "paper", "tables.md")
 
 
-## 表 2  2D 机制对比：先验当采样分布 vs 当初始解（每格 30 次）
-
-来源：`research/results\study_f.json`
-
-| 方法 | 成功率 | 最终代价 | 提案代价 |
-|---|---|---|---|
-| informed | 96% | 179.34 ± 12.08 | — |
-| guided | 92% | 177.67 ± 10.03 | — |
-| adaptive | 91% | 178.05 ± 10.64 | — |
-| warm:1 | 100% | 175.21 ± 7.06 | 175.72 |
-| warm:1.1 | 100% | 178.15 ± 12.41 | 188.73 |
-| warm:1.25 | 100% | 175.96 ± 8.20 | 208.09 |
-| warm:1.45 | 97% | 175.08 ± 6.98 | 229.69 |
-| tube:1 | 100% | 173.20 ± 6.28 | 175.72 |
-| tube:1.1 | 100% | 173.03 ± 7.10 | 188.73 |
-| tube:1.25 | 100% | 173.37 ± 7.17 | 208.09 |
-| tube:1.45 | 100% | 173.16 ± 7.24 | 229.69 |
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
-## 表 3  7-DOF 主结果（KUKA iiwa，自碰撞开，6 场景 × 30 次，按家族汇总）
-
-来源：`research7d/results7d\baselines_v3.json`
-
-| 家族 | 规划器 | 成功率 | 短化后代价 | 规划时间 (s) |
-|---|---|---|---|---|
-| cluttered | rrt_connect | 50% | 6.50 | 0.21 |
-| cluttered | rrt_star | 12% | 8.51 | 1.82 |
-| cluttered | informed | 12% | 8.64 | 1.91 |
-| cluttered | warm | 53% | 7.20 | 2.62 |
-| cluttered | tube | 53% | 6.70 | 3.79 |
-| sparse | rrt_connect | 100% | 5.39 | 0.02 |
-| sparse | rrt_star | 77% | 5.76 | 3.58 |
-| sparse | informed | 77% | 5.77 | 4.58 |
-| sparse | warm | 100% | 5.20 | 3.63 |
-| sparse | tube | 100% | 4.91 | 4.44 |
-| wall | rrt_connect | 100% | 8.23 | 0.14 |
-| wall | rrt_star | 22% | 6.57 | 3.45 |
-| wall | informed | 22% | 6.59 | 3.69 |
-| wall | warm | 100% | 7.89 | 3.63 |
-| wall | tube | 100% | 7.05 | 4.53 |
+def agg(rows, keys):
+    """Mean/std/success over a group of runs; `keys` selects the cost field."""
+    ok = [r for r in rows if r.get("success")]
+    cost = [r[keys] for r in ok if r.get(keys) is not None]
+    return {
+        "n": len(rows),
+        "succ": len(ok) / len(rows) if rows else float("nan"),
+        "cost": float(np.mean(cost)) if cost else float("nan"),
+        "std": float(np.std(cost)) if cost else float("nan"),
+    }
 
 
-## 表 4  最强非学习基线对比（6 场景 × 30 次）
-
-来源：`research7d/results7d\classical_baseline.json`
-
-| 方案 | 成功率 | 短化后代价 | 时间 (s) |
-|---|---|---|---|
-| classical_light | 83% | 6.75 | 0.17 |
-| classical_heavy | 84% | 6.28 | 0.74 |
-| informed | 37% | 6.21 | 4.14 |
-| tube | 84% | 6.13 | 5.33 |
+def md_table(header, rows):
+    out = ["| " + " | ".join(header) + " |",
+           "|" + "---|" * len(header)]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
 
 
-## 表 5  先验来源消融（6 场景 × 30 次）
-
-来源：`research7d/results7d\prior_ablation.json`
-
-| 变体 | 成功率 | 短化后代价 | 先验/最终 代价比（中位） |
-|---|---|---|---|
-| informed | 37% | 6.19 | — |
-| tube_own | 84% | 6.13 | 1.86 |
-| tube_other | 84% | 6.13 | 1.86 |
-| tube_weak | 84% | 6.13 | 1.80 |
-| tube_straight | 84% | 6.13 | 1.86 |
-
-
-## 表 6  预算分配：便宜先验+4k / +12k / 好先验+4k（6 场景 × 30 次）
-
-来源：`research7d/results7d\equal_time.json`
-
-| 方案 | 成功率 | 短化后代价 | 精修耗时 (s) | 先验构建 (s) |
-|---|---|---|---|---|
-| cheap+4k | 84% | 6.13 | 13.6 | 0.0 |
-| cheap+12k | 84% | 5.90 | 76.9 | 0.0 |
-| ref+4k | 100% | 7.37 | 11.3 | 49.6 |
+def table_2d_priors():
+    rows = load(os.path.join(R2, "study_a.json"))
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["label"], r["map"])].append(r)
+    labels = list(dict.fromkeys(r["label"] for r in rows))
+    maps = ["narrow_passage", "maze", "extreme_narrow"]
+    body = []
+    for m in maps:
+        for lb in labels:
+            a = agg(by[(lb, m)], "cost")
+            first = [r["first_iter"] for r in by[(lb, m)] if r.get("success")
+                     and r.get("first_iter")]
+            body.append([m, lb, f"{a['succ']:.0%}",
+                         f"{a['cost']:.2f} ± {a['std']:.2f}",
+                         f"{np.mean(first):.0f}" if first else "—"])
+    return ("表 1  2D 先验对比（100×100，p=0.3，每格 50 次）",
+            os.path.join("research/results", "study_a.json"),
+            md_table(["地图", "先验", "成功率", "路径代价", "首解迭代"], body))
 
 
-## 表 7  先验质量传递（tube_own 的成功运行）
+def table_2d_mechanisms():
+    rows = load(os.path.join(R2, "study_f.json"))
+    by = defaultdict(list)
+    for r in rows:
+        by[r["label"]].append(r)
+    labels = list(dict.fromkeys(r["label"] for r in rows))
+    body = []
+    for lb in labels:
+        a = agg(by[lb], "cost")
+        pcs = [r["proposal_cost"] for r in by[lb] if r.get("proposal_cost")]
+        body.append([lb, f"{a['succ']:.0%}", f"{a['cost']:.2f} ± {a['std']:.2f}",
+                     f"{np.mean(pcs):.2f}" if pcs else "—"])
+    return ("表 2  2D 机制对比：先验当采样分布 vs 当初始解（每格 30 次）",
+            os.path.join("research/results", "study_f.json"),
+            md_table(["方法", "成功率", "最终代价", "提案代价"], body))
 
-来源：`research7d/results7d\prior_ablation.json`
 
-n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈ 0.233 × 先验 + 3.27
+def table_7d_planners():
+    rows = load(os.path.join(R7, "baselines_v3.json"))
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["planner"], r["family"])].append(r)
+    planners = ["rrt_connect", "rrt_star", "informed", "warm", "tube"]
+    fams = sorted({r["family"] for r in rows})
+    body = []
+    for f in fams:
+        for p in planners:
+            rs = by.get((p, f), [])
+            if not rs:
+                continue
+            a = agg(rs, "cost_short")
+            t = np.mean([r["plan_ms"] for r in rs if r.get("plan_ms")]) / 1000
+            body.append([f, p, f"{a['succ']:.0%}", f"{a['cost']:.2f}", f"{t:.2f}"])
+    return ("表 3  7-DOF 主结果（KUKA iiwa，自碰撞开，6 场景 × 30 次，按家族汇总）",
+            os.path.join("research7d/results7d", "baselines_v3.json"),
+            md_table(["家族", "规划器", "成功率", "短化后代价", "规划时间 (s)"], body))
 
-| 先验分位 | n | 先验代价 | 最终代价 |
-|---|---|---|---|
-| 最好 25% | 38 | 6.48 | 4.84 |
-| 第二 | 38 | 9.69 | 5.61 |
-| 第三 | 38 | 13.67 | 6.53 |
-| 最差 25% | 38 | 19.26 | 7.55 |
+
+def table_7d_classical():
+    rows = load(os.path.join(R7, "classical_baseline.json"))
+    by = defaultdict(list)
+    for r in rows:
+        by[r["arm"]].append(r)
+    body = []
+    for a_ in ("classical_light", "classical_heavy", "informed", "tube"):
+        a = agg(by[a_], "cost_short")
+        t = np.mean([r["ms"] for r in by[a_] if r.get("ms")]) / 1000
+        body.append([a_, f"{a['succ']:.0%}", f"{a['cost']:.2f}", f"{t:.2f}"])
+    return ("表 4  最强非学习基线对比（6 场景 × 30 次）",
+            os.path.join("research7d/results7d", "classical_baseline.json"),
+            md_table(["方案", "成功率", "短化后代价", "时间 (s)"], body))
+
+
+def table_7d_prior_ablation():
+    rows = load(os.path.join(R7, "prior_ablation.json"))
+    by = defaultdict(list)
+    for r in rows:
+        by[r["variant"]].append(r)
+    body = []
+    for v in ("informed", "tube_own", "tube_other", "tube_weak", "tube_straight"):
+        rs = by.get(v, [])
+        if not rs:
+            continue
+        a = agg(rs, "cost_short")
+        ratios = [r["prior_ratio"] for r in rs
+                  if r.get("prior_ratio") and np.isfinite(r["prior_ratio"])]
+        body.append([v, f"{a['succ']:.0%}", f"{a['cost']:.2f}",
+                     f"{np.median(ratios):.2f}" if ratios else "—"])
+    return ("表 5  先验来源消融（6 场景 × 30 次）",
+            os.path.join("research7d/results7d", "prior_ablation.json"),
+            md_table(["变体", "成功率", "短化后代价", "先验/最终 代价比（中位）"], body))
+
+
+def table_7d_equal_time():
+    rows = load(os.path.join(R7, "equal_time.json"))
+    by = defaultdict(list)
+    for r in rows:
+        by[r["arm"]].append(r)
+    body = []
+    for arm in ("cheap+4k", "cheap+12k", "ref+4k"):
+        rs = by[arm]
+        a = agg(rs, "cost_short")
+        refine = np.mean([r["refine_ms"] for r in rs if r.get("refine_ms")]) / 1000
+        build = np.mean([r["build_ms"] for r in rs if r.get("build_ms") is not None]) / 1000
+        body.append([arm, f"{a['succ']:.0%}", f"{a['cost']:.2f}",
+                     f"{refine:.1f}", f"{build:.1f}"])
+    return ("表 6  预算分配：便宜先验+4k / +12k / 好先验+4k（6 场景 × 30 次）",
+            os.path.join("research7d/results7d", "equal_time.json"),
+            md_table(["方案", "成功率", "短化后代价", "精修耗时 (s)", "先验构建 (s)"], body))
+
+
+def table_quality_transfer():
+    rows = load(os.path.join(R7, "prior_ablation.json"))
+    ok = [r for r in rows if r["variant"] == "tube_own" and r["success"]
+          and r.get("prior_cost") and r.get("cost_short")]
+    pc = np.array([r["prior_cost"] for r in ok])
+    fc = np.array([r["cost_short"] for r in ok])
+    from scipy.stats import pearsonr, spearmanr
+    rp, rpp = pearsonr(pc, fc)
+    rs_, _ = spearmanr(pc, fc)
+    slope, icpt = np.polyfit(pc, fc, 1)
+    q = np.quantile(pc, [0.25, 0.5, 0.75])
+    body = []
+    for lo, hi, lab in ((0, q[0], "最好 25%"), (q[0], q[1], "第二"),
+                        (q[1], q[2], "第三"), (q[2], 1e9, "最差 25%")):
+        m = (pc >= lo) & (pc < hi)
+        body.append([lab, int(m.sum()), f"{pc[m].mean():.2f}", f"{fc[m].mean():.2f}"])
+    note = (f"n={len(ok)}；Pearson r={rp:+.3f} (p={rpp:.1e})；Spearman={rs_:+.3f}；"
+            f"线性拟合 最终 ≈ {slope:.3f} × 先验 + {icpt:.2f}")
+    return ("表 7  先验质量传递（tube_own 的成功运行）",
+            os.path.join("research7d/results7d", "prior_ablation.json"),
+            note + "\n\n" + md_table(["先验分位", "n", "先验代价", "最终代价"], body))
+
+
+def table_insurance():
+    path = os.path.join(R7, "insurance_suite.json")
+    if not os.path.exists(path):
+        path = os.path.join(R7, "insurance.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    priors, rows = d["priors"], d["runs"]
+    # drop scenes where no prior could be built: an unsolvable scene cannot be
+    # part of an "insurance" comparison
+    scenes = sorted({r["scenario"] for r in rows
+                     if (priors.get(r["scenario"], {}) or {}).get("cost")})
+    body = []
+    for sc in scenes:
+        sub = [r for r in rows if r["scenario"] == sc]
+        p = priors.get(sc, {})
+        body.append(["（先验）", sc, "-",
+                     f"{p['cost']:.2f}" if p.get("cost") else "-",
+                     f"{(p.get('build_ms') or 0)/1000:.1f}"])
+        for arm, lab in (("classical", "经典管线"), ("cheap", "便宜先验+精修"),
+                         ("exp", "昂贵先验+精修")):
+            ok = [r[arm] for r in sub if r[arm]["success"]]
+            cost = float(np.mean([r["cost"] for r in ok])) if ok else float("nan")
+            t = float(np.mean([r[arm]["ms"] for r in sub])) / 1000
+            body.append([lab, sc, f"{len(ok)/len(sub):.0%}",
+                         f"{cost:.2f}" if ok else "-", f"{t:.2f}"])
+    return ("表 8  硬场景上的【保险】实验（经典管线失败的场景）",
+            os.path.join("research7d/results7d", os.path.basename(path)),
+            md_table(["方法", "场景", "成功率", "代价", "时间 (s)"], body))
+
+
+def table_movingai():
+    path = os.path.join(R2, "movingai_runs.json")
+    if not os.path.exists(path):
+        return None
+    rows = load(path)
+    methods = ("rrt", "informed", "oracle", "corridor", "random")
+    labels = {"rrt": "RRT*", "informed": "Informed RRT*",
+              "oracle": "oracle 先验", "corridor": "corridor 先验",
+              "random": "random 先验（对照）"}
+    body = []
+    for m in methods:
+        rs = [r for r in rows if r["method"] == m]
+        ok = [r for r in rs if r["success"]]
+        cost = [r["cost"] for r in ok]
+        first = [r["first_iter"] for r in ok if r.get("first_iter")]
+        states = [r["edge_checks"] for r in rs]
+        body.append([labels[m], f"{len(ok)/len(rs):.0%}",
+                     f"{np.mean(cost):.2f}" if cost else "-",
+                     f"{np.mean(first):.0f}" if first else "-",
+                     f"{np.mean(states):.0f}"])
+    return ("表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）",
+            os.path.join("research/results", "movingai_runs.json"),
+            md_table(["方法", "成功率", "最终代价", "首解迭代", "碰撞检测"], body))
+
+
+def main():
+    parts = ["# 论文用表（自动生成，勿手改）\n",
+             "所有数字由 `paper/build_tables.py` 从逐次运行记录重新计算。\n"]
+    fns = [table_2d_priors, table_2d_mechanisms, table_7d_planners,
+           table_7d_classical, table_7d_prior_ablation,
+           table_7d_equal_time, table_quality_transfer, table_insurance,
+           table_movingai]
+    for fn in fns:
+        res = fn()
+        if res is None:
+            continue
+        title, src, table = res
+        parts.append(f"\n## {title}\n\n来源：`{src}`\n\n{table}\n")
+    txt = "\n".join(parts)
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(txt)
+    print(txt)
+    print(f"\nwritten -> {OUT}")
+
+
+if __name__ == "__main__":
+    main()
