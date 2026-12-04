@@ -251,6 +251,18 @@ n=152；Pearson r=+0.719 (p=2.0e-25)；Spearman=+0.806；线性拟合 最终 ≈
 | 首解迭代（对 Informed） | -25.9% | [-54.6, +18.4]% | 0.0002 |
 
 
+## 表 16  最强渐近最优基线：热启动 BIT* 对比先验+tube（6 场景 × 20 种子）
+
+来源：`research7d/results7d\bitstar_baseline.json`
+
+paired n = 100: BIT* is +11.6% versus prior+tube (6.63 vs 5.94), equal wall clock 5 s.
+
+| 方法 | 成功率 | 代价 | 时间 (s) |
+|---|---|---|---|
+| BIT* (warm-started) | 100% | 6.63 | 4.93 |
+| prior + tube | 100% | 5.94 | 5.26 |
+
+
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
 
 来源：`research/results\movingai_runs.json`

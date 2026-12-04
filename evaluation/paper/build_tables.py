@@ -364,6 +364,31 @@ def table_reproduction():
             os.path.join("research/results", "nirrt_reproduction.json"), head)
 
 
+def table_bitstar():
+    path = os.path.join(R7, "bitstar_baseline.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    rows = [r for r in d["runs"] if r.get("prior")]
+    body = []
+    for arm, label in (("bitstar", "BIT* (warm-started)"), ("tube", "prior + tube")):
+        cells = [r[arm] for r in rows]
+        ok = [c for c in cells if c["success"] and c.get("cost")]
+        t = [c["ms"] for c in cells if c.get("ms")]
+        body.append([label, f"{len(ok)/len(cells):.0%}",
+                     f"{np.mean([c['cost'] for c in ok]):.2f}",
+                     f"{np.mean(t)/1000:.2f}"])
+    paired = [(r["bitstar"]["cost"], r["tube"]["cost"]) for r in rows
+              if r["bitstar"]["success"] and r["tube"]["success"]]
+    b = np.array([a for a, _ in paired]); t = np.array([x for _, x in paired])
+    note = (f"paired n = {len(paired)}: BIT* is "
+            f"{(b.mean()-t.mean())/t.mean()*100:+.1f}% versus prior+tube "
+            f"({b.mean():.2f} vs {t.mean():.2f}), equal wall clock {d['budget_s']:.0f} s.")
+    return ("表 16  最强渐近最优基线：热启动 BIT* 对比先验+tube（6 场景 × 20 种子）",
+            os.path.join("research7d/results7d", "bitstar_baseline.json"),
+            note + "\n\n" + md_table(["方法", "成功率", "代价", "时间 (s)"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -397,7 +422,7 @@ def main():
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
            table_metric_dependence, table_forward, table_reproduction,
-           table_movingai]
+           table_bitstar, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:

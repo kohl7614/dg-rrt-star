@@ -36,6 +36,7 @@ TABLE_CAPTIONS = {
     "budget": ("10", "Spending the insurance premium on retries instead of on a prior."),
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
+    "checks": ("16", "The strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube."),
     "first solution (mean)": ("15", "Reproduction of a published learned method: Neural RRT* versus RRT* on the authors' benchmark."),
 }
 
@@ -105,29 +106,68 @@ def parse_table(lines, start):
     return rows, i
 
 
-def table_latex(rows):
+def table_latex(rows, num=None, caption=None, as_float=True):
     header = rows[0]
     body = rows[1:]
     ncol = len(header)
-    key = None
-    for k in TABLE_CAPTIONS:
-        if any(k in h.lower() for h in header):
-            key = k
-            break
-    num, caption = TABLE_CAPTIONS.get(key, ("?", "Results."))
+    if num is None:
+        key = None
+        for k in TABLE_CAPTIONS:
+            if any(k in h.lower() for h in header):
+                key = k
+                break
+        num, caption = TABLE_CAPTIONS.get(key, ("?", "Results."))
 
+    caption = inline(caption) if caption else caption
     spec = "l" + "r" * (ncol - 1)
-    wide = ncol >= 5
+    wide = ncol >= 5 and as_float
     env = "table*" if wide else "table"
-    out = [f"\\begin{{{env}}}[t]", "\\centering", "\\footnotesize",
-           f"\\caption{{Table {num}. {caption}}}",
-           f"\\label{{tab:{num}}}", f"\\begin{{tabular}}{{{spec}}}", "\\toprule",
-           " & ".join(inline(c) for c in header) + " \\\\", "\\midrule"]
+    if as_float:
+        out = [f"\\begin{{{env}}}[t]", "\\centering", "\\footnotesize",
+               f"\\caption{{Table {num}. {caption}}}",
+               f"\\label{{tab:{num}}}", f"\\begin{{tabular}}{{{spec}}}", "\\toprule",
+               " & ".join(inline(c) for c in header) + " \\\\", "\\midrule"]
+    else:
+        out = ["\\begin{center}", "\\footnotesize",
+               f"\\captionof{{table}}{{Table {num}. {caption}}}",
+               f"\\label{{tab:{num}}}", f"\\begin{{tabular}}{{{spec}}}", "\\toprule",
+               " & ".join(inline(c) for c in header) + " \\\\", "\\midrule"]
     for r in body:
         r = r + [""] * (ncol - len(r))
         out.append(" & ".join(inline(c) for c in r[:ncol]) + " \\\\")
-    out += ["\\bottomrule", "\\end{tabular}", f"\\end{{{env}}}"]
+    if as_float:
+        out += ["\\bottomrule", "\\end{tabular}", f"\\end{{{env}}}"]
+    else:
+        out += ["\\bottomrule", "\\end{tabular}", "\\end{center}", "\\vspace{2mm}"]
     return "\n".join(out)
+
+
+
+def parse_tables_en(text):
+    """Split tables_en.md into [{num, caption, rows}] blocks."""
+    import re as _re
+    blocks, cur = [], None
+    for ln in text.split("\n"):
+        m = _re.match(r"^## Table (\d+)\.\s*(.*)$", ln)
+        if m:
+            cur = {"num": int(m.group(1)), "caption": m.group(2).strip(), "rows": []}
+            blocks.append(cur)
+            continue
+        if cur is None:
+            continue
+        if ln.startswith("|"):
+            cur["rows"].append([c.strip() for c in ln.strip().strip("|").split("|")])
+        elif ln.startswith("source:"):
+            continue
+    out = []
+    for b in blocks:
+        rows = b["rows"]
+        if len(rows) >= 2 and re.match(r"^[-: ]+$", rows[1][0] if rows[1] else ""):
+            rows = [rows[0]] + rows[2:]
+        if len(rows) >= 2:
+            b["rows"] = rows
+            out.append(b)
+    return out
 
 
 def main():
@@ -311,6 +351,24 @@ def main():
         buf.append(ln)
         i += 1
     flush()
+
+    # ---- Appendix C: every table the main text does not inline -----------
+    inline_nums = {int(v[0]) for v in TABLE_CAPTIONS.values()} | {16}
+    ten = os.path.join(HERE, "tables_en.md")
+    if os.path.exists(ten):
+        blocks = parse_tables_en(open(ten, encoding="utf-8").read())
+        extra = [b for b in blocks if b["num"] not in inline_nums]
+        if extra:
+            body_tex = "\n\n".join(body)
+            extra_tex = ["\n\n\\section*{Appendix C: Full result tables}"]
+            extra_tex.append("\\noindent\\emph{Every table in the study; tables "
+                             "already inlined in the results section are not repeated. "
+                             "Numbers are recomputed from the per-run records.}")
+            for b in extra:
+                extra_tex.append(table_latex(b["rows"], num=b["num"],
+                                             caption=b["caption"], as_float=False))
+            body_tex += "\n\n".join(extra_tex)
+            body = [body_tex]
 
     # ------------------------------------------------------------ assemble
     tex = r"""\documentclass[conference]{IEEEtran}
