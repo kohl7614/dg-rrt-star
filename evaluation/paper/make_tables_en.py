@@ -37,11 +37,21 @@ CAPTIONS = {
     19: "Query difficulty at two densities: 30 random queries per level",
     18: "How many rounds to run: round 1 against a random round and the best round (11 rounds x 20 seeds)",
     17: "SIL-RRT* self-imitation: performance after each round on the same held-out queries",
+    21: "The decisive control: the strong baseline's own path gets the same refinement",
+    22: "Every test in the paper, with family-wise correction and a TOST equivalence verdict (SESOI = 5%)",
     20: "Learned prior versus restarting: paired comparison on identical queries (40 queries per cell)",
     16: "Strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube (6 scenes x 20 seeds)",
 }
 
 CELLS = {
+    "等价": "equivalent",
+    "p (BH)": "p (BH)",
+    "差异": "difference",
+    "比较": "comparison",
+    "族": "family",
+    "精修时间 (s)": "refinement (s)",
+    "代价 (rad)": "cost (rad)",
+    "臂": "arm",
     "p (Holm)": "p (Holm)",
     "Discordant": "discordant",
     "Δ (pp)": "Δ (pp)",

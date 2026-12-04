@@ -320,6 +320,46 @@ Both arms get up to five restarts at the same per-run budget; the discordant col
 | 500 | extreme narrow | 60% | 62% | +3 | 4/3 | 1.000 | 1.000 |
 
 
+## 表 21  决定性对照：把强基线自己的路径做同样的精修
+
+来源：`research7d/results7d\refine_classical.json`
+
+n = 150 jointly successful pairs; all three paths are shortened. The third row uses no prior at all.
+
+| 臂 | 代价 (rad) | 精修时间 (s) |
+|---|---|---|
+| classical_heavy (5 restarts + shortcut) | 6.21 | -- |
+| prior + tube refinement | 6.01 | -- |
+| **refined classical path** | 5.67 | 4.95 |
+
+
+## 表 22  全文所有检验的统一清单（族内 BH-FDR，SESOI = 5%）
+
+来源：`paper/stats_unified.json`
+
+Every row is recomputed from the per-run records; Benjamini-Hochberg within each family, Holm for the primary family. The last column is the TOST equivalence verdict.
+
+| 族 | 比较 | n | 差异 | p | p (BH) | 等价 |
+|---|---|---|---|---|---|---|
+| primary | prior+tube vs classical_heavy (cost) | 150 | -3.2% | 0.0505 | 0.0505 | no |
+| primary | refined classical vs prior+tube (cost) | 150 | -5.7% | 0.0000 | 0.0000 | no |
+| primary | refined classical vs classical_heavy (cost) | 150 | -8.7% | 0.0000 | 0.0000 | no |
+| metrics | tube vs classical_heavy: length | 50 | -1.7% | 0.4724 | 0.6298 | no |
+| metrics | tube vs classical_heavy: smooth | 50 | -0.5% | 0.4548 | 0.6298 | no |
+| metrics | tube vs classical_heavy: duration | 50 | +0.1% | 0.8245 | 0.8245 | yes |
+| metrics | tube vs classical_heavy: clearance | 50 | -10.5% | 0.1452 | 0.5808 | no |
+| baselines | BIT* vs prior+tube (cost) | 100 | +11.6% | 0.0000 | 0.0000 | no |
+| 2d_success | learned vs uniform success, extreme_narrow, 200 iters | 40 | +20.0% | 0.6250 | 0.9375 | -- |
+| 2d_success | learned vs uniform success, maze, 200 iters | 40 | +23.5% | 0.1250 | 0.3750 | -- |
+| 2d_success | learned vs uniform success, narrow_passage, 200 iters | 40 | +0.0% | 1.0000 | 1.0000 | -- |
+| 2d_success | learned vs uniform success, extreme_narrow, 300 iters | 40 | +11.8% | 0.6250 | 0.9375 | -- |
+| 2d_success | learned vs uniform success, maze, 300 iters | 40 | +35.0% | 0.0156 | 0.0703 | -- |
+| 2d_success | learned vs uniform success, narrow_passage, 300 iters | 40 | -7.7% | 0.2500 | 0.5625 | -- |
+| 2d_success | learned vs uniform success, extreme_narrow, 500 iters | 40 | +4.2% | 1.0000 | 1.0000 | -- |
+| 2d_success | learned vs uniform success, maze, 500 iters | 40 | +36.0% | 0.0039 | 0.0352 | -- |
+| 2d_success | learned vs uniform success, narrow_passage, 500 iters | 40 | -2.5% | 1.0000 | 1.0000 | -- |
+
+
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
 
 来源：`research/results\movingai_runs.json`

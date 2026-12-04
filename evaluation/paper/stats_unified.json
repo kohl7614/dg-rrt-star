@@ -1,0 +1,396 @@
+[
+  [
+    "primary",
+    "prior+tube vs classical_heavy (cost)",
+    {
+      "n": 150,
+      "mean_a": 6.006135464291904,
+      "mean_b": 6.206463579804195,
+      "diff": -0.20032811551229182,
+      "rel": -0.03227733683383861,
+      "ci": [
+        -0.3616685231482304,
+        -0.0372696856244758
+      ],
+      "ci90": [
+        -0.3364842134201689,
+        -0.06342931734831868
+      ],
+      "p": 0.05046755062945912,
+      "margin": 0.3103231789902098,
+      "equivalent": false,
+      "p_bh": 0.05046755062945912,
+      "p_holm": 0.05046755062945912
+    }
+  ],
+  [
+    "primary",
+    "refined classical vs prior+tube (cost)",
+    {
+      "n": 150,
+      "mean_a": 5.666408859376672,
+      "mean_b": 6.006135464291904,
+      "diff": -0.33972660491523266,
+      "rel": -0.056563260508358325,
+      "ci": [
+        -0.48970110889221896,
+        -0.20242838692165177
+      ],
+      "ci90": [
+        -0.46682508351352775,
+        -0.2218539698909202
+      ],
+      "p": 3.867783204545086e-06,
+      "margin": 0.3003067732145952,
+      "equivalent": false,
+      "p_bh": 5.801674806817629e-06,
+      "p_holm": 7.735566409090172e-06
+    }
+  ],
+  [
+    "primary",
+    "refined classical vs classical_heavy (cost)",
+    {
+      "n": 150,
+      "mean_a": 5.666408859376672,
+      "mean_b": 6.206463579804195,
+      "diff": -0.5400547204275246,
+      "rel": -0.08701488593034852,
+      "ci": [
+        -0.6626181508211865,
+        -0.4191741964444317
+      ],
+      "ci90": [
+        -0.6437136765993149,
+        -0.43915016603553186
+      ],
+      "p": 1.7881642616622685e-17,
+      "margin": 0.3103231789902098,
+      "equivalent": false,
+      "p_bh": 5.364492784986805e-17,
+      "p_holm": 5.364492784986805e-17
+    }
+  ],
+  [
+    "metrics",
+    "tube vs classical_heavy: length",
+    {
+      "n": 50,
+      "mean_a": 5.996521949904603,
+      "mean_b": 6.097991093124608,
+      "diff": -0.10146914322000454,
+      "rel": -0.01663976573111257,
+      "ci": [
+        -0.3821160423409729,
+        0.1734545579979089
+      ],
+      "ci90": [
+        -0.33748038826141835,
+        0.12988416310395126
+      ],
+      "p": 0.4723763440876976,
+      "margin": 0.3048995546562304,
+      "equivalent": false,
+      "p_bh": 0.6298351254502634
+    }
+  ],
+  [
+    "metrics",
+    "tube vs classical_heavy: smooth",
+    {
+      "n": 50,
+      "mean_a": 0.0002337289370064053,
+      "mean_b": 0.0002349516871604761,
+      "diff": -1.2227501540707366e-06,
+      "rel": -0.005204262071272453,
+      "ci": [
+        -6.351170717814221e-05,
+        6.365706822923967e-05
+      ],
+      "ci90": [
+        -5.2993233226225725e-05,
+        5.2815803756513496e-05
+      ],
+      "p": 0.4547879869752496,
+      "margin": 1.1747584358023805e-05,
+      "equivalent": false,
+      "p_bh": 0.6298351254502634
+    }
+  ],
+  [
+    "metrics",
+    "tube vs classical_heavy: duration",
+    {
+      "n": 50,
+      "mean_a": 0.3957845624853359,
+      "mean_b": 0.3953979470565223,
+      "diff": 0.00038661542881368805,
+      "rel": 0.000977788154166671,
+      "ci": [
+        -0.021476874071703123,
+        0.023055654230174163
+      ],
+      "ci90": [
+        -0.01787916410322426,
+        0.019172958235757646
+      ],
+      "p": 0.8245212263013565,
+      "margin": 0.019769897352826117,
+      "equivalent": true,
+      "p_bh": 0.8245212263013565
+    }
+  ],
+  [
+    "metrics",
+    "tube vs classical_heavy: clearance",
+    {
+      "n": 50,
+      "mean_a": 0.03468886727758421,
+      "mean_b": 0.038778537653363566,
+      "diff": -0.004089670375779358,
+      "rel": -0.10546221243143317,
+      "ci": [
+        -0.01324314347013778,
+        0.006170621237195869
+      ],
+      "ci90": [
+        -0.011819024095780463,
+        0.0042740461613457684
+      ],
+      "p": 0.1452056103473992,
+      "margin": 0.0019389268826681785,
+      "equivalent": false,
+      "p_bh": 0.5808224413895968
+    }
+  ],
+  [
+    "baselines",
+    "BIT* vs prior+tube (cost)",
+    {
+      "n": 100,
+      "mean_a": 6.6297475517690065,
+      "mean_b": 5.9403708720928705,
+      "diff": 0.6893766796761363,
+      "rel": 0.11604943437365886,
+      "ci": [
+        0.4476034039683368,
+        0.9434939567053913
+      ],
+      "ci90": [
+        0.4866204931255252,
+        0.9043771917438044
+      ],
+      "p": 7.821483403328368e-10,
+      "margin": 0.2970185436046435,
+      "equivalent": false,
+      "p_bh": 7.821483403328368e-10
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, extreme_narrow, 200 iters",
+    {
+      "n": 40,
+      "mean_a": 0.25,
+      "mean_b": 0.3,
+      "diff": 0.05,
+      "rel": 0.2,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 0.625,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 0.9375
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, maze, 200 iters",
+    {
+      "n": 40,
+      "mean_a": 0.425,
+      "mean_b": 0.525,
+      "diff": 0.1,
+      "rel": 0.23529411764705885,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 0.125,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 0.375
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, narrow_passage, 200 iters",
+    {
+      "n": 40,
+      "mean_a": 0.925,
+      "mean_b": 0.925,
+      "diff": 0.0,
+      "rel": 0.0,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 1.0,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 1.0
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, extreme_narrow, 300 iters",
+    {
+      "n": 40,
+      "mean_a": 0.425,
+      "mean_b": 0.475,
+      "diff": 0.05,
+      "rel": 0.11764705882352942,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 0.625,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 0.9375
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, maze, 300 iters",
+    {
+      "n": 40,
+      "mean_a": 0.5,
+      "mean_b": 0.675,
+      "diff": 0.175,
+      "rel": 0.35,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 0.015625,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 0.0703125
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, narrow_passage, 300 iters",
+    {
+      "n": 40,
+      "mean_a": 0.975,
+      "mean_b": 0.9,
+      "diff": -0.075,
+      "rel": -0.07692307692307693,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 0.25,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 0.5625
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, extreme_narrow, 500 iters",
+    {
+      "n": 40,
+      "mean_a": 0.6,
+      "mean_b": 0.625,
+      "diff": 0.025,
+      "rel": 0.04166666666666667,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 1.0,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 1.0
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, maze, 500 iters",
+    {
+      "n": 40,
+      "mean_a": 0.625,
+      "mean_b": 0.85,
+      "diff": 0.225,
+      "rel": 0.36,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 0.00390625,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 0.03515625
+    }
+  ],
+  [
+    "2d_success",
+    "learned vs uniform success, narrow_passage, 500 iters",
+    {
+      "n": 40,
+      "mean_a": 1.0,
+      "mean_b": 0.975,
+      "diff": -0.025,
+      "rel": -0.025,
+      "ci": [
+        NaN,
+        NaN
+      ],
+      "ci90": [
+        NaN,
+        NaN
+      ],
+      "p": 1.0,
+      "margin": NaN,
+      "equivalent": null,
+      "p_bh": 1.0
+    }
+  ]
+]

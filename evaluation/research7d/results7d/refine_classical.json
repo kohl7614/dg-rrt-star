@@ -1,0 +1,1446 @@
+{
+  "iters": 4000,
+  "tube": 1.2,
+  "rows": [
+    {
+      "scenario": "sparse_a",
+      "seed": 3,
+      "success": true,
+      "cost_classical": 4.585880407386135,
+      "cost_refined": 4.358493694295741,
+      "ms": 5108.177499991143
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 1,
+      "success": true,
+      "cost_classical": 4.666710159887026,
+      "cost_refined": 4.331368423820416,
+      "ms": 5251.556700008223
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 2,
+      "success": true,
+      "cost_classical": 4.633862467129752,
+      "cost_refined": 4.279034001194321,
+      "ms": 5474.956699996255
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 6,
+      "success": true,
+      "cost_classical": 4.849318752147118,
+      "cost_refined": 4.219697447779465,
+      "ms": 5482.654899999034
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 7,
+      "success": true,
+      "cost_classical": 5.218073471887464,
+      "cost_refined": 4.4362764164412205,
+      "ms": 5483.2932999997865
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 0,
+      "success": true,
+      "cost_classical": 5.362177373206501,
+      "cost_refined": 4.512882896162379,
+      "ms": 5636.935899994569
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 5,
+      "success": true,
+      "cost_classical": 4.621885222086745,
+      "cost_refined": 4.329677265545628,
+      "ms": 5589.267200004542
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 4,
+      "success": true,
+      "cost_classical": 4.585042453650503,
+      "cost_refined": 4.452157120598434,
+      "ms": 5675.387399998726
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 8,
+      "success": true,
+      "cost_classical": 5.404116893014942,
+      "cost_refined": 4.416521229902776,
+      "ms": 5345.332900003996
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 9,
+      "success": true,
+      "cost_classical": 4.865085298519564,
+      "cost_refined": 4.632780783723697,
+      "ms": 5267.447999998694
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 10,
+      "success": true,
+      "cost_classical": 5.059277499210064,
+      "cost_refined": 4.787612987657799,
+      "ms": 5292.769699997734
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 11,
+      "success": true,
+      "cost_classical": 4.939728499032847,
+      "cost_refined": 4.595871342782631,
+      "ms": 5325.732600002084
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 13,
+      "success": true,
+      "cost_classical": 4.506158559001431,
+      "cost_refined": 4.512623618478789,
+      "ms": 5295.583999992232
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 14,
+      "success": true,
+      "cost_classical": 4.671634648621535,
+      "cost_refined": 4.567283554570846,
+      "ms": 5346.218699996825
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 15,
+      "success": true,
+      "cost_classical": 5.1983788718743735,
+      "cost_refined": 4.7533095087675346,
+      "ms": 5537.6467000023695
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 12,
+      "success": true,
+      "cost_classical": 5.389277135685172,
+      "cost_refined": 4.694788486730238,
+      "ms": 5774.469099997077
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 16,
+      "success": true,
+      "cost_classical": 4.335379982851198,
+      "cost_refined": 4.335379982851198,
+      "ms": 5058.014499998535
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 17,
+      "success": true,
+      "cost_classical": 4.43129223477559,
+      "cost_refined": 4.323549954842993,
+      "ms": 5414.419199994882
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 19,
+      "success": true,
+      "cost_classical": 4.374601256274064,
+      "cost_refined": 4.305596422987744,
+      "ms": 5327.870499997516
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 18,
+      "success": true,
+      "cost_classical": 4.484464202519825,
+      "cost_refined": 4.789504796434116,
+      "ms": 5511.01230000495
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 20,
+      "success": true,
+      "cost_classical": 4.836551132752046,
+      "cost_refined": 4.273878001961528,
+      "ms": 5405.832899996312
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 21,
+      "success": true,
+      "cost_classical": 4.448537641526819,
+      "cost_refined": 4.316116573525671,
+      "ms": 5353.044199990109
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 23,
+      "success": true,
+      "cost_classical": 4.727727424122604,
+      "cost_refined": 4.284827240381327,
+      "ms": 5520.636900007958
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 22,
+      "success": true,
+      "cost_classical": 4.7399716626564095,
+      "cost_refined": 4.7399716626564095,
+      "ms": 5663.4156000072835
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 24,
+      "success": true,
+      "cost_classical": 4.404208511186244,
+      "cost_refined": 4.404208511186244,
+      "ms": 5261.68310000503
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 29,
+      "success": true,
+      "cost_classical": 4.91339284424266,
+      "cost_refined": 4.598508565103865,
+      "ms": 5070.174299995415
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 27,
+      "success": true,
+      "cost_classical": 4.958072536107679,
+      "cost_refined": 4.73702605584581,
+      "ms": 5195.4217000020435
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 28,
+      "success": true,
+      "cost_classical": 4.754908902213574,
+      "cost_refined": 4.754908902213574,
+      "ms": 5210.908900000504
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 25,
+      "success": true,
+      "cost_classical": 5.356981996698291,
+      "cost_refined": 4.31198154351029,
+      "ms": 5595.648600006825
+    },
+    {
+      "scenario": "sparse_a",
+      "seed": 26,
+      "success": true,
+      "cost_classical": 4.625164383938212,
+      "cost_refined": 4.625164383938212,
+      "ms": 5499.916999993729
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 0,
+      "success": true,
+      "cost_classical": 5.017540620545964,
+      "cost_refined": 5.109576843402458,
+      "ms": 5271.9664000032935
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 1,
+      "success": true,
+      "cost_classical": 5.124783672409945,
+      "cost_refined": 4.905026459875271,
+      "ms": 5440.388300004997
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 2,
+      "success": true,
+      "cost_classical": 5.081871549149763,
+      "cost_refined": 5.034034169197551,
+      "ms": 5035.24070000276
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 5,
+      "success": true,
+      "cost_classical": 5.0744978993435215,
+      "cost_refined": 5.403331882547652,
+      "ms": 4882.086300000083
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 3,
+      "success": true,
+      "cost_classical": 5.3551280323834725,
+      "cost_refined": 5.201185631883455,
+      "ms": 5117.404799995711
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 4,
+      "success": true,
+      "cost_classical": 5.20803781951241,
+      "cost_refined": 5.4036294168777985,
+      "ms": 5107.010000006994
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 6,
+      "success": true,
+      "cost_classical": 5.421192778645082,
+      "cost_refined": 5.274238487098852,
+      "ms": 5420.022299993434
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 7,
+      "success": true,
+      "cost_classical": 4.828877083089788,
+      "cost_refined": 4.772832157770737,
+      "ms": 5324.043900007382
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 8,
+      "success": true,
+      "cost_classical": 5.280394714454559,
+      "cost_refined": 4.987167487813872,
+      "ms": 5171.032500002184
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 9,
+      "success": true,
+      "cost_classical": 5.710416933910196,
+      "cost_refined": 5.35197180735123,
+      "ms": 5081.17140000104
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 11,
+      "success": true,
+      "cost_classical": 5.227062276752131,
+      "cost_refined": 5.124107991925812,
+      "ms": 4565.967100003036
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 10,
+      "success": true,
+      "cost_classical": 5.4429493840556855,
+      "cost_refined": 5.253529809998587,
+      "ms": 5127.749299994321
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 12,
+      "success": true,
+      "cost_classical": 4.9887011262218115,
+      "cost_refined": 4.792533903360081,
+      "ms": 4973.604400001932
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 13,
+      "success": true,
+      "cost_classical": 5.004004784925849,
+      "cost_refined": 5.394745320230732,
+      "ms": 5160.963500005892
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 14,
+      "success": true,
+      "cost_classical": 5.098657387858184,
+      "cost_refined": 5.092946947161021,
+      "ms": 5188.189099993906
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 15,
+      "success": true,
+      "cost_classical": 5.007738922137363,
+      "cost_refined": 5.007738922137363,
+      "ms": 5243.709699992905
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 16,
+      "success": true,
+      "cost_classical": 5.497624226443681,
+      "cost_refined": 5.087632188949508,
+      "ms": 5051.734000007855
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 17,
+      "success": true,
+      "cost_classical": 5.224067745437761,
+      "cost_refined": 5.166492069168816,
+      "ms": 5072.812699989299
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 19,
+      "success": true,
+      "cost_classical": 5.06352943591257,
+      "cost_refined": 5.217041766935203,
+      "ms": 5230.560700001661
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 18,
+      "success": true,
+      "cost_classical": 5.255863468164356,
+      "cost_refined": 5.0546934579173515,
+      "ms": 4852.789899989148
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 20,
+      "success": true,
+      "cost_classical": 5.161839061556746,
+      "cost_refined": 5.085485346513371,
+      "ms": 5017.20529999875
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 21,
+      "success": true,
+      "cost_classical": 5.4922273533276735,
+      "cost_refined": 5.199011670729788,
+      "ms": 4932.291200006148
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 24,
+      "success": true,
+      "cost_classical": 5.204274605575335,
+      "cost_refined": 5.146072166302835,
+      "ms": 4756.9806999963475
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 22,
+      "success": true,
+      "cost_classical": 5.1688430894706086,
+      "cost_refined": 4.936317596066363,
+      "ms": 5268.516600001021
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 23,
+      "success": true,
+      "cost_classical": 5.30025040928478,
+      "cost_refined": 5.076534951589911,
+      "ms": 5001.775700002327
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 25,
+      "success": true,
+      "cost_classical": 5.019152103210918,
+      "cost_refined": 4.7823515406015105,
+      "ms": 5161.581199994544
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 0,
+      "success": true,
+      "cost_classical": 5.835929566899585,
+      "cost_refined": 5.835929566899585,
+      "ms": 3504.3146000098204
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 26,
+      "success": true,
+      "cost_classical": 5.009244710497637,
+      "cost_refined": 4.912058588081646,
+      "ms": 4846.79190001043
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 27,
+      "success": true,
+      "cost_classical": 4.978054662188672,
+      "cost_refined": 4.798859596228605,
+      "ms": 4900.850799996988
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 2,
+      "success": true,
+      "cost_classical": 5.895764498216455,
+      "cost_refined": 6.022222577724953,
+      "ms": 3815.8372000034433
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 28,
+      "success": true,
+      "cost_classical": 5.0073005079695125,
+      "cost_refined": 5.0073005079695125,
+      "ms": 4850.734400009969
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 1,
+      "success": true,
+      "cost_classical": 5.920721195210377,
+      "cost_refined": 5.845783394486358,
+      "ms": 4034.5955999946455
+    },
+    {
+      "scenario": "sparse_b",
+      "seed": 29,
+      "success": true,
+      "cost_classical": 5.024129485343573,
+      "cost_refined": 4.888592250554167,
+      "ms": 5013.193600010709
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 3,
+      "success": true,
+      "cost_classical": 6.097894805489247,
+      "cost_refined": 6.002863575881287,
+      "ms": 3825.0320999941323
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 5,
+      "success": true,
+      "cost_classical": 5.924114751226937,
+      "cost_refined": 5.835595602553244,
+      "ms": 3713.0421999900136
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 4,
+      "success": true,
+      "cost_classical": 5.942252996891694,
+      "cost_refined": 5.942252996891694,
+      "ms": 4039.070899991202
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 7,
+      "success": true,
+      "cost_classical": 6.433299852413331,
+      "cost_refined": 5.853677067660795,
+      "ms": 3762.060699998983
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 6,
+      "success": true,
+      "cost_classical": 6.285925091004927,
+      "cost_refined": 5.877801668921679,
+      "ms": 4059.9096000078134
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 8,
+      "success": true,
+      "cost_classical": 6.061495534623575,
+      "cost_refined": 5.952359024632454,
+      "ms": 3934.3464999983553
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 9,
+      "success": true,
+      "cost_classical": 6.363710878836359,
+      "cost_refined": 5.898414136913303,
+      "ms": 4087.016699995729
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 10,
+      "success": true,
+      "cost_classical": 8.1089297086228,
+      "cost_refined": 6.654226733751459,
+      "ms": 3992.223599998397
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 11,
+      "success": true,
+      "cost_classical": 6.009058389699802,
+      "cost_refined": 5.953310599105858,
+      "ms": 4035.3276999958325
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 12,
+      "success": true,
+      "cost_classical": 5.894769008180268,
+      "cost_refined": 5.8905227071775155,
+      "ms": 3761.641300006886
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 13,
+      "success": true,
+      "cost_classical": 5.959349638433102,
+      "cost_refined": 5.871515362634852,
+      "ms": 4007.8978999954415
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 14,
+      "success": true,
+      "cost_classical": 5.832080600524318,
+      "cost_refined": 5.890531525399875,
+      "ms": 3962.895999997272
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 17,
+      "success": true,
+      "cost_classical": 5.925442876882419,
+      "cost_refined": 5.925442876882419,
+      "ms": 3980.3151999949478
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 16,
+      "success": true,
+      "cost_classical": 6.936569548966707,
+      "cost_refined": 6.033302881309096,
+      "ms": 4225.426399993012
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 15,
+      "success": true,
+      "cost_classical": 6.026266864102224,
+      "cost_refined": 6.026266864102224,
+      "ms": 4383.159799996065
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 18,
+      "success": true,
+      "cost_classical": 5.908362704914879,
+      "cost_refined": 5.908362704914879,
+      "ms": 4553.146200007177
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 19,
+      "success": true,
+      "cost_classical": 6.065423681424414,
+      "cost_refined": 5.872260704160173,
+      "ms": 4220.465899998089
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 20,
+      "success": true,
+      "cost_classical": 6.002672814587864,
+      "cost_refined": 5.873536752521924,
+      "ms": 4461.8502000084845
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 22,
+      "success": true,
+      "cost_classical": 5.8333599398477425,
+      "cost_refined": 5.8333599398477425,
+      "ms": 4102.3585999937495
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 21,
+      "success": true,
+      "cost_classical": 5.851268543925833,
+      "cost_refined": 6.0031455490262875,
+      "ms": 4427.535499999067
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 23,
+      "success": true,
+      "cost_classical": 5.883733452180526,
+      "cost_refined": 6.009880081150042,
+      "ms": 4128.601200005505
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 24,
+      "success": true,
+      "cost_classical": 5.864074148572448,
+      "cost_refined": 5.88813508666599,
+      "ms": 4189.045300008729
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 25,
+      "success": true,
+      "cost_classical": 6.448516075165365,
+      "cost_refined": 5.967970418743985,
+      "ms": 4708.727300007013
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 26,
+      "success": true,
+      "cost_classical": 6.3064302622420065,
+      "cost_refined": 5.950594848951831,
+      "ms": 4335.83599999838
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 27,
+      "success": true,
+      "cost_classical": 5.996936203384436,
+      "cost_refined": 6.00214175704712,
+      "ms": 4436.464400001569
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 0,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 1,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 2,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 3,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 4,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 5,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 28,
+      "success": true,
+      "cost_classical": 6.042516929783551,
+      "cost_refined": 6.042516929783551,
+      "ms": 3926.867799993488
+    },
+    {
+      "scenario": "cluttered_a",
+      "seed": 29,
+      "success": true,
+      "cost_classical": 5.828867095046941,
+      "cost_refined": 5.828867095046941,
+      "ms": 4363.131700010854
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 6,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 7,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 8,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 9,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 10,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 12,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 13,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 14,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 15,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 16,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 17,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 18,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 19,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 20,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 21,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 23,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 22,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 24,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 25,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 26,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 27,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 11,
+      "success": true,
+      "cost_classical": 17.19006753108466,
+      "cost_refined": 13.271054448879898,
+      "ms": 5243.146799999522
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 28,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "cluttered_b",
+      "seed": 29,
+      "success": false,
+      "cost_classical": null,
+      "cost_refined": null,
+      "ms": null
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 1,
+      "success": true,
+      "cost_classical": 7.571304884052612,
+      "cost_refined": 6.0144021107929095,
+      "ms": 4879.460899988771
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 0,
+      "success": true,
+      "cost_classical": 6.193854929765935,
+      "cost_refined": 5.599079483046327,
+      "ms": 5003.443800000241
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 3,
+      "success": true,
+      "cost_classical": 6.4162928254535885,
+      "cost_refined": 5.978818405080505,
+      "ms": 4748.638099990785
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 5,
+      "success": true,
+      "cost_classical": 6.870390289069553,
+      "cost_refined": 6.054042960250414,
+      "ms": 4870.502000005217
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 6,
+      "success": true,
+      "cost_classical": 6.489648606785894,
+      "cost_refined": 6.029967028022546,
+      "ms": 4866.8057000031695
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 4,
+      "success": true,
+      "cost_classical": 6.366638291642378,
+      "cost_refined": 6.455328473339638,
+      "ms": 5111.535400006687
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 7,
+      "success": true,
+      "cost_classical": 5.701358099580176,
+      "cost_refined": 5.701042117826468,
+      "ms": 5230.882200004999
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 2,
+      "success": true,
+      "cost_classical": 6.6605859646763,
+      "cost_refined": 6.6605859646763,
+      "ms": 5561.633399993298
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 9,
+      "success": true,
+      "cost_classical": 6.38035430590885,
+      "cost_refined": 6.440603880368972,
+      "ms": 5685.297999996692
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 8,
+      "success": true,
+      "cost_classical": 7.3201921625665225,
+      "cost_refined": 5.97799537463614,
+      "ms": 5465.244999999413
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 10,
+      "success": true,
+      "cost_classical": 9.091296007495213,
+      "cost_refined": 5.85810045760395,
+      "ms": 5191.680300005828
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 11,
+      "success": true,
+      "cost_classical": 5.952452401657683,
+      "cost_refined": 5.977615297669383,
+      "ms": 5213.980600005016
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 13,
+      "success": true,
+      "cost_classical": 7.7758750758911495,
+      "cost_refined": 6.661329145370464,
+      "ms": 5723.711499987985
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 12,
+      "success": true,
+      "cost_classical": 6.681032609332905,
+      "cost_refined": 5.725825252475077,
+      "ms": 5335.519499989459
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 15,
+      "success": true,
+      "cost_classical": 7.758492482593236,
+      "cost_refined": 5.916265333492225,
+      "ms": 5211.911000005784
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 14,
+      "success": true,
+      "cost_classical": 6.711083548070889,
+      "cost_refined": 5.907948223404782,
+      "ms": 4940.2591999969445
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 16,
+      "success": true,
+      "cost_classical": 5.9039710017169,
+      "cost_refined": 5.818114810926759,
+      "ms": 5244.529800009332
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 18,
+      "success": true,
+      "cost_classical": 6.14720005157136,
+      "cost_refined": 5.9164830988496835,
+      "ms": 5173.392099997727
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 17,
+      "success": true,
+      "cost_classical": 8.25522449072678,
+      "cost_refined": 7.791275212270307,
+      "ms": 5150.78490000451
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 20,
+      "success": true,
+      "cost_classical": 5.95482139100384,
+      "cost_refined": 5.740111406329454,
+      "ms": 4764.544300007401
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 21,
+      "success": true,
+      "cost_classical": 6.3221501023293865,
+      "cost_refined": 5.683462909582522,
+      "ms": 5329.101099996478
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 19,
+      "success": true,
+      "cost_classical": 7.420212807966043,
+      "cost_refined": 6.01442636770966,
+      "ms": 5048.4605000092415
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 23,
+      "success": true,
+      "cost_classical": 6.0286013955162385,
+      "cost_refined": 5.9831544603604705,
+      "ms": 5273.094899996067
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 22,
+      "success": true,
+      "cost_classical": 7.4635351212530825,
+      "cost_refined": 6.145588399268215,
+      "ms": 4968.173499990371
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 26,
+      "success": true,
+      "cost_classical": 7.532452240041003,
+      "cost_refined": 6.229263945906678,
+      "ms": 5198.946000004071
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 25,
+      "success": true,
+      "cost_classical": 6.170629754539254,
+      "cost_refined": 5.764480175012192,
+      "ms": 5208.491400000639
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 24,
+      "success": true,
+      "cost_classical": 9.728287444954073,
+      "cost_refined": 8.05656114307865,
+      "ms": 5538.553000005777
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 27,
+      "success": true,
+      "cost_classical": 6.647628761184468,
+      "cost_refined": 6.0720182797099485,
+      "ms": 5233.508699995582
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 29,
+      "success": true,
+      "cost_classical": 7.64405556963772,
+      "cost_refined": 5.747889957937724,
+      "ms": 4855.71709999931
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 0,
+      "success": true,
+      "cost_classical": 8.79933552683832,
+      "cost_refined": 6.993585359786768,
+      "ms": 4654.984699998749
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 1,
+      "success": true,
+      "cost_classical": 6.826771324520548,
+      "cost_refined": 5.3348099739063315,
+      "ms": 5024.538400000893
+    },
+    {
+      "scenario": "wall_a",
+      "seed": 28,
+      "success": true,
+      "cost_classical": 6.355876985554653,
+      "cost_refined": 5.929079389414682,
+      "ms": 5290.2446999942185
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 2,
+      "success": true,
+      "cost_classical": 6.989386895691013,
+      "cost_refined": 5.868335357360548,
+      "ms": 4918.27569999441
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 4,
+      "success": true,
+      "cost_classical": 7.805450417275928,
+      "cost_refined": 6.028976481399486,
+      "ms": 5494.247700000415
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 3,
+      "success": true,
+      "cost_classical": 7.027552493779335,
+      "cost_refined": 5.984297921762056,
+      "ms": 5505.847799999174
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 7,
+      "success": true,
+      "cost_classical": 8.471134426489366,
+      "cost_refined": 5.837976064232467,
+      "ms": 5496.499400003813
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 8,
+      "success": true,
+      "cost_classical": 6.8378797273771665,
+      "cost_refined": 6.570339821316557,
+      "ms": 5151.965999990352
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 5,
+      "success": true,
+      "cost_classical": 6.2391028298402285,
+      "cost_refined": 6.425544837310915,
+      "ms": 5823.323500007973
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 6,
+      "success": true,
+      "cost_classical": 9.012194576934752,
+      "cost_refined": 8.277727070893366,
+      "ms": 5731.6537000006065
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 9,
+      "success": true,
+      "cost_classical": 9.264123304808976,
+      "cost_refined": 5.864392871618451,
+      "ms": 5116.30760000844
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 10,
+      "success": true,
+      "cost_classical": 8.745055543862698,
+      "cost_refined": 7.111764949678516,
+      "ms": 4996.220200002426
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 11,
+      "success": true,
+      "cost_classical": 9.662940411764202,
+      "cost_refined": 7.483584901170136,
+      "ms": 4306.973200000357
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 12,
+      "success": true,
+      "cost_classical": 7.306665900486389,
+      "cost_refined": 6.4856149542429895,
+      "ms": 5003.236499993363
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 13,
+      "success": true,
+      "cost_classical": 8.753106700432362,
+      "cost_refined": 6.6063421209400985,
+      "ms": 5066.163600000436
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 14,
+      "success": true,
+      "cost_classical": 8.200804355054645,
+      "cost_refined": 8.350139673200896,
+      "ms": 5206.171500001801
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 15,
+      "success": true,
+      "cost_classical": 9.217971817081187,
+      "cost_refined": 7.458771729670498,
+      "ms": 5042.633699995349
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 16,
+      "success": true,
+      "cost_classical": 7.761829511175202,
+      "cost_refined": 6.295337357954455,
+      "ms": 4845.07979999762
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 17,
+      "success": true,
+      "cost_classical": 9.015798588218829,
+      "cost_refined": 5.960774877641737,
+      "ms": 5266.456900004414
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 18,
+      "success": true,
+      "cost_classical": 7.270000022390975,
+      "cost_refined": 6.055072816022685,
+      "ms": 5077.59120000992
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 19,
+      "success": true,
+      "cost_classical": 7.386235169912023,
+      "cost_refined": 6.726511927953371,
+      "ms": 5036.422799996217
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 20,
+      "success": true,
+      "cost_classical": 7.373062159912294,
+      "cost_refined": 7.317204549925963,
+      "ms": 4761.583700004849
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 21,
+      "success": true,
+      "cost_classical": 7.470942058531125,
+      "cost_refined": 6.5627890851191655,
+      "ms": 4971.380000002682
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 24,
+      "success": true,
+      "cost_classical": 8.632821733681354,
+      "cost_refined": 6.817054081708589,
+      "ms": 4916.0158000013325
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 23,
+      "success": true,
+      "cost_classical": 8.603784865193045,
+      "cost_refined": 6.201845477996357,
+      "ms": 5320.579499995802
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 22,
+      "success": true,
+      "cost_classical": 9.02191716971316,
+      "cost_refined": 6.855553940895505,
+      "ms": 5366.435499992804
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 25,
+      "success": true,
+      "cost_classical": 9.695445046717836,
+      "cost_refined": 7.0888316407544885,
+      "ms": 5069.655400002375
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 26,
+      "success": true,
+      "cost_classical": 7.133812199630919,
+      "cost_refined": 6.0469791502760994,
+      "ms": 4272.97720000206
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 27,
+      "success": true,
+      "cost_classical": 7.183667732322815,
+      "cost_refined": 6.0435622113546135,
+      "ms": 4421.927299990784
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 28,
+      "success": true,
+      "cost_classical": 6.519091659737844,
+      "cost_refined": 8.489974261938544,
+      "ms": 4577.935699999216
+    },
+    {
+      "scenario": "wall_b",
+      "seed": 29,
+      "success": true,
+      "cost_classical": 8.514297267431111,
+      "cost_refined": 7.325941031134953,
+      "ms": 4365.015100003802
+    }
+  ]
+}

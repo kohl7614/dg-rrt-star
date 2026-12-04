@@ -4,17 +4,17 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **469** 个受版本控制的文件。
+共 **474** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 21 | 论文稿、表格与图 |
+| `evaluation/paper` | 24 | 论文稿、表格与图 |
 | `evaluation/research` | 40 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 26 | 2D 评测的逐次运行记录 |
-| `evaluation/research7d` | 57 | ★ 评测研究（7-DOF） |
-| `evaluation/research7d/results7d` | 30 | 7-DOF 逐次运行记录（表与图的唯一真源） |
+| `evaluation/research7d` | 58 | ★ 评测研究（7-DOF） |
+| `evaluation/research7d/results7d` | 31 | 7-DOF 逐次运行记录（表与图的唯一真源） |
 | `evaluation/research7d/figures7d` | 10 | 7-DOF 生成的图 |
 | `evaluation/docs` | 7 | 中文文档 |
 | `original-approach` | 29 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
@@ -54,6 +54,9 @@
 | `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
 | `make_latex.py` | Convert evaluation/paper/draft_en.md into an IEEEtran conference LaTeX file. |
 | `make_tables_en.py` | Translate the generated tables into English for the submission PDF. |
+| `stats_unified.json` | 运行记录（17 条） |
+| `stats_unified.md` | 统一统计表 |
+| `stats_unified.py` | Unified statistics: one table of every test, plus equivalence tests. |
 | `README.md` | 投稿排版：IEEEtran 会议格式 |
 | `draft_en.pdf` | 图 |
 | `draft_en.tex` | 论文 LaTeX 源文件 |
@@ -196,6 +199,7 @@
 | `run_premium_vs_retries.py` | ★ 等摊销预算的对照：把保险费花在重试上（论文表 10） |
 | `run_prior_ablation.py` | 先验内容/质量消融（论文表 5、7） |
 | `run_query_difficulty.py` | What actually makes a 7-DOF query hard: the query, not the obstacle count. |
+| `run_refine_classical.py` | The baseline that decides the thesis: refine the strong classical path itself. |
 | `run_retry_vs_prior.py` | Retries versus a prior, on one difficulty axis. |
 | `run_timing.py` | 单进程墙钟计时（论文表 12） |
 | `run_transition_probe.py` | Is the success step at ~18 obstacles geometric, or an artefact of max_step? |
@@ -233,6 +237,7 @@
 | `prior_ablation.json` | 运行记录（900 条） |
 | `query_difficulty.json` | 配置/结果（3 个键：densities, queries, rows…） |
 | `query_difficulty.md` | 难度到底由什么决定：query，不是障碍数 |
+| `refine_classical.json` | 配置/结果（3 个键：iters, tube, rows…） |
 | `retry_vs_prior.json` | 配置/结果（3 个键：seeds, levels, rows…） |
 | `retry_vs_prior.md` | 重试 vs 先验：难度轴上的 regime map |
 | `scenario_screen.json` | 配置/结果（27 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |

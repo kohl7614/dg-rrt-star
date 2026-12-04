@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Learning-guided sampling-based planning --- biasing RRT* with a neural prediction of where the path should go --- is widely reported to accelerate planning substantially. Those reports are usually missing two things: an \textbf{upper bound} (how much even a perfect prior could buy) and a \textbf{strong baseline} (what a training-free pipeline already achieves). We build an evaluation framework that treats the prior as an exogenous, injectable input, which lets us construct priors no model can produce --- including a near-optimal oracle prior --- and measure the headroom. Across roughly 5 800 planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that (i) a perfect prior lowers final path cost by only \textasciitilde{}3\%, concentrating its benefit in iterations-to-first-solution; (ii) in 7-DOF the prior raises success \textbf{against RRT*} from 12-77\% to 53-100\%, but a five-restart RRT-Connect already succeeds on all six scenes, so the reliability gain against that baseline is zero; (iii) a 0.39 s training-free pipeline (multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement pipeline that needs 2.74 s, at the same success rate. On eight public MovingAI mazes the prior cuts first-solution iterations by 58--60\% while leaving final cost unchanged (+0.4\%). Finally, we identify the regime where priors do pay --- scenes the classical pipeline solves only 0--47\% of the time and that are solvable at all --- and we pre-register and forward-validate the rule: of twelve such hard scenes, 42\% admit no solution at any budget tried, and a prior buys nothing there. There a feasible prior guarantees a solution --- success becomes 100\% \textbf{by construction}, not by discovery --- so we measure what is not tautological: refinement improves the prior's cost by 4.8--25.2\%, and buying the same computation as retries instead does not help (+3.3 pp, 95\% CI [$-$2.8, +9.4]). We conclude that priors buy \textbf{reliability and time-to-first-solution, not asymptotic optimality}, and that the bar any learned prior must clear is set by near-free classical pipelines.
+Learning-guided sampling-based planning --- biasing RRT* with a neural prediction of where the path should go --- is widely reported to accelerate planning substantially. Those reports are usually missing two things: an \textbf{upper bound} (how much even a perfect prior could buy) and a \textbf{strong baseline} (what a training-free pipeline already achieves). We build an evaluation framework that treats the prior as an exogenous, injectable input, which lets us construct priors no model can produce --- including a near-optimal oracle prior --- and measure the headroom. Across roughly 5 800 planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that (i) a perfect prior lowers final path cost by only \textasciitilde{}3\%, concentrating its benefit in iterations-to-first-solution; (ii) in 7-DOF the prior raises success \textbf{against RRT*} from 12-77\% to 53-100\%, but a five-restart RRT-Connect already succeeds on all six scenes, so the reliability gain against that baseline is zero; (iii) a 0.39 s training-free pipeline (multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement pipeline that needs 2.74 s, at the same success rate -- and giving that baseline's own path the same refinement beats the prior pipeline outright (5.67 against 6.01 rad, p < 0.0001). On eight public MovingAI mazes the prior cuts first-solution iterations by 58--60\% while leaving final cost unchanged (+0.4\%). Finally, we identify the regime where priors do pay --- scenes the classical pipeline solves only 0--47\% of the time and that are solvable at all --- and we pre-register and forward-validate the rule: of twelve such hard scenes, 42\% admit no solution at any budget tried, and a prior buys nothing there. There a feasible prior guarantees a solution --- success becomes 100\% \textbf{by construction}, not by discovery --- so we measure what is not tautological: refinement improves the prior's cost by 4.8--25.2\%, and buying the same computation as retries instead does not help (+3.3 pp, 95\% CI [$-$2.8, +9.4]). We conclude that priors buy \textbf{reliability and time-to-first-solution, not asymptotic optimality}, and that the bar any learned prior must clear is set by near-free classical pipelines.
 \end{abstract}
 \begin{IEEEkeywords}
 sampling-based planning; RRT*; learning-guided sampling; empirical evaluation; reproducibility
@@ -106,9 +106,29 @@ That comparator matters. A five-restart RRT-Connect already succeeds on all six 
 
 The prior improves how the path is \emph{found}, not how good it is. Using the same prior as an initial solution plus tube refinement gives 173.03-173.37, better than using it as a sampling distribution (177.67) or Informed RRT* (179.34); and final cost is insensitive to the proposal's accuracy, since degrading the proposal from 1.00x to 1.30x optimal leaves the result essentially unchanged.
 
-The comparison that matters is against a baseline that already works. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured \textbf{single-process} (Table 12, 6 scenes x 5 runs, no worker contention) these take 0.39 s and 2.74 s respectively -- \textbf{7.0x the time for 3.3\% of cost} (paired bootstrap CI [+0.7, +6.1]\%). That 3.3\% does not survive correction: across the 17 tests in this paper, Holm-adjusted p = 0.25. The honest statement is therefore not "the prior buys 2.4\%", but \textbf{"the prior's cost advantage is too small to distinguish from noise, while a 7x time difference is unambiguous."} Note that the same correction leaves the prior's advantage over \textbf{Informed RRT*} intact (+18.7\%, CI [+13.0, +25.4]\%, adjusted p < 0.001), so the strong baseline, not the absent benefit, is what closes the gap.
+The comparison that matters is against a baseline that already works. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured \textbf{single-process} (Table 12, 6 scenes x 5 runs, no worker contention) these take 0.39 s and 2.74 s respectively -- \textbf{7.0x the time for 3.3\% of cost} (paired bootstrap CI [+0.7, +6.1]\%). That 3.3\% does not survive correction: across every test in the paper (Table 22), family-wise corrected, p = 0.25. The honest statement is therefore not "the prior buys 2.4\%", but \textbf{"the prior's cost advantage is too small to distinguish from noise, while a 7x time difference is unambiguous."} Note that the same correction leaves the prior's advantage over \textbf{Informed RRT*} intact (+18.7\%, CI [+13.0, +25.4]\%, adjusted p < 0.001), so the strong baseline, not the absent benefit, is what closes the gap.
 
 Buying a better prior is not a way around this. Raising the refinement budget from 4 k to 12 k iterations buys -4\% cost for 5.6x the wall clock, while the good-versus-poor prior gap narrows by only 24\%; and a "good prior" built with a long RRT* run is not competitive, its prior (6.5-7.5) being worse than what cheap-prior plus 4 k refinement already reaches (6.13).
+
+The decisive control is to give the strong baseline's \textbf{own path} the same refinement. Taking the best of its five restarts and running exactly the tube refinement used above yields \textbf{5.67 rad} against the prior pipeline's 6.01 -- a further 5.7\% (paired n = 150, 95\% CI [-0.49, -0.20], p < 0.0001). Refining the classical path beats refining a prior by a margin larger than the prior's entire advantage over the unrefined baseline (Table 21).
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Table 21. The decisive control: the strong baseline's own path gets the same refinement.}
+\label{tab:21}
+\begin{tabular}{lrr}
+\toprule
+arm & cost (rad) & refinement (s) \\
+\midrule
+classical\_heavy (5 restarts + shortcut) & 6.21 & -- \\
+prior + tube refinement & 6.01 & -- \\
+\textbf{refined classical path} & \textbf{5.67} & 4.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+So the 3-6\% that this section has been attributing to the prior is, in fact, attributable to the \textbf{refinement}, and the strong baseline can claim it too. What the prior changes is which path the refinement starts from; a prior that starts from a worse path ends worse. This is the same lesson as \S4.11 and \S4.12 in a different guise: what a pipeline buys depends on the quality of the information it inserts, not on whether that information is called a prior.
 
 \subsection{Prior content versus prior quality (Tables 5, 7)}
 
@@ -179,7 +199,7 @@ Informed RRT* & clearance & 22 & \textbf{$-$20.3\%} & [$-$40.4, +2.1]\% & 0.0056
 \end{tabular}
 \end{table*}
 
-The conclusion is \textbf{not} metric-dependent in a way that rescues the method: against the strong classical baseline, the prior arm differs on \textbf{no} metric (all CIs straddle zero), so the earlier finding was not an artefact of scoring by length. Against Informed RRT* the prior arm is shorter, faster and smoother, but it also \textbf{hugs obstacles 20\% more closely} --- a real trade-off that a length-only evaluation would have hidden. Note that the pooled means suggest the opposite for clearance (0.035 vs 0.039 rad); pairing on common successes reverses it, which is a further reminder that pooled means over different success sets are not comparable.
+The conclusion is \textbf{not} metric-dependent in a way that rescues the method, but the four metrics are not equally decisive and "no difference" has to be stated carefully. Against the strong classical baseline no metric differs after family-wise correction, yet only \textbf{duration} passes a TOST equivalence test at a 5\% margin (Table 22): the interval on smoothness is far too wide to exclude a large degradation. The honest form is "we could not detect a difference on any metric, and only duration can be shown equivalent". Against Informed RRT* the prior arm is shorter, faster and smoother, but it also \textbf{hugs obstacles 20\% more closely} --- a real trade-off that a length-only evaluation would have hidden. Note that the pooled means suggest the opposite for clearance (0.035 vs 0.039 rad); pairing on common successes reverses it, which is a further reminder that pooled means over different success sets are not comparable.
 
 \subsection{Forward validation of the boundary condition (Table 14)}
 
@@ -373,7 +393,7 @@ budget & map & uniform & learned & delta & discordant & p & p (Holm) \\
 
 Three readings.
 
-\textbf{Where the uniform planner is mid-difficulty, the learned prior converts failures into successes.} On the maze at 500 iterations per restart it lifts success from 62\% to 85\% (+22 pp), and all nine discordant pairs favour the prior -- it never turns a success into a failure. This is the only result in the paper that survives Holm correction on a \emph{success} metric.
+\textbf{Where the uniform planner is mid-difficulty, the learned prior converts failures into successes.} On the maze at 500 iterations per restart it lifts success from 62\% to 85\% (+22 pp, BH-adjusted p = 0.035, the only one of the nine cells that survives family-wise correction; the 300-iteration cell goes from p = 0.016 to 0.070), and all nine discordant pairs favour the prior -- it never turns a success into a failure. This is the only result in the paper that survives Holm correction on a \emph{success} metric.
 
 \textbf{Where the uniform planner is already easy, the prior is neutral or slightly harmful}: narrow passage goes 98\% to 90\% at 300 iterations (not significant, three losses and no gains). A prior that is wrong in an easy scene costs a restart.
 
@@ -681,6 +701,37 @@ map & uniform & best round & best & worst & vs uniform \\
 extreme\_narrow & 624 & 9 & 212 & 759 & -66\% \\
 maze & 168 & 1 & 72 & 184 & -57\% \\
 narrow\_passage & 414 & 7 & 243 & 460 & -41\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{1mm}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Table 22. Every test in the paper, with family-wise correction and a TOST equivalence verdict (SESOI = 5\%)}
+\label{tab:22}
+\begin{tabular}{lrrrrrr}
+\toprule
+family & comparison & n & difference & p & p (BH) & equivalent \\
+\midrule
+primary & prior+tube vs classical\_heavy (cost) & 150 & -3.2\% & 0.0505 & 0.0505 & no \\
+primary & refined classical vs prior+tube (cost) & 150 & -5.7\% & 0.0000 & 0.0000 & no \\
+primary & refined classical vs classical\_heavy (cost) & 150 & -8.7\% & 0.0000 & 0.0000 & no \\
+metrics & tube vs classical\_heavy: length & 50 & -1.7\% & 0.4724 & 0.6298 & no \\
+metrics & tube vs classical\_heavy: smooth & 50 & -0.5\% & 0.4548 & 0.6298 & no \\
+metrics & tube vs classical\_heavy: duration & 50 & +0.1\% & 0.8245 & 0.8245 & yes \\
+metrics & tube vs classical\_heavy: clearance & 50 & -10.5\% & 0.1452 & 0.5808 & no \\
+baselines & BIT* vs prior+tube (cost) & 100 & +11.6\% & 0.0000 & 0.0000 & no \\
+2d\_success & learned vs uniform success, extreme\_narrow, 200 iters & 40 & +20.0\% & 0.6250 & 0.9375 & -- \\
+2d\_success & learned vs uniform success, maze, 200 iters & 40 & +23.5\% & 0.1250 & 0.3750 & -- \\
+2d\_success & learned vs uniform success, narrow\_passage, 200 iters & 40 & +0.0\% & 1.0000 & 1.0000 & -- \\
+2d\_success & learned vs uniform success, extreme\_narrow, 300 iters & 40 & +11.8\% & 0.6250 & 0.9375 & -- \\
+2d\_success & learned vs uniform success, maze, 300 iters & 40 & +35.0\% & 0.0156 & 0.0703 & -- \\
+2d\_success & learned vs uniform success, narrow\_passage, 300 iters & 40 & -7.7\% & 0.2500 & 0.5625 & -- \\
+2d\_success & learned vs uniform success, extreme\_narrow, 500 iters & 40 & +4.2\% & 1.0000 & 1.0000 & -- \\
+2d\_success & learned vs uniform success, maze, 500 iters & 40 & +36.0\% & 0.0039 & 0.0352 & -- \\
+2d\_success & learned vs uniform success, narrow\_passage, 500 iters & 40 & -2.5\% & 1.0000 & 1.0000 & -- \\
 \bottomrule
 \end{tabular}
 \end{table}

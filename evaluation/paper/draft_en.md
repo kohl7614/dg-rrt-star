@@ -23,7 +23,8 @@ iterations-to-first-solution; (ii) in 7-DOF the prior raises success **against R
 12-77% to 53-100%, but a five-restart RRT-Connect already succeeds on all six scenes, so the
 reliability gain against that baseline is zero; (iii) a 0.39 s training-free pipeline
 (multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement
-pipeline that needs 2.74 s, at the same success rate. On eight public
+pipeline that needs 2.74 s, at the same success rate -- and giving that baseline's own path the
+same refinement beats the prior pipeline outright (5.67 against 6.01 rad, p < 0.0001). On eight public
 MovingAI mazes the prior cuts first-solution iterations by 58–60% while leaving final
 cost unchanged (+0.4%). Finally, we identify the regime where priors do pay — scenes the classical
 pipeline solves only 0–47% of the time and that are solvable at all — and we
@@ -197,7 +198,7 @@ The comparison that matters is against a baseline that already works. Multi-rest
 shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured
 **single-process** (Table 12, 6 scenes x 5 runs, no worker contention) these take 0.39 s and 2.74 s
 respectively -- **7.0x the time for 3.3% of cost** (paired bootstrap CI [+0.7, +6.1]%). That 3.3%
-does not survive correction: across the 17 tests in this paper, Holm-adjusted p = 0.25. The honest
+does not survive correction: across every test in the paper (Table 22), family-wise corrected, p = 0.25. The honest
 statement is therefore not "the prior buys 2.4%", but **"the prior's cost advantage is too small to
 distinguish from noise, while a 7x time difference is unambiguous."** Note that the same correction
 leaves the prior's advantage over **Informed RRT\*** intact (+18.7%, CI [+13.0, +25.4]%, adjusted
@@ -207,6 +208,24 @@ Buying a better prior is not a way around this. Raising the refinement budget fr
 iterations buys -4% cost for 5.6x the wall clock, while the good-versus-poor prior gap narrows by
 only 24%; and a "good prior" built with a long RRT\* run is not competitive, its prior (6.5-7.5)
 being worse than what cheap-prior plus 4 k refinement already reaches (6.13).
+
+The decisive control is to give the strong baseline's **own path** the same refinement. Taking the
+best of its five restarts and running exactly the tube refinement used above yields **5.67 rad**
+against the prior pipeline's 6.01 -- a further 5.7% (paired n = 150, 95% CI [-0.49, -0.20], p <
+0.0001). Refining the classical path beats refining a prior by a margin larger than the prior's
+entire advantage over the unrefined baseline (Table 21).
+
+| arm | cost (rad) | refinement (s) |
+|---|---|---|
+| classical_heavy (5 restarts + shortcut) | 6.21 | -- |
+| prior + tube refinement | 6.01 | -- |
+| **refined classical path** | **5.67** | 4.95 |
+
+So the 3-6% that this section has been attributing to the prior is, in fact, attributable to the
+**refinement**, and the strong baseline can claim it too. What the prior changes is which path the
+refinement starts from; a prior that starts from a worse path ends worse. This is the same lesson as
+§4.11 and §4.12 in a different guise: what a pipeline buys depends on the quality of the information
+it inserts, not on whether that information is called a prior.
 
 **4.4 Prior content versus prior quality (Tables 5, 7).** Replacing the prior with another
 query's path changes nothing (84% success, 6.13 rad, $p=0.745$): route identity is
@@ -282,9 +301,12 @@ where both arms succeed.
 | Informed RRT\* | duration | 22 | −14.0% | [−20.5, −7.3]% | 0.0005 |
 | Informed RRT\* | clearance | 22 | **−20.3%** | [−40.4, +2.1]% | 0.0056 |
 
-The conclusion is **not** metric-dependent in a way that rescues the method: against the strong
-classical baseline, the prior arm differs on **no** metric (all CIs straddle zero), so the earlier
-finding was not an artefact of scoring by length. Against Informed RRT\* the prior arm is shorter,
+The conclusion is **not** metric-dependent in a way that rescues the method, but the four metrics are
+not equally decisive and "no difference" has to be stated carefully. Against the strong classical
+baseline no metric differs after family-wise correction, yet only **duration** passes a TOST
+equivalence test at a 5% margin (Table 22): the interval on smoothness is far too wide to exclude a
+large degradation. The honest form is "we could not detect a difference on any metric, and only
+duration can be shown equivalent". Against Informed RRT\* the prior arm is shorter,
 faster and smoother, but it also **hugs obstacles 20% more closely** — a real trade-off that a
 length-only evaluation would have hidden. Note that the pooled means suggest the opposite for
 clearance (0.035 vs 0.039 rad); pairing on common successes reverses it, which is a further reminder
@@ -502,7 +524,9 @@ the uniform planner is mid-difficulty and negative where it is already easy.
 Three readings.
 
 **Where the uniform planner is mid-difficulty, the learned prior converts failures into successes.**
-On the maze at 500 iterations per restart it lifts success from 62% to 85% (+22 pp), and all nine
+On the maze at 500 iterations per restart it lifts success from 62% to 85% (+22 pp,
+BH-adjusted p = 0.035, the only one of the nine cells that survives family-wise correction;
+the 300-iteration cell goes from p = 0.016 to 0.070), and all nine
 discordant pairs favour the prior -- it never turns a success into a failure. This is the only
 result in the paper that survives Holm correction on a *success* metric.
 

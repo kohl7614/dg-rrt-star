@@ -486,6 +486,53 @@ def table_prior_restart():
                         "Discordant", "p", "p (Holm)"], body))
 
 
+def table_refine_classical():
+    path = os.path.join(R7, "refine_classical.json")
+    if not os.path.exists(path):
+        return None
+    ref = {(r["scenario"], r["seed"]): r for r in load(path)["rows"] if r["success"]}
+    cls = load(os.path.join(R7, "classical_baseline.json"))
+    tube = {(r["scenario"], r["seed"]): r for r in cls
+            if r["arm"] == "tube" and r["success"]}
+    heavy = {(r["scenario"], r["seed"]): r for r in cls
+             if r["arm"] == "classical_heavy" and r["success"]}
+    ks = sorted(set(ref) & set(tube) & set(heavy))
+    body = []
+    for label, getter, _t in (
+            ("classical_heavy (5 restarts + shortcut)", lambda k: heavy[k]["cost_short"], False),
+            ("prior + tube refinement", lambda k: tube[k]["cost_short"], False),
+            ("**refined classical path**", lambda k: ref[k]["cost_refined"], True)):
+        vals = [getter(k) for k in ks]
+        t = (f"{np.mean([ref[k]['ms'] for k in ks])/1000:.2f}" if _t else "--")
+        body.append([label, f"{np.mean(vals):.2f}", t])
+    return ("表 21  决定性对照：把强基线自己的路径做同样的精修",
+            os.path.join("research7d/results7d", "refine_classical.json"),
+            f"n = {len(ks)} jointly successful pairs; all three paths are shortened. "
+            "The third row uses no prior at all.\n\n"
+            + md_table(["臂", "代价 (rad)", "精修时间 (s)"], body))
+
+
+def table_unified_stats():
+    path = os.path.join(ROOT, "paper", "stats_unified.json")
+    if not os.path.exists(path):
+        return None
+    from json import load as jload
+    data = jload(open(path, encoding="utf-8"))
+    body = []
+    for fam, label, st in data:
+        if not st:
+            continue
+        eq = "--" if st.get("equivalent") is None else ("yes" if st["equivalent"] else "no")
+        body.append([fam, label, str(st["n"]), f"{st['rel']*100:+.1f}%",
+                     f"{st['p']:.4f}", f"{st.get('p_bh', float('nan')):.4f}", eq])
+    return ("表 22  全文所有检验的统一清单（族内 BH-FDR，SESOI = 5%）",
+            "paper/stats_unified.json",
+            "Every row is recomputed from the per-run records; Benjamini-Hochberg "
+            "within each family, Holm for the primary family. The last column is the "
+            "TOST equivalence verdict.\n\n"
+            + md_table(["族", "比较", "n", "差异", "p", "p (BH)", "等价"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -520,7 +567,8 @@ def main():
            table_refine_gain, table_premium_retries, table_timing,
            table_metric_dependence, table_forward, table_reproduction,
            table_bitstar, table_sil, table_sil_fix, table_regime,
-           table_prior_restart, table_movingai]
+           table_prior_restart, table_refine_classical,
+           table_unified_stats, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:
