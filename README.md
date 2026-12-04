@@ -1,153 +1,175 @@
-# DG-RRT* 与研究评测分支
+# Evaluating what a learned prior actually buys in sampling-based planning
 
-> **这个仓库有两个部分。** 上半部分（`planners/`、`models/`…）是原论文的 DG-RRT\* 方法；
-> 下半部分（`research/`、`research7d/`、`paper/`）是后续的**评测研究**，
-> 它在 2D 与 7-DOF 上量化了"学习先验到底买什么"，并给出了原方法收益的上界。
-> **只想看结论**：读 [`paper/draft_en.md`](paper/draft_en.md) 与 [`docs/06-总结-先验到底买什么.md`](docs/06-总结-先验到底买什么.md)。
+> **One line.** A UNet predicts a path heatmap from an obstacle map; this repository asks —
+> with ~6 000 controlled planning runs across 2D grids and a 7-DOF KUKA iiwa — **how much of
+> the reported benefit is really the prior**, and where a prior is genuinely worth its cost.
 
-| 部分 | 目录 | 内容 | 需要 GPU？ |
-|---|---|---|---|
-| 原方法 | `planners/` `models/` `losses/` `utils/` `train/`、根目录 `*.py` | UNet 预测路径热力图 → 引导 RRT\* 采样 | 训练时需要 |
-| **评测研究** | `research/` | 2D 栅格：oracle 上界、机制消融、MovingAI 公开基准 | **不需要** |
-| **评测研究** | `research7d/` | KUKA iiwa 7-DOF：自碰撞、先验消融、硬场景"保险"实验 | **不需要** |
-| 论文 | `paper/` | 中英文稿、9 张自动生成的表、4 张图 | 不需要 |
-| 文档 | `docs/01-06` | 研究解读、代码阅读路线、仓库整理、问题清单、总结 | 不需要 |
+[![paper](https://img.shields.io/badge/paper-draft__en.md-blue)](paper/draft_en.md)
+[![tables](https://img.shields.io/badge/15_tables-auto--generated-green)](paper/tables.md)
+[![reproduce](https://img.shields.io/badge/reproduce-REPRODUCE.md-orange)](REPRODUCE.md)
+[![files](https://img.shields.io/badge/all_416_files-indexed-lightgrey)](FILE_INDEX.md)
 
-**一键复现**：[`REPRODUCE.md`](REPRODUCE.md)。研究部分的依赖见 [`requirements-research.txt`](requirements-research.txt)
-（numpy + scipy + matplotlib + scikit-image + pybullet，**不含 torch**）。
+### Key results
 
----
+| Finding | Evidence |
+|---|---|
+| A **perfect** prior lowers final path cost by only **~3%**; the gain is in time-to-first-solution | oracle-prior upper bound, 2D + public MovingAI |
+| On public MovingAI mazes a prior cuts first-solution iterations by **58–60%** but cost changes **+0.4%** | 8 crops × 10 seeds |
+| A **0.39 s** training-free pipeline matches the prior-plus-refinement pipeline's cost (**−3.3%**, not significant after Holm correction) while the latter needs **2.74 s** | 6 scenes × 30 seeds, single-process timing |
+| Priors buy **reliability**: in hard scenes the classical pipeline solves 0–47%, an offline prior reaches **100%** | 6 hard scenes × 30 seeds |
+| …but **42%** of those hard scenes are simply infeasible, where no prior exists either | pre-registered forward validation |
+| In a **published** learned method (Neural RRT\*, authors' own code): first-solution iterations **−21.5%**, cost of that first solution **−11.4%**, final cost **−0.4% (p = 0.66)** | reproduction, table 15 |
 
-# 原论文部分：DG-RRT\*
-
-> **一句话**：先让神经网络看着障碍物地图"猜"出一条路径大概会经过哪里（输出一张概率热力图），
-> 再让 RRT\* 按这张图去采样，从而更快找到解。
-
-这是一个 2D 栅格地图上的**采样式路径规划**项目，核心是把"学习到的先验"插进经典规划器的采样环节。
-论文标题用的是《基于数据引导采样的 RRT\* 路径规划方法》，方法名缩写 **DG-RRT\***（Data-Guided RRT\*）。
-
-> **历史备注**：项目最初叫 *Diffusion-Guided RRT\**，用 DDPM 扩散模型生成热力图；实验发现少步 DDIM
-> 采样从噪声重建热力图会累积误差、质量不如直接回归，于是改成 UNet 直接回归，方法名也随之改为
-> **Data-Guided**。仓库里仍保留着扩散模型的代码。这段演进本身就是本项目最有价值的
-> 结论之一，不要删。
+**Thesis:** a prior buys *reliability and time-to-first-solution*, not *asymptotic optimality* —
+and the bar any learned prior must clear is set by near-free classical pipelines.
 
 ---
 
-## 1. 方法：四步流水线
+## 这个仓库是什么
 
-```
-① 造标签（离线）              ② 训模型（离线）            ③ 预测热力图（在线）        ④ 引导规划（在线）
-─────────────────────       ───────────────────       ─────────────────────       ───────────────────
-Informed RRT* 在 20×20        UNet_Medium              障碍物地图 M (32×32)         以 p=0.3 的概率从
-地图上跑 1500 次               13.7M 参数                  ↓ 一次前向                 热力图抽采样点，
-   ↓ 取成功路径                32×32 → 32×32              ↓ sigmoid                  否则均匀采样
-沿路径等距取 K=20 个点         损失 Dice + BCE            ↓ resize 到 20×20             ↓
-   ↓ 高斯核叠加                 ↓                       路径热力图 H                  找到首解后
-```
+两件事放在一起：
 
-## 2. 目录结构（与实际仓库一致）
+1. **原论文方法（DG-RRT\*）**：UNet 从障碍物地图回归路径热力图，RRT\* 以概率 `p` 从热力图采样。
+   代码在 `planners/`、`models/`、`losses/`、`utils/`、`train/`，训练脚本在根目录。
+2. **后续评测研究**：把"先验"当作可注入的外生变量，用 2D 栅格、MovingAI 公开基准、
+   7-DOF 机械臂（KUKA iiwa + PyBullet + 自碰撞）三种规模，量化它到底买到了什么。
+   代码在 `research/`、`research7d/`，论文在 `paper/`。
+
+**最有价值的部分不是方法，而是评测**：我们先测出上界（完美先验只值 3%），
+再造出最强非学习基线（0.39 秒），最后用预注册的前瞻验证推翻了自己两条结论。
+
+---
+
+## 先看这几处
+
+| 想了解 | 点这里 |
+|---|---|
+| 论文（英文稿） | [`paper/draft_en.md`](paper/draft_en.md) |
+| 全部数字 | [`paper/tables.md`](paper/tables.md)（15 张表，全部由脚本从逐次运行记录重算） |
+| 图 | [`paper/figures/`](paper/figures)（4 张，PDF + PNG） |
+| 7-DOF 完整研究报告 | [`research7d/README.md`](research7d/README.md)（800 行，含 5 次失败尝试与每次结论修正） |
+| **每个文件是干什么的** | [`FILE_INDEX.md`](FILE_INDEX.md)（416 个文件，逐个一句话） |
+| 怎么复现 | [`REPRODUCE.md`](REPRODUCE.md) |
+| 一页纸结论 | [`docs/06-总结-先验到底买什么.md`](docs/06-总结-先验到底买什么.md) |
+| 复现别人方法的记录 | [`research/REPRODUCTION_NOTES.md`](research/REPRODUCTION_NOTES.md) |
+
+---
+
+## 目录结构
 
 ```
 .
-├── config_reproduction.py     # 论文参数的唯一真源，改参数先改这里
-├── planners/                  # 原方法的规划器
-│   ├── rrt_star_base.py               # RRT* 基线
-│   └── diffusion_guided_rrt_star.py   # DG-RRT*：只重写 _random_sample 与 plan
-├── models/                    # UNet 与扩散模型（checkpoints 不入库）
-├── losses/                    # Dice+BCE
-├── utils/                     # 栅格地图、碰撞检测（Bresenham）、几何
-├── train/                     # 训练入口
-├── experiments/               # 原论文的实验结果（json + 曲线）
-├── data/                      # 训练数据生成脚本
+├── README.md / REPRODUCE.md / FILE_INDEX.md    # 门面：概览、复现、文件索引
 │
-├── research/                  # ★ 评测研究：2D
-│   ├── harness.py                  # 把"先验"作为外生变量注入的评测框架
-│   ├── configs.py methods.py       # 地图、先验构造、方法定义
-│   ├── experiments.py              # 主实验（study A）
-│   ├── study_d.py study_e.py study_f.py   # 机制消融（先验当分布 / 当初始解）
-│   ├── movingai.py                 # MovingAI .map/.scen 解析与裁剪
-│   ├── build_movingai_cases.py     # 筛可解的公开基准用例
-│   ├── run_movingai.py             # 公开基准对比
-│   ├── analyze.py analyze_f.py     # 统计（配对 Wilcoxon / McNemar）
-│   └── results/ report*.md         # 逐次运行记录与报告
+├── planners/  models/  losses/  utils/  train/  # ① 原论文方法（DG-RRT*）
+├── experiments/  figures/  data/                #    原论文实验结果与图
+├── *.py（根目录 30 个）                          #    各版本训练/造数据/评测脚本
+├── config_reproduction.py                       #    论文参数的唯一真源
 │
-├── research7d/                # ★ 评测研究：7-DOF（KUKA iiwa + PyBullet）
-│   ├── problem.py                  # 场景、碰撞、自碰撞、状态缓存
-│   ├── planners7d.py               # RRT-Connect / RRT* / Informed / 先验精修
-│   ├── bitstar.py                  # BIT*（实现局限见 README §13.1）
-│   ├── make_scenarios.py           # 生成 6 个主场景
-│   ├── run_baselines.py            # 主实验（5 规划器 × 6 场景）
-│   ├── run_classical.py            # 最强非学习基线
-│   ├── run_prior_ablation.py       # 先验内容/质量消融
-│   ├── run_equal_time.py           # 预算分配
-│   ├── run_insurance_suite.py      # 硬场景"保险"实验
-│   ├── screen_scenarios.py         # 场景难度筛
-│   ├── analyze_*.py                # 各实验的统计脚本
-│   ├── results7d/ figures7d/       # 逐次运行记录、图
-│   └── README.md                   # ★ 600 行完整研究报告（含 5 次失败记录）
+├── research/                                    # ② 评测研究：2D
+│   ├── harness.py                                #    先验注入框架（★ 核心）
+│   ├── movingai.py  run_movingai.py              #    公开基准
+│   ├── learned_prior.py                          #    用 numpy 训练的小型学习先验
+│   ├── repro_nirrt_compare.py                    #    复现已发表方法
+│   └── results/                                  #    逐次运行记录
 │
-├── paper/                     # 论文
-│   ├── draft_en.md draft.md        # 英文稿 / 中文稿
-│   ├── build_tables.py             # 从逐次运行记录重算 9 张表
-│   ├── make_figures.py             # 从逐次运行记录重画 4 张图
-│   └── tables.md figures/          # 生成结果
+├── research7d/                                  # ② 评测研究：7-DOF
+│   ├── problem.py  planners7d.py                 #    场景与规划器（★ 核心）
+│   ├── run_*.py                                  #    各实验（基线/消融/预算/保险/前瞻/指标）
+│   ├── analyze_*.py                              #    统计（含 bootstrap CI 与 Holm 校正）
+│   ├── PREREGISTRATION.md                        #    前瞻验证的预注册
+│   ├── results7d/  figures7d/                     #    逐次运行记录与图
+│   └── README.md                                 #    完整研究报告
 │
-├── docs/                      # 中文文档 01-06
-└── tools/reorganize.py        # 目录整理脚本（幂等、只移动不删除、可回滚）
+├── paper/                                       # 论文稿 + 表格生成 + 画图
+└── docs/                                        # 中文文档 01–06
 ```
 
-### 2.1 根目录脚本导航
+完整的逐文件说明见 [`FILE_INDEX.md`](FILE_INDEX.md)。
 
-原方法的开发过程中在根目录留下了 33 个脚本（未移动，避免破坏相对路径导入）。按用途分组：
+---
 
-| 用途 | 脚本 | 说明 |
-|---|---|---|
-| **参数真源** | `config_reproduction.py` | 论文参数唯一来源，改参数只改这里 |
-| **造数据** | `gen_data_final_32.py`、`gen_data_v3.py`、`gen_data_ac.py`、`gen_path_mask_v2.py`、`generate_path_mask_data.py`、`add_conditions_to_data.py` | Informed RRT\* 路径 → 高斯热力图标签；后期版本加入起终点条件 |
-| **训练** | `train_final_32.py`（最终）、`train_v2_final.py`、`train_ac.py`、`train_ac_film.py`、`train_final_hattention.py`、`train_ddpm_32.py`（已废弃的扩散路线） | UNet_Medium 13.7M 参数，Dice+BCE |
-| **评测** | `eval_multi_dim.py`、`eval_extreme_quick.py`、`eval_final_hattention.py` | 与 RRT\* / Informed RRT\* 对比 |
-| **消融** | `run_ablation.py`、`run_ablation_final_32.py`、`run_ablation_ddpm_32.py` | 采样概率 p、模型类型、扩散 vs 回归 |
-| **诊断** | `diagnose_bottleneck.py`、`diagnose_heatmap.py`、`analyze_heatmaps.py`、`validate_heatmap_final.py` | 数据质量、损失、热力图指标 |
-| **出图** | `generate_figure4_convergence.py` | 论文 Figure 4 收敛曲线 |
-| **废弃但保留** | `diffusion_utils.py` | DDPM/DDIM 工具，记录"扩散不如直接回归"这一结论 |
-
-> 这些脚本是原论文的历史产物，命名与目录不统一；`tools/reorganize.py` 可以把它们
-> 归到子包里（幂等、只移动、可回滚），但**尚未对真实仓库执行**——它需要你先 dry-run。
-
-## 3. 快速开始
+## 快速开始
 
 ```bash
-# 原方法：环境
-pip install -r requirements.txt          # 训练需要 torch
-python -c "import numpy as np; from utils.grid_map import GridMap; print('ok')"
-
-# 评测研究：环境（不需要 torch / GPU）
+# 只需要研究部分时（不需要 torch / GPU）
 pip install -r requirements-research.txt
+python paper/build_tables.py     # 15 张表，从 results7d/*.json 重算
+python paper/make_figures.py     # 4 张图
+
+# 原方法（训练需要 torch）
+pip install -r requirements.txt
 ```
 
-完整复现步骤见 [`REPRODUCE.md`](REPRODUCE.md)。
+完整步骤、数据下载与常见坑见 [`REPRODUCE.md`](REPRODUCE.md)。
 
-## 4. 结果（如实记录，含负结果）
+---
 
-原论文的结果见 `experiments/`。**评测研究的主要发现**：
+## 已做 / 未做
 
-1. **完美先验只能把最终代价降 3%**（首解迭代降 13–60%）——收益集中在"更快找到第一条路"，
-   而不是"找到更好的路"。
-2. **一个 0.74 秒的经典管线**（RRT-Connect 重启 5 次 + 路径短化）达到了"先验 + 精修"方案
-   **97.6% 的代价**与**相同的成功率**，后者需要 5.33 秒。
-3. **先验的内容无关、质量相关**（Pearson r = +0.72）。
-4. **在经典管线解不出的场景里，离线先验把成功率从 0–47% 拉到 100%**，
-   保险费 1.6–57.3 秒、可摊销到 0.07–1.91 秒/查询。
+**已完成**
 
-完整推导与全部数字：[`research7d/README.md`](research7d/README.md)、[`paper/draft_en.md`](paper/draft_en.md)。
+- [x] 2D oracle 上界：完美先验只降代价 3%
+- [x] 机制消融：先验当采样分布 vs 当初始解 + 走廊精修
+- [x] MovingAI 公开基准复验（−58~60% 首解 / +0.4% 代价）
+- [x] 7-DOF：自碰撞、先验内容/质量消融、预算分配
+- [x] 最强非学习基线（多次重启 + 重短化）
+- [x] 等摊销预算对照（把"保险费"花在重试上，成功率不变）
+- [x] 硬场景"保险"实验（0–47% → 100%）
+- [x] 前瞻验证（预注册，**推翻自己两条结论**）
+- [x] 指标依赖检验（四指标，发现裕度权衡）
+- [x] 显著性重算（bootstrap CI + Holm 校正，降级一条结论）
+- [x] 复现已发表方法（Neural RRT\*，作者代码，−21.5% 首解 / −0.4% 最终代价）
+- [x] 文件索引与复现文档
 
-## 5. 已知问题
+**未完成 / 已知局限**
 
-- 7-DOF 场景为自造；公开 7-DOF 基准需要 ROS/MoveIt。
-- BIT* 实现不足以作为正式基线（稠密场景失败、偶发分钟级），仅作抽查。
-- 论文未复现已发表的学习方法，使用的是"先验注入"代理。
+- [ ] 7-DOF 场景为自造（公开 7-DOF 基准需要 ROS/MoveIt）
+- [ ] BIT\* 实现不足以作正式基线（稠密场景失败、偶发分钟级），仅作抽查
+- [ ] SIL-RRT\* / Neural RRT\* 无公开代码，只复现了 Neural RRT\* 的缩小版
+- [ ] 论文尚未投稿
 
-## 6. 引用与致谢
+---
+
+## 原方法：DG-RRT\*（研究起点，保留）
+
+> 先让 UNet 看着障碍物地图"猜"一条路径大概经过哪里（输出概率热力图），
+> 再让 RRT\* 按这张图采样。论文标题《基于数据引导采样的 RRT\* 路径规划方法》。
+
+```
+① 造标签          ② 训模型          ③ 预测热力图        ④ 引导规划
+Informed RRT*     UNet_Medium       障碍物地图 32×32     以 p=0.3 从热力图采样
+跑 1500 次 →     13.7M 参数         ↓ 一次前向          ↓ 否则均匀采样
+沿路径取 K=20 点  Dice + BCE        ↓ resize 20×20      ↓ 找到首解后用椭圆约束
+```
+
+> **历史备注**：项目最初叫 *Diffusion-Guided RRT\**，用 DDPM 生成热力图；
+> 实验发现少步 DDIM 从噪声重建会累积误差、不如直接回归，于是改成 UNet 回归，
+> 方法名改为 **Data-Guided**。这段演进本身就是有价值的负结果，代码仍保留在 `models/diffusion*.py`。
+
+---
+
+## 环境
+
+Python 3.10.11 · numpy 1.26.4 · scipy 1.10.1 · matplotlib 3.7.2 · scikit-image 0.25.2 ·
+pybullet 3.2.7 ·（可选）torch 2.11.0+cu128 + torchvision 0.26.0（RTX 5060 / sm_120 需要 cu128）
+
+---
+
+## 引用
+
+如果你用到这里的评测框架或数据，请引用：
+
+```bibtex
+@misc{dg_rrt_star_eval,
+  title  = {What does a learned prior actually buy? An empirical evaluation of
+            learning-guided sampling-based planning},
+  author = {Yang, [Name]},
+  year   = {2026},
+  note   = {Manuscript in preparation},
+  url    = {https://github.com/kohl7614/dg-rrt-star}
+}
+```
 
 原方法基于 RRT\*（Karaman & Frazzoli, 2011）与 Informed RRT\*（Gammell et al., 2014）；
-公开基准来自 MovingAI（Sturtevant, 2012）。详见 `paper/draft_en.md` 的参考文献。
+公开基准来自 MovingAI（Sturtevant, 2012）。完整参考文献见 `paper/draft_en.md`。
