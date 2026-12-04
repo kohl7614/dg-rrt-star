@@ -1,0 +1,319 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup[table]{labelformat=empty}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{What Does a Learned Prior Actually Buy? \\[6pt] \large An Empirical Evaluation of Learning-Guided Sampling-Based Planning}
+\author{\IEEEauthorblockN{[Your Name]}\\
+\IEEEauthorblockA{{[University]}\\ {[Major]}\\ {[email]}\\ {[GitHub URL]}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Learning-guided sampling-based planning --- biasing RRT* with a neural prediction of where the path should go --- is widely reported to accelerate planning substantially. Those reports are usually missing two things: an \textbf{upper bound} (how much even a perfect prior could buy) and a \textbf{strong baseline} (what a training-free pipeline already achieves). We build an evaluation framework that treats the prior as an exogenous, injectable input, which lets us construct priors no model can produce --- including a near-optimal oracle prior --- and measure the headroom. Across roughly 5 800 planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that (i) a perfect prior lowers final path cost by only \textasciitilde{}3\%, concentrating its benefit in iterations-to-first-solution; (ii) in 7-DOF, the prior's real value is reliability: success rises from 12\% to 100\%; (iii) a 0.39 s training-free pipeline (multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement pipeline that needs 2.74 s, at the same success rate. On eight public MovingAI mazes the prior cuts first-solution iterations by 58--60\% while leaving final cost unchanged (+0.4\%). Finally, we identify the regime where priors do pay --- scenes the classical pipeline solves only 0--47\% of the time and that are solvable at all --- and we pre-register and forward-validate the rule: of twelve such hard scenes, 42\% admit no solution at any budget tried, and a prior buys nothing there. There a feasible prior guarantees a solution --- success becomes 100\% \textbf{by construction}, not by discovery --- so we measure what is not tautological: refinement improves the prior's cost by 4.8--25.2\%, and buying the same computation as retries instead does not help (+3.3 pp, 95\% CI [$-$2.8, +9.4]). We conclude that priors buy \textbf{reliability and time-to-first-solution, not asymptotic optimality}, and that the bar any learned prior must clear is set by near-free classical pipelines.
+\end{abstract}
+\begin{IEEEkeywords}
+sampling-based planning; RRT*; learning-guided sampling; empirical evaluation; reproducibility
+\end{IEEEkeywords}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig1_decoupling.pdf}}
+\caption{What a prior buys.. (a) Relative change in iterations-to-first-solution (green) and in final path cost (grey diamonds) when the same planner is given a prior, on the three 2-D map families and on the public MovingAI set. The two quantities move on completely different scales: first-solution iterations fall by 13--60\%, while final cost stays inside $\pm$1\%. (b) In 7-DOF the prior's benefit shows up as success rate (cluttered 12$\rightarrow$53\%, sparse 77$\rightarrow$100\%, wall 22$\rightarrow$100\%); the cost among successes moves only from 7.00 to 6.22 rad.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Introduction}
+
+RRT* and its variants dominate continuous-space path planning, but uniform sampling is inefficient in narrow corridors. Informed RRT* restricts sampling to an admissible ellipsoid once a solution exists [4]. A newer line of work learns the sampling distribution instead: neural networks predict a path heatmap from the obstacle map [6, 7, 8, 9, 10].
+
+These papers report a consistent benefit --- fewer iterations to the first solution --- but rarely answer two questions. \textbf{Where is the ceiling?} If the prior were perfect, how much would it help? \textbf{What is the strong baseline?} What does a training-free pipeline achieve on the same problems?
+
+We answer both by making the prior an \emph{injectable variable}. Instead of training a model, we supply either a heatmap or an initial path directly. This has two advantages: we can construct the optimal path as a prior (an upper bound no model can beat), and we can vary the prior's source while holding the planner fixed.
+
+\textbf{Contributions.}
+
+1. An evaluation framework that injects priors exogenously and reuses an unmodified RRT* implementation, so differences are attributable to the prior rather than to the planner. 2. A two-level empirical study (2D grids and 7-DOF manipulation) that includes a perfect-prior upper bound, a strong training-free baseline, and public-benchmark validation. 3. A concrete boundary condition: priors pay when the classical pipeline cannot retry its way to a solution, and what they buy there is reliability, not path quality.
+
+\section{Related Work}
+
+\textbf{Sampling-based planning.} RRT is probabilistically complete [1]; RRT* adds asymptotic optimality through parent selection and rewiring [2]; RRT-Connect trades optimality for very fast first solutions via bidirectional greedy growth [3]. Informed RRT* focuses sampling on the ellipsoid that can still improve the incumbent [4]. BIT* organises sampling-based planning as heuristic search over an implicit random geometric graph [5], and AIT* makes that heuristic adaptive by reusing information from the tree [12]; together they are the strongest asymptotically-optimal baselines in this family.
+
+\textbf{Learning-guided sampling.} Ichter et al. learn a conditional VAE sampling distribution from example paths [6]. Neural RRT* regresses a path probability map with a CNN [7]. Neural Informed RRT* processes point clouds with PointNet++ inside the admissible ellipsoid [8]. SIL-RRT* removes external supervision by imitating its own successful paths [9]. HAGRRT* adds multi-scale and cross-attention features [10]. Across these papers the reported benefit has the same shape --- fewer iterations to the first solution --- while an upper bound on that benefit and a strong training-free baseline are typically absent.
+
+\textbf{Experience-based and lazy planning.} Reusing a previously computed solution to accelerate later queries is an old idea: Lightning stores and repairs paths from earlier queries [13], Thunder builds a sparse roadmap spanner from experience [14], and LazySP formalises when an edge is worth evaluating at all [15]. Our \S4.6 result --- a feasible prior guarantees success, while refinement improves its cost by 4.8--25.2\% --- is best read as a \textbf{measurement of the value of exactly this reuse} on a 7-DOF manipulator, at a stated amortisation horizon. To our knowledge that magnitude has not previously been reported alongside an upper bound and a strong non-learned baseline.
+
+\textbf{Reproducible evaluation.} The MovingAI grid benchmarks [11] are the de facto public standard for 2D pathfinding and are used for the public-benchmark part of this study.
+
+\section{Evaluation Methodology}
+
+\subsection{Framework}
+
+Priors enter in two forms: a \emph{heatmap} (probability over cells, sampled with probability $p$) or a \emph{path} (used to seed the tree, or as a trust region for local refinement). The planner is the repository's unmodified RRT*, so the tree update, rewiring and goal test are identical across methods; only the sampling layer changes.
+
+\subsection{2D setting}
+
+100$\times$100 grids, three map families (narrow passage, maze, extremely narrow corridor), 50 runs per cell, 2 000 iterations. The public-benchmark setting (\S4.0) is \textbf{not} the same protocol: 100$\times$100 crops of 512$\times$512 mazes need \texttt{max\_step} $\approx$ one corridor width and 6 000--8 000 iterations, because a 2 000-iteration budget barely grows a tree in a 1-cell-wide maze. The two 2D experiments are therefore each internally paired but \textbf{not} directly comparable across settings, and are reported separately for that reason. Priors: oracle (A* path plus a Gaussian corridor), geodesic corridor (two Dijkstra passes --- training-free), random, and flat. Baselines: RRT*, Informed RRT*.
+
+\subsection{7-DOF setting}
+
+KUKA LBR iiwa (seven revolute joints) with PyBullet collision checking and \textbf{self-collision enabled} (\texttt{URDF\_USE\_SELF\_COLLISION}). Six benchmark scenes (three families $\times$ two instances) plus a screened hard-scene suite. 30 runs per cell, 4 000 iterations, \texttt{max\_step = 0.8 rad}, \texttt{rewire radius = 1.5 rad}. Prior sources: RRT-Connect ($\approx$19 ms), a long-RRT* reference, another query's path, and random.
+
+\subsection{Metrics and statistics}
+
+All comparisons use paired seeds. Path cost is compared with a Wilcoxon signed-rank test over seeds where \emph{both} methods succeed; success rates with an exact McNemar test. Every comparison also carries a \textbf{paired percentile bootstrap} 95\% confidence interval (10 000 resamples) of the mean difference, and Holm--Bonferroni adjustment is applied across all 17 tests in the paper; \S4.4 discusses one claim that does not survive it. Every method's final path receives the \emph{same} random shortcutting post-processing, and both raw and shortened costs are reported. Collision checks are counted separately so that comparisons are algorithmic rather than implementation-speed contests.
+
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig2_movingai.pdf}}
+\caption{Public benchmark.. Eight 100$\times$100 crops of MovingAI \texttt{maze512-8-*}, ten seeds each. (a) A prior cuts the iterations to the first solution by 58--60\%; a random prior does not (+1.7\%). (b) The final path cost is indistinguishable from the baselines (+0.4\%).}
+\label{fig:fig2}
+\end{figure}
+
+\subsection{Public benchmark (Table 9)}
+
+Eight 100$\times$100 crops from MovingAI \texttt{maze512-8-*}, pre-screened for solvability, 10 seeds each (400 runs). First-solution iterations fall by \textbf{58.4\%} (oracle) and \textbf{60.4\%} (geodesic corridor), $p<0.001$, while final cost changes by +0.4\% and +0.1\%. A random prior changes first-solution iterations by +1.7\% ($p=0.87$), confirming that the gain comes from the prior's information rather than from the cache-based sampling mechanism. An incidental finding: Informed RRT* spends 265 k collision checks against 63--66 k for guided sampling --- in mazes the ellipsoid wastes substantial validity checking that a prior avoids.
+
+\subsection{Upper bound (Table 1)}
+
+With an oracle prior --- a Gaussian corridor ($\sigma$ = 3 cells) around the A*-optimal path, \emph{not} the optimal path itself, so the bound is if anything conservative --- on 2D maps, first-solution iterations fall by at most 30\% (maze: 1369 $\rightarrow$ 946) while final cost falls by 3\% (196.1 $\rightarrow$ 190.0). On the extremely narrow map every method --- including random priors --- lands within 0.2\% of every other: that map saturates and cannot discriminate.
+
+\subsection{Usage matters more than accuracy (Table 2)}
+
+Using the same prior as an initial solution plus tube refinement gives 173.03--173.37, better than using it as a sampling distribution (177.67) or Informed RRT* (179.34). Final cost is insensitive to the proposal's accuracy: degrading the proposal from 1.00$\times$ to 1.30$\times$ optimal leaves the result essentially unchanged.
+
+\subsection{7-DOF: the benefit is reliability (Table 3)}
+
+With self-collision enabled, only 30--57\% of random configurations are valid. Success rates: cluttered 12\% $\rightarrow$ 53\%, wall 22\% $\rightarrow$ 100\%, sparse 77\% $\rightarrow$ 100\%. Final cost improves only on the sparse family (5.77 $\rightarrow$ 4.91).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig3_pareto.pdf}}
+\caption{The strong baseline is not beaten.. Final cost against wall clock per query, log scale. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad in 0.74 s; the prior-plus-refinement pipeline reaches 6.13 rad in 5.33 s --- 7.2$\times$ the time for 2.4\% of cost, at the same success rate.}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{The strong baseline catches up (Tables 4, 12)}
+
+Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured \textbf{single-process} (Table 12, 6 scenes $\times$ 5 runs, no worker contention) these take 0.39 s and 2.74 s respectively --- \textbf{7.0$\times$ the time for 3.3\% of cost} (paired bootstrap CI [+0.7, +6.1]\%).
+
+That 3.3\% does not survive correction: across the 17 tests in this paper, Holm-adjusted p = 0.25. The honest statement is therefore not "the prior buys 2.4\%", but \textbf{"the prior's cost advantage is too small to distinguish from noise, while a 7$\times$ time difference is unambiguous."} Note that the same correction leaves the prior's advantage over \textbf{Informed RRT*} intact (+18.7\%, CI [+13.0, +25.4]\%, adjusted p < 0.001), so the strong baseline, not the absent benefit, is what closes the gap.
+
+\subsection{Prior content versus prior quality (Tables 5, 7)}
+
+Replacing the prior with another query's path changes nothing (84\% success, 6.13 rad, $p=0.745$): route identity is irrelevant. Prior \emph{quality} is not: Pearson $r=+0.72$ between prior cost and final cost, slope 0.233, i.e. only \textasciitilde{}23\% of a prior's excess cost survives refinement; the best prior quartile finishes at 4.84 rad versus 7.55 rad for the worst.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig4_insurance.pdf}}
+\caption{Prior as insurance.. On the six hard scenes the classical pipeline succeeds on 0--47\% of seeds and the cheap-prior arm on 0--10\%; an offline prior built once per scene (1.6--57.3 s, annotated) restores 100\% success in every scene.}
+\label{fig:fig4}
+\end{figure}
+
+\subsection{A feasible prior: what is guaranteed and what is not (Tables 8, 10, 11)}
+
+Screening 27 scenes with the classical pipeline leaves six that are both hard (0--47\% success) and solvable. An offline prior built once per scene (2.2--57.3 s) raises success to 100\% in every scene.
+
+\textbf{This 100\% is a mechanism, not a finding.} Seeding the tree with a feasible path gives the planner a feasible solution at iteration zero, so the success rate is 100\% by construction, regardless of how good the prior or the planner is. Reporting it as an empirical result --- as an earlier draft of this paper did --- mistakes an identity for a discovery. The questions that are not tautological are: can such a prior be obtained, at what cost, and does refinement improve it?
+
+Table 11 answers the third. Refinement reduces the prior's cost by \textbf{4.8--25.2\%} (e.g. 19.28 $\rightarrow$ 16.05 rad, 18.98 $\rightarrow$ 14.20 rad). On the seeds where both arms succeed, the classical pipeline finds lower-cost paths in the \emph{induction} set (+12.5\%, CI [+4.6, +19.9]\%, n = 28) --- but the forward set reverses the sign (\S4.9: $-$2.3\%, CI [$-$4.7, +0.3]\%, n = 150). The honest reading is that \textbf{cost is a wash whose sign depends on the scene set}, not that prior seeding damages path quality.
+
+\textbf{Is the prior just more compute?} The obvious objection to the insurance result is that the prior is simply wall clock: give the classical pipeline the same time and it will catch up. We tested this directly by granting the classical pipeline the \emph{same amortised per-query budget} as the prior arm --- $\text{build}/30 + \text{refinement}$ --- and letting it restart RRT-Connect as many times as fit (5--11 restarts of 1 500 iterations plus shortcutting).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 10. Spending the insurance premium on retries instead of on a prior.}
+\label{tab:10}
+\begin{tabular}{lrrrrr}
+\toprule
+scene & budget & classical $\times$5 & restarts & equal-budget retries & prior + refine \\
+\midrule
+cluttered\_b & 4.03 s & 3\% & 10.9 & \textbf{3\%} & \textbf{100\%} \\
+cluttered\_e & 3.57 s & 0\% & 5.4 & \textbf{0\%} & \textbf{100\%} \\
+cluttered\_g & 4.04 s & 47\% & 6.5 & \textbf{57\%} & \textbf{100\%} \\
+cluttered\_q & 4.69 s & 3\% & 7.6 & \textbf{0\%} & \textbf{100\%} \\
+cluttered\_u & 5.17 s & 0\% & 7.2 & \textbf{0\%} & \textbf{100\%} \\
+cluttered\_v & 4.45 s & 40\% & 6.9 & \textbf{53\%} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Retries barely move the success rate in the genuinely hard scenes (0$\rightarrow$0, 3$\rightarrow$3, 3$\rightarrow$0, 0$\rightarrow$0) and help only where the scene is already moderately solvable (47$\rightarrow$57, 40$\rightarrow$53); pooled, the gain is +3.3 pp with a 95\% CI of [$-$2.8, +9.4] pp, i.e. indistinguishable from zero. The reason is mechanical: a restart re-runs the same failing search, and RRT-Connect's greedy bidirectional growth stalls at the same opening from the same side; a different seed changes the details of the stall, not the stall. A prior carries the topology of one \emph{successful} search --- which side to go around --- and that is not something restarts can synthesise.
+
+The honest boundary: the budget is amortised over 30 replans. With a single query the classical pipeline does get the full 57 s and can find a solution itself --- but that search \emph{is} the prior build. A prior converts one expensive search into a cheap per-query policy; what it saves is not the first search but the second through the $N$-th.
+
+\subsection{Is the conclusion an artefact of the cost metric? (Table 13)}
+
+Every result above scores a path by its Euclidean length in joint space after shortcutting, and shortcutting compresses that metric. We therefore re-scored the four arms on three further metrics: joint-space smoothness (mean squared acceleration after arclength resampling), time-optimal duration under per-joint velocity limits, and obstacle clearance (minimum distance to the environment). Comparison is paired on seeds where both arms succeed.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 13. Metric dependence: the prior arm against each baseline under four cost definitions.}
+\label{tab:13}
+\begin{tabular}{lrrrrr}
+\toprule
+vs baseline & metric & n & change & 95\% CI & p \\
+\midrule
+RRT-Connect $\times$5 & length & 50 & $-$0.7\% & [$-$4.6, +3.4]\% & 0.47 \\
+RRT-Connect $\times$5 & smoothness & 50 & +24.0\% & [$-$7.2, +59.4]\% & 0.45 \\
+RRT-Connect $\times$5 & duration & 50 & +1.3\% & [$-$3.5, +6.5]\% & 0.82 \\
+RRT-Connect $\times$5 & clearance & 50 & +32.9\% & [$-$0.7, +72.4]\% & 0.15 \\
+Informed RRT* & length & 22 & $-$14.6\% & [$-$20.4, $-$8.5]\% & 0.0001 \\
+Informed RRT* & smoothness & 22 & $-$19.4\% & [$-$66.5, +58.7]\% & 0.0017 \\
+Informed RRT* & duration & 22 & $-$14.0\% & [$-$20.5, $-$7.3]\% & 0.0005 \\
+Informed RRT* & clearance & 22 & \textbf{$-$20.3\%} & [$-$40.4, +2.1]\% & 0.0056 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The conclusion is \textbf{not} metric-dependent in a way that rescues the method: against the strong classical baseline, the prior arm differs on \textbf{no} metric (all CIs straddle zero), so the earlier finding was not an artefact of scoring by length. Against Informed RRT* the prior arm is shorter, faster and smoother, but it also \textbf{hugs obstacles 20\% more closely} --- a real trade-off that a length-only evaluation would have hidden. Note that the pooled means suggest the opposite for clearance (0.035 vs 0.039 rad); pairing on common successes reverses it, which is a further reminder that pooled means over different success sets are not comparable.
+
+\subsection{Spending compute (Table 6)}
+
+Raising the refinement budget from 4 k to 12 k iterations buys $-$4\% cost for 5.6$\times$ the wall clock, while the good-versus-poor prior gap narrows by only 24\%. A "good prior" built with a long RRT* run is not competitive: its prior (6.5--7.5) is worse than what cheap-prior plus 4 k refinement already reaches (6.13).
+
+\subsection{Forward validation of the boundary condition (Table 14)}
+
+The boundary condition in \S5 --- "priors pay where the classical pipeline cannot retry its way to a solution" --- was induced from six scenes that had been \emph{selected} because the classical pipeline failed there. Testing it on that same set is circular, so the rule, its quantitative thresholds and the analysis plan were \textbf{registered before} generating any new data (\texttt{research7d/PREREGISTRATION.md}), and then evaluated on eight fresh cluttered scenes (generator seeds 23--30, never used in the induction set).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 14. Pre-registered forward validation on eight fresh scenes.}
+\label{tab:14}
+\begin{tabular}{lrrrrr}
+\toprule
+scene & classical & prior & $\Delta$ & cost change & build \\
+\midrule
+x1 & 0\% & \textbf{0\%} & +0 pp & --- & 66.3 s (no solution) \\
+x2 & 0\% & \textbf{0\%} & +0 pp & --- & 60.6 s (no solution) \\
+x3 & 100\% & 100\% & +0 pp & $-$3.9\% & 0.1 s \\
+x4 & 0\% & \textbf{100\%} & +100 pp & --- & 49.7 s \\
+x5 & 100\% & 100\% & +0 pp & $-$2.4\% & 0.8 s \\
+x6 & 100\% & 100\% & +0 pp & +1.8\% & 0.8 s \\
+x7 & 100\% & 100\% & +0 pp & $-$8.5\% & 0.1 s \\
+x8 & 100\% & 100\% & +0 pp & $-$9.6\% & 0.1 s \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three of the five registered predictions held (no gain in easy scenes; expensive builds and lower solvability concentrated in hard scenes; a negative rank correlation, $\rho$ = $-$0.49). \textbf{Two failed, and both failures are informative:}
+
+1. \textbf{P1a failed}: of the three hard scenes, only x4 gained from the prior. x1 and x2 are \emph{unsolvable} --- no feasible prior could be built in 60 s, so the prior arm scored 0\%. In the induction set the same thing happened to 3 of 9 hard scenes (j, m, p), which we had excluded as "unusable". Across both sets \textbf{5 of 12 hard scenes (42\%) admit no solution at any budget tried}. The boundary condition is therefore too optimistic as stated: a prior helps only in \textbf{hard-but-solvable} scenes, and roughly half of the scenes where the classical pipeline fails are simply infeasible, where a prior buys nothing. 2. \textbf{P2 failed}: the cost change on common successes ranges from $-$9.6\% to +1.8\% across scenes, so the earlier +12.5\% "prior costs quality" finding does not transfer. Pooled over the forward set the prior arm is $-$2.3\% (CI [$-$4.7, +0.3]\%) --- a wash.
+
+Pooled success gain over the forward set is \textbf{+12.5 pp} (CI [+8.3, +16.7], n = 240), but it is entirely carried by one scene; the median scene gains nothing.
+
+\subsection{Reproduction of a published learned method (Table 15)}
+
+The preceding sections use an injected prior proxy. To check that the conclusions transfer to a real learned method, we ran the public implementation of Neural Informed RRT* [8] (MIT, \texttt{tedhuang96/nirrt\_star}). That repository implements the U-Net variant only for \textbf{Neural RRT*} [7], not for the informed version, so we reproduced Neural RRT*: we regenerated its 224$\times$224 benchmark (240 train / 40 val / 60 test scenes, 240 A* reference paths), trained its ResNet-U-Net for 100 epochs on the RTX 5060 (17 s/epoch; validation path-IoU 0.19 --- a weaker prior than the paper's 1 000-scene training), and evaluated 30 test scenes with their own scripts.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 15. Reproduction of a published learned method: Neural RRT* versus RRT* on the authors' benchmark.}
+\label{tab:15}
+\begin{tabular}{lrrrrr}
+\toprule
+planner & n & first solution (mean) & median & cost of first solution & final cost \\
+\midrule
+RRT* & 30 & 245 & 208 & 229.9 & 170.4 \\
+Informed RRT* & 60 & 326 & 261 & 227.1 & 165.0 \\
+\textbf{Neural RRT* + U-Net} & 30 & \textbf{206} & \textbf{110} & \textbf{201.7} & 169.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Paired against RRT*: \textbf{first-solution iterations $-$21.5\%} (p = 0.0006), \textbf{cost of the first solution $-$11.4\%} (p < 0.0001), and \textbf{final cost $-$0.4\%} (p = 0.66). All three planners were recorded over a similar budget (median 5 111--5 262 iterations), so the final-cost comparison is budget-matched.
+
+This is the paper's thesis in a published method's own code: a learned prior buys \textbf{time to the first solution and the quality of that first solution}, not the quality of the converged path. The $-$21.5\% is also consistent with the $-$13\% to $-$17\% our 2D proxies produced, and far below the $-$58\% to $-$60\% the oracle corridor achieves on the public MovingAI mazes --- as it must be, since the prior here is a trained model rather than near-optimal information.
+
+\section{Discussion: Where Priors Pay}
+
+The results combine into a single boundary condition. A prior pays when the classical pipeline \textbf{cannot retry its way to a solution}:
+
+- when restarts and shortcutting are cheap (the static 7-DOF scenes here), a prior's remaining advantage is 2.4\% of cost at 7.6$\times$ the time; - when they are not --- a single-query hard-real-time budget, higher-dimensional or kinodynamic spaces, or scenes where a single greedy run almost never connects --- the prior is what converts failure into success, and its price is an amortisable offline search.
+
+Reliability and path quality are decoupled throughout: 2D shows $-$30\% first-solution iterations against $-$3\% cost; 7-DOF shows +84 percentage points of success against a cost difference of +2.8\%.
+
+\textbf{A note on how these conclusions were reached.} Three intermediate claims of ours were overturned by stricter post-processing: an apparent 25--38\% cost gain shrank to 7--11\% once every method received the same shortcutting; "the prior only needs to be feasible" failed once priors were stratified by quality; and "spend compute on the prior rather than on iterations" reversed once the comparison covered six scenes. Learning-guided sampling results are extremely sensitive to the evaluation protocol, which is the main argument for evaluation work of this kind.
+
+\section{Limitations}
+
+1. \textbf{Scenes.} The 2D setting is validated on public MovingAI mazes (\S4.0), but the 7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt. 2. \textbf{Prior proxy and one reproduction.} Most experiments inject priors rather than run a published method; \S4.10 closes that gap for Neural RRT* [7] using the authors' own code, but the reproduction is at reduced scale (240 training scenes, 30 test scenes, one training run) and its U-Net is weaker than theirs (validation path-IoU 0.19). SIL-RRT* [9] has no public implementation. We therefore do not claim that any specific published method fails --- only that the \emph{measured} benefit of a learned prior, in the one method we could run, has the same shape as our proxies. 3. \textbf{BIT* is a spot check.} Our BIT* implementation matches the prior pipeline on a sparse scene (4.58 vs 4.54 rad) but fails on cluttered scenes and produced a 249 s outlier, so it is not used as a formal baseline. 4. \textbf{Cost is averaged over successes}, mitigated by paired tests but not eliminated; \S4.7 shows that pairing on common successes can reverse a pooled-mean comparison. 5. \textbf{Metric coverage.} Four metrics are tested (length, smoothness, duration, clearance), all of which are geometric. Execution-level costs --- tracking error, torque limits, dynamic feasibility --- are not measured because no controller is present. 6. \textbf{7-DOF self-collision} uses the URDF mesh check; the 2D layer has no self-collision analogue, so the two levels are not directly comparable in that respect.
+
+\section{Conclusion}
+
+Over roughly 5 800 planning runs at two levels, a learned prior buys reliability and time-to-first-solution, not asymptotic optimality --- and reliability has a near-free classical substitute unless the planner cannot retry. For method design the implications are direct: use a prior as an initial solution and a local search corridor rather than as a sampling distribution, and do not spend additional planning time trying to manufacture a better prior with a slower version of the same planner. The regime worth investing in is the one where the classical pipeline fails outright.
+
+\section*{Appendix A: Reproduction}
+
+{\small
+\begin{verbatim}
+# 2D (Tables 1-2)
+cd evaluation/research && python experiments.py --study all --workers 10 && python analyze.py
+# public benchmark (Table 9)
+python build_movingai_cases.py --widths 8 --maps-per-width 3 --target 8
+python run_movingai.py --runs 10 --workers 8
+# 7-DOF (Tables 3-8)
+cd ../research7d && python make_scenarios.py
+python run_baselines.py  --runs 30 --workers 9
+python run_classical.py  --runs 30 --workers 9
+python run_prior_ablation.py --runs 30 --workers 7
+python run_equal_time.py --runs 30 --workers 9
+python run_insurance_suite.py --runs 30 --workers 8
+# tables
+python ../paper/build_tables.py
+\end{verbatim}
+}
+
+\section*{Appendix B: Implementation Notes}
+
+The prior-injection layer is reimplemented (the original pipeline requires PyTorch and trained weights) but mirrors the sampling, caching and ellipsoid filtering of the reference implementation line by line. With self-collision enabled a 7-DOF state check costs $\approx$169 $\mu$s (31 $\mu$s without). All randomness is seeded per (method $\times$ scene $\times$ seed) cell, so any cell can be re-run in isolation.
+
+
+\begin{thebibliography}{99}
+\bibitem{ref1} S. M. LaValle, "Rapidly-exploring random trees: A new tool for path planning," TR 98-11, Iowa State University, 1998.
+
+\bibitem{ref2} S. Karaman and E. Frazzoli, "Sampling-based algorithms for optimal motion planning," \emph{Int. J. Robotics Research}, 30(7):846--894, 2011.
+
+\bibitem{ref3} J. J. Kuffner and S. M. LaValle, "RRT-Connect: An efficient approach to single-query path planning," in \emph{Proc. IEEE ICRA}, 2000, pp. 995--1001.
+
+\bibitem{ref4} J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, "Informed RRT*: Optimal sampling-based path planning focused via direct sampling of an admissible ellipsoidal heuristic," in \emph{Proc. IEEE/RSJ IROS}, 2014, pp. 2997--3004.
+
+\bibitem{ref5} J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, "Batch Informed Trees (BIT*): Sampling-based optimal planning via the heuristically guided search of implicit random geometric graphs," in \emph{Proc. IEEE ICRA}, 2015, pp. 3067--3074.
+
+\bibitem{ref6} B. Ichter, J. Harrison, and M. Pavone, "Learning sampling distributions for robot motion planning," in \emph{Proc. IEEE ICRA}, 2018, pp. 7087--7094.
+
+\bibitem{ref7} J. Wang, W. Chi, C. Li, C. Wang, and M. Q.-H. Meng, "Neural RRT*: Learning-based optimal path planning," \emph{IEEE Trans. Automation Science and Engineering}, 17(4):1748--1758, 2020.
+
+\bibitem{ref8} Z. Huang et al., "Neural Informed RRT*: Learning-based path planning with point cloud state representations under admissible ellipsoidal constraints," in \emph{Proc. IEEE ICRA}, 2024, pp. 8742--8748.
+
+\bibitem{ref9} X. Dang and S. Edelkamp, "SIL-RRT*: Learning sampling distribution through self imitation learning," arXiv:2411.17293, 2024.
+
+\bibitem{ref10} A. Loulou and M. Ünel, "Hybrid attention-guided RRT*: Learning spatial sampling priors for accelerated path planning," \emph{Robotics and Autonomous Systems}, 198:105338, 2026.
+
+\bibitem{ref11} N. R. Sturtevant, "Benchmarks for grid-based pathfinding," \emph{IEEE Trans. Computational Intelligence and AI in Games}, 4(2):144--148, 2012.
+
+\bibitem{ref12} M. P. Strub and J. D. Gammell, "Adaptively Informed Trees (AIT*): Fast asymptotically optimal path planning through adaptive heuristics," in \emph{Proc. IEEE ICRA}, 2020, pp. 3191--3198.
+
+\bibitem{ref13} D. Berenson, P. Abbeel, and K. Goldberg, "A robot path planning framework that learns from experience," in \emph{Proc. IEEE ICRA}, 2012, pp. 3671--3678.
+
+\bibitem{ref14} D. Coleman, I. A. Şucan, M. Moll, K. Okada, and N. Correll, "Experience-based planning with sparse roadmap spanners," in \emph{Proc. IEEE ICRA}, 2015, pp. 900--905.
+
+\bibitem{ref15} C. M. Dellin and S. S. Srinivasa, "A unifying formalism for shortest path problems with expensive edge evaluations via lazy best-first search over paths with edge selectors," in \emph{Proc. ICAPS}, 2016; arXiv:1603.03490.
+
+\end{thebibliography}
+
+\end{document}

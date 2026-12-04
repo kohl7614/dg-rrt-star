@@ -13,7 +13,7 @@ Those reports are usually missing two things: an **upper bound** (how much even 
 perfect prior could buy) and a **strong baseline** (what a training-free pipeline
 already achieves). We build an evaluation framework that treats the prior as an
 exogenous, injectable input, which lets us construct priors no model can produce —
-including the optimal path itself — and measure the headroom. Across roughly 5 800
+including a near-optimal oracle prior — and measure the headroom. Across roughly 5 800
 planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that
 (i) a perfect prior lowers final path cost by only ~3%, concentrating its benefit in
 iterations-to-first-solution; (ii) in 7-DOF, the prior's real value is reliability:
@@ -46,7 +46,7 @@ from 7.00 to 6.22 rad.
 
 ---
 
-### 1 Introduction
+## 1 Introduction
 
 RRT\* and its variants dominate continuous-space path planning, but uniform sampling is
 inefficient in narrow corridors. Informed RRT\* restricts sampling to an admissible
@@ -76,7 +76,7 @@ the prior's source while holding the planner fixed.
 
 ---
 
-### 2 Related Work
+## 2 Related Work
 
 **Sampling-based planning.** RRT is probabilistically complete [1]; RRT\* adds asymptotic
 optimality through parent selection and rewiring [2]; RRT-Connect trades optimality for very
@@ -370,7 +370,7 @@ argument for evaluation work of this kind.
 
 ---
 
-### 6 Limitations
+## 6 Limitations
 
 1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.0), but the
    7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on
@@ -390,12 +390,12 @@ argument for evaluation work of this kind.
 5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all of
    which are geometric. Execution-level costs — tracking error, torque limits, dynamic feasibility —
    are not measured because no controller is present.
-5. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision
+6. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision
    analogue, so the two levels are not directly comparable in that respect.
 
 ---
 
-### 7 Conclusion
+## 7 Conclusion
 
 Over roughly 5 800 planning runs at two levels, a learned prior buys reliability and
 time-to-first-solution, not asymptotic optimality — and reliability has a near-free
@@ -440,7 +440,7 @@ is the one where the classical pipeline fails outright.
 [15] C. M. Dellin and S. S. Srinivasa, "A unifying formalism for shortest path problems with expensive edge evaluations via lazy best-first search over paths with edge selectors," in *Proc. ICAPS*, 2016; arXiv:1603.03490.
 
 
-### Appendix A: Reproduction
+## Appendix A: Reproduction
 
 ```bash
 # 2D (Tables 1-2)
@@ -459,7 +459,7 @@ python run_insurance_suite.py --runs 30 --workers 8
 python ../paper/build_tables.py
 ```
 
-### Appendix B: Implementation Notes
+## Appendix B: Implementation Notes
 
 The prior-injection layer is reimplemented (the original pipeline requires PyTorch and
 trained weights) but mirrors the sampling, caching and ellipsoid filtering of the

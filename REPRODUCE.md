@@ -89,7 +89,18 @@ python evaluation/paper/make_figures.py                # 4 张图 -> figures/*.p
 
 三者都**只读逐次运行记录**，因此不可能与实验数据不一致。
 
-### A5. 复现已发表方法（可选，需要 GPU）
+### A5. 论文排版（可选，需要 TeX Live）
+
+```bash
+cd evaluation/paper
+python make_latex.py                  # md -> submission/draft_en.tex + 复制图
+cd submission && pdflatex draft_en.tex && pdflatex draft_en.tex
+```
+
+产出 6 页 IEEE 会议双栏 PDF。生成器的行为与三个已知坑见
+[`evaluation/paper/submission/README.md`](evaluation/paper/submission/README.md)。
+
+### A6. 复现已发表方法（可选，需要 GPU）
 
 前置：`torch>=2.7`（cu128，支持 sm_120）+ `torchvision` 匹配版本。
 

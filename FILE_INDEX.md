@@ -4,13 +4,13 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **421** 个受版本控制的文件。
+共 **425** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 9 | 论文稿、表格与图 |
+| `evaluation/paper` | 13 | 论文稿、表格与图 |
 | `evaluation/research` | 34 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 13 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 49 | ★ 评测研究（7-DOF） |
@@ -46,6 +46,10 @@
 | `fig3_pareto.png` | 论文/答辩用图 |
 | `fig4_insurance.png` | 论文/答辩用图 |
 | `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
+| `make_latex.py` | Convert evaluation/paper/draft_en.md into an IEEEtran conference LaTeX file. |
+| `README.md` | 投稿排版：IEEEtran 会议格式 |
+| `draft_en.pdf` | 图 |
+| `draft_en.tex` | 论文 LaTeX 源文件 |
 | `tables.md` | 生成的表格（勿手改） |
 
 ## `evaluation/research`

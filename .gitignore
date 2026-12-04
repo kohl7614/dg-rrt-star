@@ -72,3 +72,9 @@ results_*.json
 *.docx
 *.pdf
 create_defense_ppt*.js
+
+# LaTeX build artifacts (evaluation/paper/submission)
+*.aux
+*.out
+*.toc
+*.synctex.gz

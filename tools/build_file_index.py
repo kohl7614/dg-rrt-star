@@ -275,7 +275,8 @@ def main():
         groups[top].append(f)
 
     order = ["README.md", "REPRODUCE.md", "FILE_INDEX.md",
-             "evaluation", "evaluation/paper", "evaluation/research",
+             "evaluation", "evaluation/paper", "evaluation/paper/submission",
+             "evaluation/research",
              "evaluation/research/results", "evaluation/research7d",
              "evaluation/research7d/results7d", "evaluation/research7d/figures7d",
              "evaluation/docs", "original-approach", "original-approach/planners",
