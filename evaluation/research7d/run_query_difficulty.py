@@ -116,7 +116,10 @@ def run_cell(args):
             raw = list(best) if best else []
         else:
             from run_prior_ablation import acquire
-            prior, _, _ = acquire(prob, seed)
+            # the prior must NOT be built with the compared arm's seed: with the
+            # same seed and an escalating budget the prior is literally the path
+            # classic1 would find, which makes "tube == classic1" an identity
+            prior, _, _ = acquire(prob, seed + 7919)
             if prior is None:
                 return {"n": n, "query": qi, "arm": arm, "success": False,
                         "cost": None, "ms": None}

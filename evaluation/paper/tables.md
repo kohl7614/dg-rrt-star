@@ -298,7 +298,7 @@ All three arms run once per query; the last column counts the queries where five
 | 障碍数 | 单次 RRT-Connect | 5 次重启 | 先验 + tube | 5 次重启失败 |
 |---|---|---|---|---|
 | 18 | 77% | 90% | 90% | 3/30 |
-| 24 | 37% | 37% | 37% | 19/30 |
+| 24 | 37% | 37% | 40% | 19/30 |
 
 
 ## 表 20  学习先验 vs 重启：同一 query 上的配对比较（每格 40 个 query）

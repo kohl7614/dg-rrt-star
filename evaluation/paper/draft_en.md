@@ -19,8 +19,9 @@ exogenous, injectable input, which lets us construct priors no model can produce
 including a near-optimal oracle prior — and measure the headroom. Across roughly 5 800
 planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that
 (i) a perfect prior lowers final path cost by only ~3%, concentrating its benefit in
-iterations-to-first-solution; (ii) in 7-DOF, the prior's real value is reliability:
-success rises from 12% to 100%; (iii) a 0.39 s training-free pipeline
+iterations-to-first-solution; (ii) in 7-DOF the prior raises success **against RRT\*** from
+12-77% to 53-100%, but a five-restart RRT-Connect already succeeds on all six scenes, so the
+reliability gain against that baseline is zero; (iii) a 0.39 s training-free pipeline
 (multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement
 pipeline that needs 2.74 s, at the same success rate. On eight public
 MovingAI mazes the prior cuts first-solution iterations by 58–60% while leaving final
@@ -168,10 +169,16 @@ priors, lands within 0.2% of every other: that map saturates and cannot discrimi
 on the 2D benchmark is therefore large in iterations and small in cost**, which is the pattern every
 later experiment reproduces.
 
-**4.2 7-DOF: the benefit is reliability (Table 3).** With self-collision enabled, only
-30–57% of random configurations are valid. Success rates: cluttered 12% → 53%, wall
-22% → 100%, sparse 77% → 100%. Final cost improves only on the sparse family
-(5.77 → 4.91).
+**4.2 7-DOF: what reliability is bought, and against what (Table 3).** With self-collision
+enabled only 30–57% of random configurations are valid. Against **RRT\*** the prior raises success
+from 12% to 53% (cluttered), 22% to 100% (wall) and 77% to 100% (sparse); final cost improves only
+on the sparse family (5.77 → 4.91).
+
+That comparator matters. A five-restart RRT-Connect already succeeds on all six scenes (§4.3), so
+**against the strongest classical pipeline the prior's reliability gain is zero** -- this section
+measures what the sampling mechanism contributes, not what beats the best cheap baseline. §4.11
+returns to this with a proper restart baseline, and §4.12 with a prior that carries outside
+information.
 
 ![Figure 3](figures/fig3_pareto.png)
 
@@ -425,44 +432,45 @@ that matter -- and every further step moves it somewhere else. The recommendatio
 round, no selection**, the same shape as the advice about priors generally: a cheap, correct nudge
 is worth more than an expensive optimisation of the nudge.
 
-**4.11 What makes a query hard: the query, not the obstacle count (Table 19, Figure 6).** Our
-first attempt at a difficulty axis varied the number of obstacles but re-drew the start/goal pair at
-every level, which produced a dramatic "collapse at 18 obstacles". That result does not survive a
+**4.11 What makes a query hard, and what a same-source prior can add (Table 19, Figure 6).** Two
+corrections are needed here, and both are ours.
+
+Our first attempt at a difficulty axis varied the number of obstacles but re-drew the start/goal pair
+at every level, which produced a dramatic "collapse at 18 obstacles". That result does not survive a
 control: with a single pair held valid at every density, success is 100% at 8 to 36 obstacles and at
 every step size we tried. Each point of the original curve was a different query, not a point on a
 dose-response curve.
 
-Difficulty therefore has to be measured over queries. Sampling 30 random queries at each of two
-densities, with all three arms facing the identical query:
+The second error is in this section's own comparison. The prior for the prior-plus-tube arm was
+acquired with the *same* seed as the single-attempt arm it is compared against, and `acquire`
+escalates its budget over a prefix of the same run, so the prior *was* that arm's path. The
+"identical success" reported in an earlier draft was therefore an identity, not a measurement. The
+numbers below use an independent prior seed.
+
+Difficulty has to be measured over queries. Sampling 30 random queries at each of two densities,
+with all three arms facing the identical query:
 
 | obstacles | one RRT-Connect | five restarts | prior + tube | queries where 5 fail |
 |---|---|---|---|---|
 | 18 | 77% | 90% | 90% | 3/30 |
-| 24 | 37% | 37% | 37% | 19/30 |
+| 24 | 37% | 37% | 40% | 19/30 |
 
 ![Figure 6](figures/fig6_regime.png)
 
 **Figure 6 - Success over random queries.** (a) At 18 obstacles the strong baseline and the prior
-pipeline both solve 90% of queries; at 24 both solve 37%. (b) Restricted to the queries where five
-restarts fail, the prior pipeline recovers nothing beyond a single attempt (33% = 33% at 18
-obstacles, 0% at 24).
+pipeline both solve 90% of queries; at 24 they solve 37% and 40%. (b) Restricted to the queries where
+five restarts fail, the prior pipeline adds one success at 24 obstacles (1/19 against 0/19).
 
-Two conclusions.
+Two conclusions, both weaker than what an earlier draft of this section claimed.
 
 First, **density changes the difficulty *distribution* rather than crossing a threshold**: at 18
-obstacles 90% of random queries are solvable, at 24 only 37%. There is no narrow band to target;
-there is a difficulty spread across queries, and which query you draw matters more than how many
-obstacles the workspace has.
+obstacles 90% of random queries are solvable, at 24 only 37-40%. There is no narrow band to target.
 
-Second, **a same-source prior cannot recover what its source cannot find.** On the queries where
-five restarts fail, the prior pipeline succeeds exactly as often as a single attempt (33% against
-33% at 18 obstacles; 0% at 24), because its prior is a path produced by that same planner. Even over
-all queries it never exceeds the strong baseline: 90% against 90%, 37% against 37%.
-
-This is the sharpest form of the paper's thesis. The prior is not a source of new capability; it is
-a way of re-using capability the planner already has, faster. A prior that carries information the
-planner cannot obtain by restarting -- a demonstration, a learned model trained on other scenes --
-is a different object, and §4.8's reproduction is the only evidence here about that case.
+Second, **with an independent seed a same-source prior adds almost nothing**: over all queries it is
+90% against 90% and 40% against 37%; on the hard subset it recovers one query in nineteen. With 30
+queries per density that difference is not distinguishable from zero. The prior is a path from the
+same planner, and a different seed gives a different path, not a better-informed one -- which is what
+§4.12 tests properly.
 
 **4.12 A prior from elsewhere does recover what retrying cannot (Table 20, Figure 7).** §4.11 shows
 that a prior produced by the planner itself buys nothing over restarting it, because its success is

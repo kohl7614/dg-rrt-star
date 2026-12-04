@@ -298,7 +298,7 @@ All three arms run once per query; the last column counts the queries where five
 | obstacles | one RRT-Connect | five restarts | prior + tube | queries where 5 restarts fail |
 | --- | --- | --- | --- | --- |
 | 18 | 77% | 90% | 90% | 3/30 |
-| 24 | 37% | 37% | 37% | 19/30 |
+| 24 | 37% | 37% | 40% | 19/30 |
 
 
 ## Table 20. Learned prior versus restarting: paired comparison on identical queries (40 queries per cell)
