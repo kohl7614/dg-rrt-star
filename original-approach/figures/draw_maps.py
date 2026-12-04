@@ -61,7 +61,7 @@ def build_20x20_maps():
 
 # ============================================================
 # Step 2: Upsample 20×20 → 32×32 (project's nearest-neighbor)
-#          gen_data_final_32.py lines 116-124
+#          data_heatmap_3maps.py lines 116-124
 # ============================================================
 
 def upsample_map(m_20: np.ndarray, size: int = 32) -> np.ndarray:

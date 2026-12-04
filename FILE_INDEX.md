@@ -4,7 +4,7 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **418** 个受版本控制的文件。
+共 **419** 个受版本控制的文件。
 
 ## 总览
 
@@ -17,7 +17,7 @@
 | `evaluation/research7d/results7d` | 23 | 7-DOF 逐次运行记录（表与图的唯一真源） |
 | `evaluation/research7d/figures7d` | 8 | 7-DOF 生成的图 |
 | `evaluation/docs` | 7 | 中文文档 |
-| `original-approach` | 28 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
+| `original-approach` | 29 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
 | `original-approach/planners` | 3 | 原方法的规划器实现 |
 | `original-approach/models` | 51 | 网络与扩散模型（含训练曲线、checkpoints） |
 | `original-approach/losses` | 3 | 损失函数 |
@@ -230,34 +230,35 @@
 
 | 文件 | 说明 |
 |---|---|
+| `HISTORY.md` | 原方法的脚本谱系与命名对照 |
 | `RESEARCH_NOTE.md` | 后续研究笔记：给 DG-RRT\* 换一个立足点 |
-| `add_conditions_to_data.py` | Add start/goal coordinates to existing training data by matching obstacle layouts. |
-| `analyze_heatmaps.py` | Deep heatmap analysis with mask-aware metrics. |
 | `config_reproduction.py` | DG-RRT* Paper Reproduction — Parameter Configuration File |
-| `diagnose_bottleneck.py` | Deep diagnosis: data quality, loss, model predictions. |
-| `diagnose_heatmap.py` | Diagnose diffusion heatmap quality: old vs new model on hard maps. |
+| `data_add_ends.py` | Add start/goal coordinates to existing training data by matching obstacle layouts. |
+| `data_heatmap_3maps.py` | Generate 32x32 training data: Informed RRT* paths → Gaussian heatmaps. |
+| `data_heatmap_3maps_ends.py` | Regenerate training data v2: includes start/goal coordinates for FiLM conditioning. |
+| `data_heatmap_varied.py` | A+C Dataset Generation: diverse maps × diverse start/goal pairs, optimal path only. |
+| `data_pathmask.py` | Generate path-mask training data using Informed RRT* paths. |
+| `data_pathmask_gauss.py` | Generate path-mask v2 training data with Gaussian disk masks (radius=1.0). |
+| `diag_bottleneck.py` | Deep diagnosis: data quality, loss, model predictions. |
+| `diag_heatmap_diffusion.py` | Diagnose diffusion heatmap quality: old vs new model on hard maps. |
+| `diag_heatmap_metrics.py` | Deep heatmap analysis with mask-aware metrics. |
+| `diag_heatmap_vs_gt.py` | Comprehensive heatmap validation: UNet_Medium direct regression vs Gaussian ground truth. |
 | `diffusion_utils.py` | DDPM beta schedule and DDIM sampling utilities. |
+| `eval_ablation_ddpm.py` | Step 6: DDPM diffusion model comparison experiment. |
+| `eval_ablation_p03.py` | Ablation experiment: RRT* vs Informed RRT* vs DG-RRT* with p=0.3. |
+| `eval_ablation_unet.py` | Step 6: Final ablation with UNet_Medium direct regression model. |
+| `eval_attention_adaptive.py` | Final evaluation: attention UNet + obstacle loss + adaptive sampling (p=0.1→0.5). |
 | `eval_extreme_quick.py` | Quick verify: extreme_narrow DG-RRT* (skeletonize + ellipse) vs Informed RRT*. |
-| `eval_final_hattention.py` | Final evaluation: attention UNet + obstacle loss + adaptive sampling (p=0.1→0.5). |
-| `eval_multi_dim.py` | Multi-dimensional evaluation: DG-RRT* vs RRT* on 3 maps. |
-| `gen_data_ac.py` | A+C Dataset Generation: diverse maps × diverse start/goal pairs, optimal path only. |
-| `gen_data_final_32.py` | Generate 32x32 training data: Informed RRT* paths → Gaussian heatmaps. |
-| `gen_data_v3.py` | Regenerate training data v2: includes start/goal coordinates for FiLM conditioning. |
-| `gen_path_mask_v2.py` | Generate path-mask v2 training data with Gaussian disk masks (radius=1.0). |
-| `generate_figure4_convergence.py` | Generate Figure 4: Convergence curves from actual experimental data (50 runs). |
-| `generate_path_mask_data.py` | Generate path-mask training data using Informed RRT* paths. |
+| `eval_multimap.py` | Multi-dimensional evaluation: DG-RRT* vs RRT* on 3 maps. |
+| `eval_reproduction_3maps.py` | Step 4: Full reproduction experiments. |
+| `fig_convergence.py` | Generate Figure 4: Convergence curves from actual experimental data (50 runs). |
 | `paper_revision_prompt.txt` | 文本记录 |
-| `run_ablation.py` | Ablation experiment: RRT* vs Informed RRT* vs DG-RRT* with p=0.3. |
-| `run_ablation_ddpm_32.py` | Step 6: DDPM diffusion model comparison experiment. |
-| `run_ablation_final_32.py` | Step 6: Final ablation with UNet_Medium direct regression model. |
-| `run_full_experiments_v2.py` | Step 4: Full reproduction experiments. |
-| `train_ac.py` | Train pure UNet_Medium for obstacle-map → heatmap regression. |
-| `train_ac_film.py` | Train UNet_Medium WITH FiLM condition on A+C diverse start/goal data. |
-| `train_ddpm_32.py` | Train DDPM diffusion model on 32x32 heatmap data. |
-| `train_final_32.py` | Train UNet_Medium on 32x32 heatmap prediction (direct, no diffusion). |
-| `train_final_hattention.py` | Train upgraded UNet with condition FiLM + obstacle-aware loss. |
-| `train_v2_final.py` | Train UNet_Medium with FiLM condition on start/goal coordinates. |
-| `validate_heatmap_final.py` | Comprehensive heatmap validation: UNet_Medium direct regression vs Gaussian ground truth. |
+| `train_ddpm_3maps.py` | Train DDPM diffusion model on 32x32 heatmap data. |
+| `train_unet_3maps.py` | Train UNet_Medium on 32x32 heatmap prediction (direct, no diffusion). |
+| `train_unet_3maps_film.py` | Train UNet_Medium with FiLM condition on start/goal coordinates. |
+| `train_unet_attention.py` | Train upgraded UNet with condition FiLM + obstacle-aware loss. |
+| `train_unet_varied.py` | Train pure UNet_Medium for obstacle-map → heatmap regression. |
+| `train_unet_varied_film.py` | Train UNet_Medium WITH FiLM condition on A+C diverse start/goal data. |
 
 ## `original-approach/planners`
 

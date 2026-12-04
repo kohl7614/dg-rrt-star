@@ -105,7 +105,7 @@ python evaluation/paper/make_figures.py     # 4 张图
 # ② 原方法（训练需要 torch；必须在 original-approach/ 目录内运行）
 pip install -r requirements.txt
 cd original-approach
-python train_final_32.py                    # 训练 UNet（参数见 config_reproduction.py）
+python train_unet_3maps.py                    # 训练 UNet（参数见 config_reproduction.py）
 ```
 
 完整步骤、数据下载与常见坑见 [`REPRODUCE.md`](REPRODUCE.md)。

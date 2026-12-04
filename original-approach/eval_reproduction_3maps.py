@@ -288,7 +288,7 @@ def main():
     # ================================================================
     # Figure 5: Heatmap Comparison (generated via separate script)
     # ================================================================
-    print("Figure 4 saved. Run validate_heatmap_final.py for Figure 5.")
+    print("Figure 4 saved. Run diag_heatmap_vs_gt.py for Figure 5.")
 
     # ================================================================
     # Save results

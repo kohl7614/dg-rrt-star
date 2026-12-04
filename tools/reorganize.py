@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Reorganise the dg-rrt-star repository into a legible, reproducible layout.
 
+.. deprecated:: 2026-12
+   **Superseded.**  The repository was restructured by hand into
+   ``evaluation/`` + ``original-approach/``, and the root scripts were renamed
+   (see ``original-approach/HISTORY.md``).  The move tables below still
+   describe the *old* plan, so this script no longer matches the tree and will
+   report most entries as conflicts.  It is kept as the record of that plan --
+   re-derive the tables before running it again.
+
 Design rules
 ------------
 1. **Never deletes anything.**  Every file is either kept or *moved* into

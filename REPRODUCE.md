@@ -116,13 +116,19 @@ python evaluation/research/repro_nirrt_compare.py      # 表 15
 
 ```bash
 cd original-approach
-python data/generate_training_data.py     # 造热力图标签
-python train/train_heatmap.py             # 训练 UNet
-python run_full_experiments_v2.py         # 复现实验
+
+python data_heatmap_3maps.py        # ① 造数据：3 图 × 1500 次 Informed RRT* → 32×32 热力图
+python train_unet_3maps.py          # ② 训练论文最终模型（UNet_Medium 直接回归）
+python eval_reproduction_3maps.py   # ③ 完整对比：4 方法 × 50 次 × 2000 迭代（Figure 4）
+python diag_heatmap_vs_gt.py        # ④ 热力图质量对比（Figure 5）
 ```
 
 参数以 `config_reproduction.py` 为唯一真源；论文数字见 `experiments/final_32_results/`
 与 `paper_revision_prompt.txt`。
+
+其余脚本是四条演化线（扩散 → 直接回归 → FiLM → 注意力/自适应 p）的探索记录，
+**每个脚本读什么、写什么、属于哪条线**，见 [`original-approach/HISTORY.md`](original-approach/HISTORY.md)。
+`data/`、`train/` 子目录里还有一份更早的实现，功能与上面四个脚本重叠，保留作对照。
 
 ---
 
