@@ -412,6 +412,38 @@ evaluation queries is selection bias, and picking it blind is a lottery. Reducin
 paths per round, early stopping, or an explicit entropy penalty — is the difference between a method
 that works and a method that sometimes works.
 
+**4.13 What to do about it: stop after one round (Table 18).** §4.12 leaves the round unselected,
+which is not usable advice. We tried the three obvious fixes, and all three fail:
+
+- *(i) Validation-based early stopping.* Watch a held-out validation query after each round, keep
+  the best round, stop when it stops improving. The signal is too noisy at 5 seeds: on two of the
+  three maps the selector never saw an improvement and **stopped at round 0, i.e. no training at
+  all**; on the third it picked round 3 when round 2 was best.
+- *(ii) Averaging the rounds.* Keep the heatmaps of the last K rounds and average them — one model
+  trained on six paths is noisy, several should agree on the corridor. No consistent win: the
+  average of five rounds is worse than uniform sampling on the narrow map (629 vs 414), and the
+  best ensemble member differs per map.
+- *(iii) More paths per round.* Training on 18 paths instead of 6 roughly halves the round-to-round
+  spread (547 → 342 iterations on the extreme map, 217 → 122 on the narrow one) but does **not**
+  make the curve monotone, so it treats the symptom rather than the cause.
+
+What does work is doing *nothing*: run one round and stop. Round 1 is in the top three on every map,
+captures 73–100% of the gain the best round achieves, and is within 0–12% of it, whereas a randomly
+chosen round is 25–30% worse (Table 18).
+
+| map | uniform | round 1 | random round (mean) | best round | round 1 vs uniform |
+|---|---|---|---|---|---|
+| narrow passage | 414 | 264 | 346 | 243 | −36% |
+| maze | 168 | 72 | 116 | 72 | −57% |
+| extreme narrow | 624 | 324 | 416 | 212 | −48% |
+
+The mechanism is a feedback loop with no fixed point: each round's predictor changes which samples
+the planner draws, which changes the paths it collects, which changes the predictor. One step of
+that loop is informative — it moves sampling to the corridors that matter — and every further step
+moves it somewhere else. The recommendation is therefore **one round, no selection**, which is the
+same shape as the recommendation for priors in general: a cheap, correct nudge is worth more than an
+expensive optimisation of the nudge.
+
 ## 5 Discussion: Where Priors Pay
 
 The results combine into a single boundary condition. A prior pays when the classical

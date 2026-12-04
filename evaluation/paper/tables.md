@@ -276,6 +276,19 @@ uniform = 第 0 轮（均匀 Informed RRT*）；最好/最差轮次按首解迭�
 | narrow_passage | 414 | 7 | 243 | 460 | -41% |
 
 
+## 表 18  该跑几轮：第 1 轮对比随机轮次与最优轮次（11 轮 × 20 种子）
+
+来源：`research/results\sil_long.json`
+
+随机轮次的期望 = 第 1..11 轮首解迭代的均值；最优轮 = 在同一测试集上挑（有选择性偏差，仅作上界）。
+
+| 地图 | uniform | 第 1 轮 | 随机轮次（期望） | 最优轮 | 第 1 轮相对 uniform |
+|---|---|---|---|---|---|
+| narrow passage | 414 | 264 | 346 | 243 | -36% |
+| maze | 168 | 72 | 116 | 72 | -57% |
+| extreme narrow | 624 | 324 | 416 | 212 | -48% |
+
+
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
 
 来源：`research/results\movingai_runs.json`

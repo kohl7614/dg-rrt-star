@@ -4,15 +4,15 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **433** 个受版本控制的文件。
+共 **441** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
 | `evaluation/paper` | 17 | 论文稿、表格与图 |
-| `evaluation/research` | 31 | ★ 评测研究（2D） |
-| `evaluation/research/results` | 17 | 2D 评测的逐次运行记录 |
+| `evaluation/research` | 36 | ★ 评测研究（2D） |
+| `evaluation/research/results` | 20 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 51 | ★ 评测研究（7-DOF） |
 | `evaluation/research7d/results7d` | 24 | 7-DOF 逐次运行记录（表与图的唯一真源） |
 | `evaluation/research7d/figures7d` | 8 | 7-DOF 生成的图 |
@@ -71,6 +71,7 @@
 | `calibrate_priors.py` | Calibrate prior sharpness using a task-relevant diagnostic. |
 | `configs.py` | 地图与先验的配置定义 |
 | `experiments.py` | 主实验（study A）：先验种类 × 地图 × 种子的批量运行 |
+| `sil_rounds.png` | 论文/答辩用图 |
 | `harness.py` | ★ 2D 评测框架：把“先验”作为外生变量注入（oracle/corridor/random/flat），并复用未修改的 RRT* |
 | `inspect_results.py` | Print a compact view of a results json. |
 | `learned_prior.py` | 用 numpy 训练的小型 MLP 先验（无 torch），作为“真正学出来的先验”的旁证 |
@@ -81,10 +82,14 @@
 | `report.md` | DG-RRT* follow-up — results |
 | `report_f.md` | Study F — prior as sampler vs prior as initial solution |
 | `report_sil.md` | SIL-RRT\*：自模仿学习采样分布的复现 |
+| `report_sil_fix.md` | 自模仿学习该怎么用：三条修法都失败，答案是"只跑一轮" |
 | `repro_nirrt_compare.py` | 复现分析：Neural RRT* vs RRT*（论文表 15） |
 | `changelog.txt` | 文本记录 |
 | `run_movingai.py` | 公开基准对比：RRT*/Informed/oracle/corridor/random（论文表 9） |
+| `sil_ensemble.py` | SIL-Ens: average the self-imitation rounds instead of choosing one. |
+| `sil_morepaths.py` | Does the instability come from too little data per round? |
 | `sil_rrt_star.py` | SIL-RRT*: self-imitation learning of a sampling distribution. |
+| `sil_vsil.py` | V-SIL-RRT*: self-imitation with a validation-selected stopping round. |
 | `smoke.py` | Smoke test: run the repo's own RRT* on a 100x100 map and time it. |
 | `study_d.py` | 机制消融 D：先验当采样分布 vs 当初始解 |
 | `study_e.py` | 机制消融 E：先验精度的影响 |
@@ -107,10 +112,13 @@
 | `movingai_runs.json` | 运行记录（400 条） |
 | `nirrt_reproduction.json` | 配置/结果（2 个键：per_method, tests…） |
 | `nirrt_reproduction.md` | 复现结果：Neural RRT\*（作者 U-Net 流水线）vs RRT\* |
+| `sil_ensemble.json` | 配置/结果（2 个键：arms, per_map…） |
 | `sil_long.json` | 配置/结果（4 个键：train, eval, rounds, eval_seeds…） |
 | `sil_long.md` | SIL-RRT* 长程实验（11 轮自模仿） |
+| `sil_morepaths.json` | 配置/结果（4 个键：queries, rounds, per_map, summary…） |
 | `sil_rrt_star.json` | 配置/结果（2 个键：train, eval…） |
 | `sil_rrt_star_long.json` | 配置/结果（4 个键：train, eval, rounds, eval_seeds…） |
+| `sil_vsil.json` | 配置/结果（4 个键：rounds, patience, train, per_map…） |
 | `study_a.json` | 运行记录（1200 条） |
 | `study_b.json` | 运行记录（960 条） |
 | `study_c.json` | 运行记录（240 条） |

@@ -34,6 +34,7 @@ CAPTIONS = {
     13: "Metric dependence: the prior arm against each baseline under four cost definitions",
     14: "Pre-registered forward validation on 8 fresh scenes",
     15: "Reproduction of a published learned method: Neural RRT* (the authors' U-Net pipeline) versus RRT*",
+    18: "How many rounds to run: round 1 against a random round and the best round (11 rounds x 20 seeds)",
     17: "SIL-RRT* self-imitation: performance after each round on the same held-out queries",
     16: "Strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube (6 scenes x 20 seeds)",
 }

@@ -412,6 +412,30 @@ def table_sil():
                        body))
 
 
+def table_sil_fix():
+    path = os.path.join(R2, "sil_long.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    evals = d["eval"]
+    mapname = {"narrow_passage": "narrow passage", "maze": "maze",
+               "extreme_narrow": "extreme narrow"}
+    body = []
+    for m in ("narrow_passage", "maze", "extreme_narrow"):
+        f = {e["stage"]: e["first_iter"] for e in evals if e["map"] == m}
+        rest = [f[k] for k in sorted(f) if k > 0 and f[k]]
+        base = f[0]
+        body.append([mapname[m], f"{base:.0f}", f"{rest[0]:.0f}",
+                     f"{np.mean(rest):.0f}", f"{min(rest):.0f}",
+                     f"{(rest[0]-base)/base*100:+.0f}%"])
+    return ("表 18  该跑几轮：第 1 轮对比随机轮次与最优轮次（11 轮 × 20 种子）",
+            os.path.join("research/results", "sil_long.json"),
+            "随机轮次的期望 = 第 1..11 轮首解迭代的均值；最优轮 = 在同一测试集上挑"
+            "（有选择性偏差，仅作上界）。\n\n"
+            + md_table(["地图", "uniform", "第 1 轮", "随机轮次（期望）", "最优轮",
+                        "第 1 轮相对 uniform"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -445,7 +469,7 @@ def main():
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
            table_metric_dependence, table_forward, table_reproduction,
-           table_bitstar, table_sil, table_movingai]
+           table_bitstar, table_sil, table_sil_fix, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:
