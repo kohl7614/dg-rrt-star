@@ -389,6 +389,30 @@ def table_bitstar():
             note + "\n\n" + md_table(["方法", "成功率", "代价", "时间 (s)"], body))
 
 
+def table_sil():
+    path = os.path.join(R2, "sil_rrt_star.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    evals = d["eval"]
+    stages = sorted({e["stage"] for e in evals})
+    maps = sorted({e["map"] for e in evals})
+    body = []
+    for m in maps:
+        for s in stages:
+            e = next((x for x in evals if x["map"] == m and x["stage"] == s), None)
+            if e is None:
+                continue
+            body.append([m, s, f"{e['success']:.0%}",
+                         f"{e['first_iter']:.0f}" if e["first_iter"] else "-",
+                         f"{e['cost']:.2f}" if e["cost"] else "-"])
+    train = ", ".join(f"iter {t['iteration']}: {t['paths']} paths" for t in d["train"])
+    return ("表 17  SIL-RRT* 自模仿学习：每轮在同一批留出查询上的表现",
+            os.path.join("research/results", "sil_rrt_star.json"),
+            f"训练：{train}。stage 0 = 均匀 Informed RRT*，stage k = 第 k 轮自训练后的模型。\n\n"
+            + md_table(["地图", "stage", "成功率", "首解迭代", "代价"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -422,7 +446,7 @@ def main():
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
            table_metric_dependence, table_forward, table_reproduction,
-           table_bitstar, table_movingai]
+           table_bitstar, table_sil, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:

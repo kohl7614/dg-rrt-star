@@ -32,9 +32,14 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 
-REPO = os.environ.get("DGRRT_REPO", r"D:\Harness\阅读科研项目\repo")
-if REPO not in sys.path:
-    sys.path.insert(0, REPO)
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(_HERE))          # repository root
+_ORIG = os.path.join(_ROOT, "original-approach")         # utils/, planners/, ...
+REPO = os.environ.get("DGRRT_REPO", _ORIG)
+for _p in (REPO, _ROOT):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
 
 from utils.grid_map import GridMap                                  # noqa: E402
 from utils.geometry import euclidean_distance, steer                # noqa: E402

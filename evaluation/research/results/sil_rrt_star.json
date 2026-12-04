@@ -1,0 +1,131 @@
+{
+  "train": [
+    {
+      "iteration": 0,
+      "paths": 6,
+      "cells": 40388
+    },
+    {
+      "iteration": 1,
+      "paths": 6,
+      "cells": 40388
+    },
+    {
+      "iteration": 2,
+      "paths": 6,
+      "cells": 40388
+    },
+    {
+      "iteration": 3,
+      "paths": 6,
+      "cells": 40388
+    }
+  ],
+  "eval": [
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "success": 0.9,
+      "first_iter": 468.0,
+      "cost": 80.14940937452565
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 301.8,
+      "cost": 80.46412434962728
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 262.7,
+      "cost": 80.71003215892628
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 3,
+      "success": 1.0,
+      "first_iter": 413.1,
+      "cost": 80.57356324383004
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 4,
+      "success": 1.0,
+      "first_iter": 431.0,
+      "cost": 80.91601216829882
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 27.4,
+      "cost": 81.00617260431451
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 33.2,
+      "cost": 81.00617260431461
+    },
+    {
+      "map": "maze",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 37.0,
+      "cost": 81.00617260431484
+    },
+    {
+      "map": "maze",
+      "stage": 3,
+      "success": 1.0,
+      "first_iter": 28.8,
+      "cost": 81.00617260431454
+    },
+    {
+      "map": "maze",
+      "stage": 4,
+      "success": 1.0,
+      "first_iter": 41.5,
+      "cost": 81.00617260431454
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 1166.2,
+      "cost": 106.1214577562472
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "success": 0.8,
+      "first_iter": 723.0,
+      "cost": 90.67697190142655
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 2,
+      "success": 0.9,
+      "first_iter": 938.0,
+      "cost": 90.54734199915714
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 3,
+      "success": 0.7,
+      "first_iter": 1026.5714285714287,
+      "cost": 90.56338860855246
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 4,
+      "success": 0.8,
+      "first_iter": 937.25,
+      "cost": 90.47613734548219
+    }
+  ]
+}

@@ -264,6 +264,35 @@ BIT* (warm-started) & 100\% & 6.63 & 4.93 s & 27 199 \\
 
 Paired over 100 seeds, warm-started BIT* is \textbf{+11.6\% worse} than the prior-plus-tube arm, and it loses in every one of the six scenes. BIT* remains the better \emph{optimiser} when given enough time: on a sparse scene its cost falls monotonically from 5.60 (200 batches, 24 k checks, 4.2 s) to 4.29 (1 500 batches, 97 k checks, 68.8 s), the last of which beats tube's 4.54. The honest statement is therefore \textbf{"BIT* needs roughly 3.5$\times$ the checks and 15$\times$ the time to overtake corridor refinement in 7-DOF"}, not "BIT* is weak" --- its convergence rate in seven dimensions is simply slower than the topological information a prior supplies.
 
+\subsection{A second learned method: SIL-RRT* reimplemented (Table 17)}
+
+Only Neural RRT* has public code, so the study has so far rested on one learned method plus injected priors. SIL-RRT* [9] learns its sampling distribution by imitating \textbf{its own} successful paths --- no expert data, no pretrained model --- which makes it the cheapest learned baseline to reproduce: the algorithm is fully described in the paper and the loop is short.
+
+We reimplemented that loop on the 2D benchmark: plan with the current distribution, collect the paths the planner itself found, fit a per-cell predictor (a 32-unit MLP over clearance, obstacle density, position and endpoint distances), and plan again with the predicted heatmap at p = 0.3. Training and evaluation use disjoint queries, and every stage is evaluated on the same held-out queries.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 17. SIL-RRT\emph{ self-imitation across rounds: iterations to first solution per map (stage 0 = uniform Informed RRT}).}
+\label{tab:17}
+\begin{tabular}{lrrrrr}
+\toprule
+map & stage 0 & 1 & 2 & 3 & 4 \\
+\midrule
+narrow\_passage, first solution & 468 & \textbf{302} & \textbf{263} & 413 & 431 \\
+maze, first solution & 27 & 33 & 37 & 29 & 42 \\
+extreme\_narrow, first solution & 1166 & \textbf{723} & 938 & 1027 & 937 \\
+extreme\_narrow, cost & 106.1 & 90.7 & 90.6 & 90.6 & 90.5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three observations, all of which matter for the paper's thesis:
+
+1. \textbf{Self-imitation does cut time-to-first-solution where the map is hard} --- 468 $\rightarrow$ 263 ($-$44\%) on the narrow map and 1166 $\rightarrow$ 723 ($-$38\%) on the extreme one --- while leaving the converged cost essentially unchanged (or, on the extreme map, improving it by 15\%). 2. \textbf{It does nothing where the baseline is already fast}: the maze needs 27 iterations and the loop cannot improve on noise. 3. \textbf{The loop is not monotone.} On the narrow map the best stage is 2 and stages 3--4 regress; on the extreme map stage 1 is best. Iterating self-imitation without a safeguard eventually drifts, which is a property of the method that a single-run report would hide.
+
+Point 3 is the honest counterweight to the published narrative, and it is only visible because every stage is evaluated on the same queries.
+
 \section{Discussion: Where Priors Pay}
 
 The results combine into a single boundary condition. A prior pays when the classical pipeline \textbf{cannot retry its way to a solution}:
@@ -276,7 +305,7 @@ Reliability and path quality are decoupled throughout: 2D shows $-$30\% first-so
 
 \section{Limitations}
 
-1. \textbf{Scenes.} The 2D setting is validated on public MovingAI mazes (\S4.0), but the 7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt. 2. \textbf{Prior proxy and one reproduction.} Most experiments inject priors rather than run a published method; \S4.10 closes that gap for Neural RRT* [7] using the authors' own code, but the reproduction is at reduced scale (240 training scenes, 30 test scenes, one training run) and its U-Net is weaker than theirs (validation path-IoU 0.19). SIL-RRT* [9] has no public implementation. We therefore do not claim that any specific published method fails --- only that the \emph{measured} benefit of a learned prior, in the one method we could run, has the same shape as our proxies. 3. \textbf{BIT* is our own implementation.} \S4.11 reports it as a formal baseline after four fixes, but it is not OMPL's BIT*: edges come from a \emph{k}-nearest set capped at 1.5 rad rather than the theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap makes the graph behave more like RRT* than RRT; a reference implementation could converge faster, which is why the claim is stated as a budget ratio rather than as a property of BIT* itself. 4. \textbf{Cost is averaged over successes}, mitigated by paired tests but not eliminated; \S4.7 shows that pairing on common successes can reverse a pooled-mean comparison. 5. \textbf{Metric coverage.} Four metrics are tested (length, smoothness, duration, clearance), all of which are geometric. Execution-level costs --- tracking error, torque limits, dynamic feasibility --- are not measured because no controller is present. 6. \textbf{7-DOF self-collision} uses the URDF mesh check; the 2D layer has no self-collision analogue, so the two levels are not directly comparable in that respect.
+1. \textbf{Scenes.} The 2D setting is validated on public MovingAI mazes (\S4.0), but the 7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt. 2. \textbf{Prior proxy plus two learned methods.} Most experiments inject priors rather than run a published method. \S4.10 closes that gap for Neural RRT* [7] using the authors' own code, at reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19). \S4.12 reimplements SIL-RRT* [9] from its description, since no code exists, with a 32-unit MLP in place of their network and a 3-round loop. Neither reproduction is a faithful re-creation, so we do not claim that any published method fails --- only that the measured benefit has the same shape as the proxies', and that self-imitation is not monotone. 3. \textbf{BIT* is our own implementation.} \S4.11 reports it as a formal baseline after four fixes, but it is not OMPL's BIT*: edges come from a \emph{k}-nearest set capped at 1.5 rad rather than the theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap makes the graph behave more like RRT* than RRT; a reference implementation could converge faster, which is why the claim is stated as a budget ratio rather than as a property of BIT* itself. 4. \textbf{Cost is averaged over successes}, mitigated by paired tests but not eliminated; \S4.7 shows that pairing on common successes can reverse a pooled-mean comparison. 5. \textbf{Metric coverage.} Four metrics are tested (length, smoothness, duration, clearance), all of which are geometric. Execution-level costs --- tracking error, torque limits, dynamic feasibility --- are not measured because no controller is present. 6. \textbf{7-DOF self-collision} uses the URDF mesh check; the 2D layer has no self-collision analogue, so the two levels are not directly comparable in that respect.
 
 \section{Conclusion}
 

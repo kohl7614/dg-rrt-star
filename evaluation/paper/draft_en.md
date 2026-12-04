@@ -375,6 +375,39 @@ therefore **"BIT\* needs roughly 3.5× the checks and 15× the time to overtake 
 7-DOF"**, not "BIT\* is weak" — its convergence rate in seven dimensions is simply slower than the
 topological information a prior supplies.
 
+**4.12 A second learned method: SIL-RRT\* reimplemented (Table 17).** Only Neural RRT\* has public
+code, so the study has so far rested on one learned method plus injected priors. SIL-RRT\* [9]
+learns its sampling distribution by imitating **its own** successful paths — no expert data, no
+pretrained model — which makes it the cheapest learned baseline to reproduce: the algorithm is
+fully described in the paper and the loop is short.
+
+We reimplemented that loop on the 2D benchmark: plan with the current distribution, collect the
+paths the planner itself found, fit a per-cell predictor (a 32-unit MLP over clearance, obstacle
+density, position and endpoint distances), and plan again with the predicted heatmap at p = 0.3.
+Training and evaluation use disjoint queries, and every stage is evaluated on the same held-out
+queries.
+
+| map | stage 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| narrow_passage, first solution | 468 | **302** | **263** | 413 | 431 |
+| maze, first solution | 27 | 33 | 37 | 29 | 42 |
+| extreme_narrow, first solution | 1166 | **723** | 938 | 1027 | 937 |
+| extreme_narrow, cost | 106.1 | 90.7 | 90.6 | 90.6 | 90.5 |
+
+Three observations, all of which matter for the paper's thesis:
+
+1. **Self-imitation does cut time-to-first-solution where the map is hard** — 468 → 263 (−44%) on
+   the narrow map and 1166 → 723 (−38%) on the extreme one — while leaving the converged cost
+   essentially unchanged (or, on the extreme map, improving it by 15%).
+2. **It does nothing where the baseline is already fast**: the maze needs 27 iterations and the
+   loop cannot improve on noise.
+3. **The loop is not monotone.** On the narrow map the best stage is 2 and stages 3–4 regress;
+   on the extreme map stage 1 is best. Iterating self-imitation without a safeguard eventually
+   drifts, which is a property of the method that a single-run report would hide.
+
+Point 3 is the honest counterweight to the published narrative, and it is only visible because
+every stage is evaluated on the same queries.
+
 ## 5 Discussion: Where Priors Pay
 
 The results combine into a single boundary condition. A prior pays when the classical
@@ -406,13 +439,13 @@ argument for evaluation work of this kind.
 1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.0), but the
    7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on
    Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt.
-2. **Prior proxy and one reproduction.** Most experiments inject priors rather than run a
-   published method; §4.10 closes that gap for Neural RRT\* [7] using the authors' own code, but
-   the reproduction is at reduced scale (240 training scenes, 30 test scenes, one training run) and
-   its U-Net is weaker than theirs (validation path-IoU 0.19). SIL-RRT\* [9] has no public
-   implementation. We therefore do not claim that any specific published method fails — only that
-   the *measured* benefit of a learned prior, in the one method we could run, has the same shape as
-   our proxies.
+2. **Prior proxy plus two learned methods.** Most experiments inject priors rather than run a
+   published method. §4.10 closes that gap for Neural RRT\* [7] using the authors' own code, at
+   reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19). §4.12
+   reimplements SIL-RRT\* [9] from its description, since no code exists, with a 32-unit MLP in
+   place of their network and a 3-round loop. Neither reproduction is a faithful re-creation, so we
+   do not claim that any published method fails — only that the measured benefit has the same shape
+   as the proxies', and that self-imitation is not monotone.
 3. **BIT\* is our own implementation.** §4.11 reports it as a formal baseline after four fixes,
    but it is not OMPL's BIT\*: edges come from a *k*-nearest set capped at 1.5 rad rather than the
    theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap

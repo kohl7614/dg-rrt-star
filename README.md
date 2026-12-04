@@ -44,7 +44,7 @@ and the bar any learned prior must clear is set by near-free classical pipelines
 | 想了解 | 点这里 |
 |---|---|
 | 论文（英文稿） | [`evaluation/paper/draft_en.md`](evaluation/paper/draft_en.md) |
-| 全部数字 | [`evaluation/paper/tables.md`](evaluation/paper/tables.md)（15 张表，全部由脚本从逐次运行记录重算） |
+| 全部数字 | [`evaluation/paper/tables.md`](evaluation/paper/tables.md)（17 张表，全部由脚本从逐次运行记录重算） |
 | 图 | [`evaluation/paper/figures/`](evaluation/paper/figures)（4 张，PDF + PNG） |
 | 7-DOF 完整研究报告 | [`evaluation/research7d/README.md`](evaluation/research7d/README.md)（800 行，含 5 次失败尝试与每次结论修正） |
 | **每个文件是干什么的** | [`FILE_INDEX.md`](FILE_INDEX.md)（418 个文件，逐个一句话） |
@@ -135,7 +135,10 @@ python train_unet_3maps.py                    # 训练 UNet（参数见 config_r
 - [x] 前瞻验证（预注册，**推翻自己两条结论**）
 - [x] 指标依赖检验（四指标，发现裕度权衡）
 - [x] 显著性重算（bootstrap CI + Holm 校正，降级一条结论）
-- [x] 复现已发表方法（Neural RRT\*，作者代码，−21.5% 首解 / −0.4% 最终代价）
+- [x] 复现已发表方法①：Neural RRT\*（作者代码，−21.5% 首解 / −0.4% 最终代价）
+- [x] 复现已发表方法②：SIL-RRT\*（无公开代码，按论文重写；难图首解 −44%，但循环非单调）
+- [x] 最强渐近最优基线：BIT\*（修复 4 个 bug；等时间下输给先验+tube 11.6%）
+- [x] 全部 17 张表进入投稿 PDF（8 页）
 - [x] 文件索引与复现文档
 
 **未完成 / 已知局限**

@@ -263,6 +263,31 @@ paired n = 100: BIT* is +11.6% versus prior+tube (6.63 vs 5.94), equal wall cloc
 | prior + tube | 100% | 5.94 | 5.26 |
 
 
+## Table 17. SIL-RRT* self-imitation: performance after each round on the same held-out queries
+
+source: `research/results\sil_rrt_star.json`
+
+训练：iter 0: 6 paths, iter 1: 6 paths, iter 2: 6 paths, iter 3: 6 paths。stage 0 = 均匀 Informed RRT*, stage k = 第 k 轮自训练后的模型。
+
+| map | stage | success | first-solution iterations | cost |
+| --- | --- | --- | --- | --- |
+| extreme_narrow | 0 | 100% | 1166 | 106.12 |
+| extreme_narrow | 1 | 80% | 723 | 90.68 |
+| extreme_narrow | 2 | 90% | 938 | 90.55 |
+| extreme_narrow | 3 | 70% | 1027 | 90.56 |
+| extreme_narrow | 4 | 80% | 937 | 90.48 |
+| maze | 0 | 100% | 27 | 81.01 |
+| maze | 1 | 100% | 33 | 81.01 |
+| maze | 2 | 100% | 37 | 81.01 |
+| maze | 3 | 100% | 29 | 81.01 |
+| maze | 4 | 100% | 42 | 81.01 |
+| narrow_passage | 0 | 90% | 468 | 80.15 |
+| narrow_passage | 1 | 100% | 302 | 80.46 |
+| narrow_passage | 2 | 100% | 263 | 80.71 |
+| narrow_passage | 3 | 100% | 413 | 80.57 |
+| narrow_passage | 4 | 100% | 431 | 80.92 |
+
+
 ## Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)
 
 source: `research/results\movingai_runs.json`
