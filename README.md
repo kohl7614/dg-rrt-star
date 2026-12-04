@@ -4,10 +4,10 @@
 > with ~6 000 controlled planning runs across 2D grids and a 7-DOF KUKA iiwa — **how much of
 > the reported benefit is really the prior**, and where a prior is genuinely worth its cost.
 
-[![paper](https://img.shields.io/badge/paper-draft__en.md-blue)](paper/draft_en.md)
-[![tables](https://img.shields.io/badge/15_tables-auto--generated-green)](paper/tables.md)
+[![paper](https://img.shields.io/badge/paper-draft__en.md-blue)](evaluation/paper/draft_en.md)
+[![tables](https://img.shields.io/badge/15_tables-auto--generated-green)](evaluation/paper/tables.md)
 [![reproduce](https://img.shields.io/badge/reproduce-REPRODUCE.md-orange)](REPRODUCE.md)
-[![files](https://img.shields.io/badge/all_416_files-indexed-lightgrey)](FILE_INDEX.md)
+[![files](https://img.shields.io/badge/all_418_files-indexed-lightgrey)](FILE_INDEX.md)
 
 ### Key results
 
@@ -27,16 +27,15 @@ and the bar any learned prior must clear is set by near-free classical pipelines
 
 ## 这个仓库是什么
 
-两件事放在一起：
+**两个顶层目录，对应两段工作：**
 
-1. **原论文方法（DG-RRT\*）**：UNet 从障碍物地图回归路径热力图，RRT\* 以概率 `p` 从热力图采样。
-   代码在 `planners/`、`models/`、`losses/`、`utils/`、`train/`，训练脚本在根目录。
-2. **后续评测研究**：把"先验"当作可注入的外生变量，用 2D 栅格、MovingAI 公开基准、
-   7-DOF 机械臂（KUKA iiwa + PyBullet + 自碰撞）三种规模，量化它到底买到了什么。
-   代码在 `research/`、`research7d/`，论文在 `paper/`。
+| 目录 | 内容 | 需要 GPU？ |
+|---|---|---|
+| **`evaluation/`** | 后续评测研究：2D 栅格、MovingAI 公开基准、7-DOF 机械臂、论文与表图 | 不需要（复现别人的方法时才要）|
+| **`original-approach/`** | 原论文方法 **DG-RRT\***：UNet 回归路径热力图 → 引导 RRT\* 采样 | 训练时需要 |
 
-**最有价值的部分不是方法，而是评测**：我们先测出上界（完美先验只值 3%），
-再造出最强非学习基线（0.39 秒），最后用预注册的前瞻验证推翻了自己两条结论。
+**最有价值的部分是评测**：先测出上界（完美先验只值 ~3%），再造出最强非学习基线（0.39 秒），
+最后用**预注册的前瞻验证**推翻了自己两条结论。
 
 ---
 
@@ -44,14 +43,14 @@ and the bar any learned prior must clear is set by near-free classical pipelines
 
 | 想了解 | 点这里 |
 |---|---|
-| 论文（英文稿） | [`paper/draft_en.md`](paper/draft_en.md) |
-| 全部数字 | [`paper/tables.md`](paper/tables.md)（15 张表，全部由脚本从逐次运行记录重算） |
-| 图 | [`paper/figures/`](paper/figures)（4 张，PDF + PNG） |
-| 7-DOF 完整研究报告 | [`research7d/README.md`](research7d/README.md)（800 行，含 5 次失败尝试与每次结论修正） |
-| **每个文件是干什么的** | [`FILE_INDEX.md`](FILE_INDEX.md)（416 个文件，逐个一句话） |
+| 论文（英文稿） | [`evaluation/paper/draft_en.md`](evaluation/paper/draft_en.md) |
+| 全部数字 | [`evaluation/paper/tables.md`](evaluation/paper/tables.md)（15 张表，全部由脚本从逐次运行记录重算） |
+| 图 | [`evaluation/paper/figures/`](evaluation/paper/figures)（4 张，PDF + PNG） |
+| 7-DOF 完整研究报告 | [`evaluation/research7d/README.md`](evaluation/research7d/README.md)（800 行，含 5 次失败尝试与每次结论修正） |
+| **每个文件是干什么的** | [`FILE_INDEX.md`](FILE_INDEX.md)（418 个文件，逐个一句话） |
 | 怎么复现 | [`REPRODUCE.md`](REPRODUCE.md) |
-| 一页纸结论 | [`docs/06-总结-先验到底买什么.md`](docs/06-总结-先验到底买什么.md) |
-| 复现别人方法的记录 | [`research/REPRODUCTION_NOTES.md`](research/REPRODUCTION_NOTES.md) |
+| 一页纸结论 | [`evaluation/docs/06-总结-先验到底买什么.md`](evaluation/docs/06-总结-先验到底买什么.md) |
+| 复现别人方法的记录 | [`evaluation/research/REPRODUCTION_NOTES.md`](evaluation/research/REPRODUCTION_NOTES.md) |
 
 ---
 
@@ -59,30 +58,36 @@ and the bar any learned prior must clear is set by near-free classical pipelines
 
 ```
 .
-├── README.md / REPRODUCE.md / FILE_INDEX.md    # 门面：概览、复现、文件索引
+├── README.md / REPRODUCE.md / FILE_INDEX.md     # 门面：概览、复现、文件索引
+├── requirements.txt                             # 原方法依赖（torch）
+├── requirements-research.txt                    # 评测依赖（无 torch）
 │
-├── planners/  models/  losses/  utils/  train/  # ① 原论文方法（DG-RRT*）
-├── experiments/  figures/  data/                #    原论文实验结果与图
-├── *.py（根目录 30 个）                          #    各版本训练/造数据/评测脚本
-├── config_reproduction.py                       #    论文参数的唯一真源
+├── evaluation/                                  # ② 评测研究（本研究的主体）
+│   ├── paper/                                   #    论文稿 + 表格生成 + 画图
+│   │   ├── draft_en.md  draft.md                #    英文稿（投稿版）/ 中文稿
+│   │   ├── build_tables.py  make_figures.py     #    从逐次运行记录重算全部表与图
+│   │   └── tables.md  figures/                  #    生成结果
+│   ├── research/                                #    2D：先验注入框架、MovingAI、学习先验旁证、复现分析
+│   │   ├── harness.py                           #    ★ 先验注入框架
+│   │   ├── movingai.py  run_movingai.py         #    公开基准
+│   │   ├── learned_prior.py                     #    numpy 训练的小型学习先验
+│   │   ├── repro_nirrt_compare.py               #    复现已发表方法的分析
+│   │   └── results/                             #    逐次运行记录
+│   ├── research7d/                              #    7-DOF：场景、规划器、全部实验
+│   │   ├── problem.py  planners7d.py            #    ★ 场景与规划器
+│   │   ├── run_*.py  analyze_*.py               #    各实验与统计
+│   │   ├── PREREGISTRATION.md                   #    前瞻验证的预注册
+│   │   ├── results7d/  figures7d/                #    逐次运行记录与图
+│   │   └── README.md                            #    完整研究报告
+│   └── docs/                                    #    中文文档 01–06
 │
-├── research/                                    # ② 评测研究：2D
-│   ├── harness.py                                #    先验注入框架（★ 核心）
-│   ├── movingai.py  run_movingai.py              #    公开基准
-│   ├── learned_prior.py                          #    用 numpy 训练的小型学习先验
-│   ├── repro_nirrt_compare.py                    #    复现已发表方法
-│   └── results/                                  #    逐次运行记录
+├── original-approach/                           # ① 原论文方法 DG-RRT*
+│   ├── planners/  models/  losses/  utils/  train/   # 规划器、UNet、损失、栅格地图、训练
+│   ├── data/  experiments/  figures/            # 训练数据脚本、实验记录、论文图
+│   ├── config_reproduction.py                   # 论文参数的唯一真源
+│   └── *.py                                     # 26 个训练/造数据/评测脚本（各版本）
 │
-├── research7d/                                  # ② 评测研究：7-DOF
-│   ├── problem.py  planners7d.py                 #    场景与规划器（★ 核心）
-│   ├── run_*.py                                  #    各实验（基线/消融/预算/保险/前瞻/指标）
-│   ├── analyze_*.py                              #    统计（含 bootstrap CI 与 Holm 校正）
-│   ├── PREREGISTRATION.md                        #    前瞻验证的预注册
-│   ├── results7d/  figures7d/                     #    逐次运行记录与图
-│   └── README.md                                 #    完整研究报告
-│
-├── paper/                                       # 论文稿 + 表格生成 + 画图
-└── docs/                                        # 中文文档 01–06
+└── tools/                                       # 文件索引生成器、目录整理脚本
 ```
 
 完整的逐文件说明见 [`FILE_INDEX.md`](FILE_INDEX.md)。
@@ -92,16 +97,21 @@ and the bar any learned prior must clear is set by near-free classical pipelines
 ## 快速开始
 
 ```bash
-# 只需要研究部分时（不需要 torch / GPU）
+# ① 只是想看/复现评测研究（不需要 torch，不需要 GPU）
 pip install -r requirements-research.txt
-python paper/build_tables.py     # 15 张表，从 results7d/*.json 重算
-python paper/make_figures.py     # 4 张图
+python evaluation/paper/build_tables.py     # 15 张表，从 results7d/*.json 重算
+python evaluation/paper/make_figures.py     # 4 张图
 
-# 原方法（训练需要 torch）
+# ② 原方法（训练需要 torch；必须在 original-approach/ 目录内运行）
 pip install -r requirements.txt
+cd original-approach
+python train_final_32.py                    # 训练 UNet（参数见 config_reproduction.py）
 ```
 
 完整步骤、数据下载与常见坑见 [`REPRODUCE.md`](REPRODUCE.md)。
+
+> ⚠️ 原方法的脚本用相对路径读写 `data/`、`experiments/`、`figures/`，
+> **必须在 `original-approach/` 目录内运行**，否则找不到数据。
 
 ---
 
@@ -109,7 +119,7 @@ pip install -r requirements.txt
 
 **已完成**
 
-- [x] 2D oracle 上界：完美先验只降代价 3%
+- [x] 2D oracle 上界：完美先验只降代价 ~3%
 - [x] 机制消融：先验当采样分布 vs 当初始解 + 走廊精修
 - [x] MovingAI 公开基准复验（−58~60% 首解 / +0.4% 代价）
 - [x] 7-DOF：自碰撞、先验内容/质量消融、预算分配
@@ -145,7 +155,8 @@ Informed RRT*     UNet_Medium       障碍物地图 32×32     以 p=0.3 从热�
 
 > **历史备注**：项目最初叫 *Diffusion-Guided RRT\**，用 DDPM 生成热力图；
 > 实验发现少步 DDIM 从噪声重建会累积误差、不如直接回归，于是改成 UNet 回归，
-> 方法名改为 **Data-Guided**。这段演进本身就是有价值的负结果，代码仍保留在 `models/diffusion*.py`。
+> 方法名改为 **Data-Guided**。这段演进本身就是有价值的负结果，
+> 代码保留在 `original-approach/models/diffusion*.py`。
 
 ---
 
@@ -157,8 +168,6 @@ pybullet 3.2.7 ·（可选）torch 2.11.0+cu128 + torchvision 0.26.0（RTX 5060 
 ---
 
 ## 引用
-
-如果你用到这里的评测框架或数据，请引用：
 
 ```bibtex
 @misc{dg_rrt_star_eval,
@@ -172,4 +181,4 @@ pybullet 3.2.7 ·（可选）torch 2.11.0+cu128 + torchvision 0.26.0（RTX 5060 
 ```
 
 原方法基于 RRT\*（Karaman & Frazzoli, 2011）与 Informed RRT\*（Gammell et al., 2014）；
-公开基准来自 MovingAI（Sturtevant, 2012）。完整参考文献见 `paper/draft_en.md`。
+公开基准来自 MovingAI（Sturtevant, 2012）。完整参考文献见 `evaluation/paper/draft_en.md`。

@@ -444,7 +444,7 @@ is the one where the classical pipeline fails outright.
 
 ```bash
 # 2D (Tables 1-2)
-cd research && python experiments.py --study all --workers 10 && python analyze.py
+cd evaluation/research && python experiments.py --study all --workers 10 && python analyze.py
 # public benchmark (Table 9)
 python build_movingai_cases.py --widths 8 --maps-per-width 3 --target 8
 python run_movingai.py --runs 10 --workers 8

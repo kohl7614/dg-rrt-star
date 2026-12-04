@@ -1,14 +1,19 @@
 # 复现指南
 
-两条线，**互不依赖**：原论文方法需要 torch 与训练；评测研究只需要 CPU。
+仓库分两部分，**互不依赖**：
+
+| 部分 | 目录 | 依赖 | 需要 GPU？ |
+|---|---|---|---|
+| ② 评测研究（主体） | `evaluation/` | `requirements-research.txt` | 不需要 |
+| ① 原方法 DG-RRT\* | `original-approach/` | `requirements.txt`（torch） | 训练时需要 |
 
 ```bash
+pip install -r requirements-research.txt   # 评测研究
 pip install -r requirements.txt            # 原方法（训练/推理）
-pip install -r requirements-research.txt   # 评测研究（无 torch）
 ```
 
 本机验证环境：Python 3.10.11、numpy 1.26.4、scipy 1.10.1、matplotlib 3.7.2、
-scikit-image 0.25.2、pybullet 3.2.7、24 逻辑核。
+scikit-image 0.25.2、pybullet 3.2.7、24 逻辑核；GPU 为 RTX 5060 Laptop（sm_120，需 cu128 torch）。
 
 ---
 
@@ -17,18 +22,17 @@ scikit-image 0.25.2、pybullet 3.2.7、24 逻辑核。
 ### A1. 2D 栅格（论文表 1–2）
 
 ```bash
-cd research
+cd evaluation/research
 python experiments.py --study all --workers 10    # 约 20–40 分钟
 python analyze.py
 ```
-产出：`research/results/study_a.json`、`report.md`。
 
-**逐次运行记录是唯一真源**：表 1–2 的数字由 `paper/build_tables.py` 从这里重算，
-不手抄。
+产出：`evaluation/research/results/study_a.json`、`report.md`。
+**逐次运行记录是唯一真源**——表 1–2 由 `build_tables.py` 从这里重算，不手抄。
 
 ### A2. 公开基准 MovingAI（论文表 9 / 图 2）
 
-地图不在仓库里（9 MB，且有独立许可），按下面下载：
+地图不在仓库里（约 9 MB，且有独立许可），先下载：
 
 ```bash
 mkdir -p data/movingai && cd data/movingai
@@ -40,54 +44,85 @@ unzip -q maze-map.zip -d maze && unzip -q maze-scen.zip -d maze_scen
 然后（**先筛可解用例，再做对比**——512×512 迷宫比自造地图难得多）：
 
 ```bash
-cd research
+cd evaluation/research
 python build_movingai_cases.py --widths 8 --maps-per-width 3 --target 8
 python run_movingai.py --runs 10 --workers 8
 ```
 
-产出：`research/results/movingai_cases.json`、`movingai_runs.json`。
-
-### A3. 7-DOF 机械臂（论文表 3–8 / 图 1、3、4）
+### A3. 7-DOF 机械臂（论文表 3–8、10–14 / 图 1、3、4）
 
 ```bash
-cd research7d
-python make_scenarios.py                 # 生成 6 个主场景（约 3 分钟）
+cd evaluation/research7d
+python make_scenarios.py                            # 生成 6 个主场景（约 3 分钟）
 
-python run_baselines.py    --runs 30 --workers 9   # 表 3   ~40 分钟
-python run_classical.py    --runs 30 --workers 9   # 表 4   ~4 分钟
-python run_prior_ablation.py --runs 30 --workers 7 # 表 5/7 ~35 分钟
-python run_equal_time.py   --runs 30 --workers 9   # 表 6   ~25 分钟
+python run_baselines.py    --runs 30 --workers 9    # 表 3    ~40 分钟
+python run_classical.py    --runs 30 --workers 9    # 表 4    ~4 分钟
+python run_prior_ablation.py --runs 30 --workers 7  # 表 5/7  ~35 分钟
+python run_equal_time.py   --runs 30 --workers 9    # 表 6    ~25 分钟
+python run_timing.py 5                              # 表 12   ~10 分钟
+python run_metrics.py --seeds 10 --workers 8        # 表 13   ~15 分钟
 ```
 
-**硬场景套件**（表 8 / 图 4）需要先筛场景、再验可解性：
+**硬场景套件**（表 8、11、10）：
 
 ```bash
-python screen_scenarios.py                 # 27 个场景的经典管线成功率
+python screen_scenarios.py                          # 27 个场景的经典管线成功率
 python check_batch.py cluttered_m cluttered_p cluttered_q   # 可解性
-python run_insurance_suite.py --runs 30 --workers 8         # ~8 分钟
+python run_insurance_suite.py --runs 30 --workers 8 # ~8 分钟
+python run_premium_vs_retries.py --runs 30 --workers 8      # ~5 分钟
 ```
 
-### A4. 表格与图
+**前瞻验证**（表 14，预注册见 `PREREGISTRATION.md`）：
 
 ```bash
-python paper/build_tables.py     # 9 张表 -> paper/tables.md
-python paper/make_figures.py     # 4 张图 -> paper/figures/*.pdf|png
+python run_forward_validation.py --runs 30 --workers 8
+python analyze_forward.py
 ```
 
-两者都**只读逐次运行记录**，因此不可能与实验数据不一致。
+### A4. 统计与表格
+
+```bash
+python evaluation/research7d/analyze_significance.py   # bootstrap CI + Holm -> significance.md
+python evaluation/paper/build_tables.py                # 15 张表 -> tables.md
+python evaluation/paper/make_figures.py                # 4 张图 -> figures/*.pdf|png
+```
+
+三者都**只读逐次运行记录**，因此不可能与实验数据不一致。
+
+### A5. 复现已发表方法（可选，需要 GPU）
+
+前置：`torch>=2.7`（cu128，支持 sm_120）+ `torchvision` 匹配版本。
+
+```bash
+# 1) 取作者代码（MIT）：https://github.com/tedhuang96/nirrt_star
+# 2) 生成数据（240/40/60 场景，224×224）
+python generate_random_world_env_2d.py
+# 3) 训练 U-Net（RTX 5060 上约 17 秒/epoch）
+NIRRT_EPOCHS=100 python train_unet.py
+# 4) 评测
+python eval_planning_2d.py -p rrt_star   -n none --device cpu  --problem random_2d --num_problems 30
+python eval_planning_2d.py -p nrrt_star  -n unet --device cuda --problem random_2d --num_problems 30
+# 5) 分析
+python evaluation/research/repro_nirrt_compare.py      # 表 15
+```
+
+详见 [`evaluation/research/REPRODUCTION_NOTES.md`](evaluation/research/REPRODUCTION_NOTES.md)（含三个 Windows 坑）。
 
 ---
 
 ## B. 原论文方法（DG-RRT\*）
 
+> ⚠️ 脚本用相对路径读写 `data/`、`experiments/`、`figures/`，**必须在 `original-approach/` 内运行**。
+
 ```bash
+cd original-approach
 python data/generate_training_data.py     # 造热力图标签
 python train/train_heatmap.py             # 训练 UNet
-python experiments/...                    # 见 experiments/ 与 config_reproduction.py
+python run_full_experiments_v2.py         # 复现实验
 ```
 
 参数以 `config_reproduction.py` 为唯一真源；论文数字见 `experiments/final_32_results/`
-与 `paper/prompt/`。
+与 `paper_revision_prompt.txt`。
 
 ---
 
@@ -95,8 +130,11 @@ python experiments/...                    # 见 experiments/ 与 config_reproduc
 
 | 现象 | 原因 |
 |---|---|
-| `ImportError: torch` | 只跑评测研究时不该装 torch；请用 `requirements-research.txt` |
+| `ImportError: torch` | 只跑评测研究时不需要 torch；用 `requirements-research.txt` |
+| 原方法报“找不到 data/…” | 必须在 `original-approach/` 目录内运行 |
 | `pip install ompl` 失败 | OMPL 没有 Windows / CPython 3.10 的 wheel，本项目因此用 PyBullet |
+| torch 装不上 / `cuda.is_available()` 为 False | RTX 50 系（sm_120）需要 cu128 构建；旧版 torch 不支持 |
 | 7-DOF 单次状态检查 ~31 µs，开自碰撞后 ~169 µs | 自碰撞用 URDF 网格检测，成本高但必要 |
 | 图/表数字变了 | 说明有人改了运行记录；重跑对应实验并重新生成，不要手改 `tables.md` |
-| `git add` 后图没进仓库 | 仓库的 sparse-checkout 排除了 `**/*.png`，需要 `git add --sparse` |
+| `git add` 后图没进仓库 | 若仓库启用了 sparse-checkout 且排除 `**/*.png`，需要 `git add --sparse` |
+| 文件名显示成 `\350\277\231...` | `git config core.quotepath false` |

@@ -4,48 +4,236 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **416** 个受版本控制的文件。
+共 **418** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `(根目录)` | 36 | — |
-| `planners` | 3 | 原方法的规划器实现 |
-| `models` | 51 | 网络与扩散模型（含训练曲线、checkpoints） |
-| `losses` | 3 | 损失函数 |
-| `utils` | 4 | 栅格地图、碰撞检测、几何 |
-| `train` | 4 | 训练入口 |
-| `data` | 2 | 训练数据生成脚本与元数据 |
-| `experiments` | 63 | 原论文的实验结果（json + 收敛曲线） |
-| `figures` | 86 | 论文与答辩用图 |
-| `tools` | 1 | 工具脚本 |
-| `research` | 33 | ★ 评测研究（2D） |
-| `research/results` | 13 | 2D 评测的逐次运行记录 |
-| `research7d` | 49 | ★ 评测研究（7-DOF） |
-| `research7d/results7d` | 23 | 7-DOF 逐次运行记录（表与图的唯一真源） |
-| `research7d/figures7d` | 8 | 7-DOF 生成的图 |
-| `paper` | 9 | 论文稿、表格与图 |
-| `debug_heatmaps` | 9 | 热力图调试产物 |
-| `debug_plots` | 4 | 调试绘图 |
-| `ppt_images` | 7 | 答辩 PPT 用图 |
-| `"docs` | 7 | — |
-| `"research` | 1 | — |
+| `evaluation/paper` | 9 | 论文稿、表格与图 |
+| `evaluation/research` | 34 | ★ 评测研究（2D） |
+| `evaluation/research/results` | 13 | 2D 评测的逐次运行记录 |
+| `evaluation/research7d` | 49 | ★ 评测研究（7-DOF） |
+| `evaluation/research7d/results7d` | 23 | 7-DOF 逐次运行记录（表与图的唯一真源） |
+| `evaluation/research7d/figures7d` | 8 | 7-DOF 生成的图 |
+| `evaluation/docs` | 7 | 中文文档 |
+| `original-approach` | 28 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
+| `original-approach/planners` | 3 | 原方法的规划器实现 |
+| `original-approach/models` | 51 | 网络与扩散模型（含训练曲线、checkpoints） |
+| `original-approach/losses` | 3 | 损失函数 |
+| `original-approach/utils` | 4 | 栅格地图、碰撞检测、几何 |
+| `original-approach/train` | 4 | 训练入口 |
+| `original-approach/data` | 2 | 训练数据生成脚本与元数据 |
+| `original-approach/experiments` | 63 | 原论文的实验结果（json + 收敛曲线） |
+| `original-approach/figures` | 89 | 论文与答辩用图 |
+| `original-approach/debug_heatmaps` | 9 | 热力图调试产物 |
+| `original-approach/debug_plots` | 4 | 调试绘图 |
+| `original-approach/ppt_images` | 7 | 答辩 PPT 用图 |
+| `tools` | 2 | 工具脚本 |
+| `(根目录)` | 6 | — |
 
-## 根目录脚本
+## `evaluation/paper`
+
+*论文稿、表格与图*
 
 | 文件 | 说明 |
 |---|---|
-| `.gitignore` | （无说明） |
-| `README.md` | 项目主页：这是什么、关键结果、目录导航（先读这个） |
-| `REPRODUCE.md` | 复现指南：两条线（原方法 / 评测研究）的完整命令与常见坑 |
-| `RESEARCH_NOTE.md` | 研究笔记：项目从扩散模型到 UNet 再到评测研究的演进记录 |
+| `build_tables.py` | ★ 从逐次运行记录重算全部 15 张表（数字不可能与数据不一致） |
+| `draft.md` | 中文稿：更详细的推导与写作底稿 |
+| `draft_en.md` | ★ 英文稿（投稿版）：10 个结果小节、引用 15 篇 |
+| `fig1_decoupling.png` | 论文/答辩用图 |
+| `fig2_movingai.png` | 论文/答辩用图 |
+| `fig3_pareto.png` | 论文/答辩用图 |
+| `fig4_insurance.png` | 论文/答辩用图 |
+| `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
+| `tables.md` | 生成的表格（勿手改） |
+
+## `evaluation/research`
+
+*★ 评测研究（2D）*
+
+| 文件 | 说明 |
+|---|---|
+| `REPRODUCTION_NOTES.md` | ★ 复现已发表方法的完整记录：代码可用性、GPU 配置、结果、踩过的坑 |
+| `RESEARCH_NOTE.md` | 后续研究笔记：给 DG-RRT\* 换一个立足点 |
+| `analyze.py` | study A 的统计与报告生成 |
+| `analyze_f.py` | study F 的统计 |
+| `build_movingai_cases.py` | 从公开迷宫筛出可解用例（先筛后评） |
+| `calibrate_priors.py` | Calibrate prior sharpness using a task-relevant diagnostic. |
+| `configs.py` | 地图与先验的配置定义 |
+| `experiments.py` | 主实验（study A）：先验种类 × 地图 × 种子的批量运行 |
+| `anytime_a.png` | 论文/答辩用图 |
+| `anytime_b.png` | 论文/答辩用图 |
+| `bottleneck.png` | 论文/答辩用图 |
+| `dose_response.png` | 论文/答辩用图 |
+| `mechanism.png` | 论文/答辩用图 |
+| `p_sweep.png` | 论文/答辩用图 |
+| `harness.py` | ★ 2D 评测框架：把“先验”作为外生变量注入（oracle/corridor/random/flat），并复用未修改的 RRT* |
+| `inspect_results.py` | Print a compact view of a results json. |
+| `learned_prior.py` | 用 numpy 训练的小型 MLP 先验（无 torch），作为“真正学出来的先验”的旁证 |
+| `make_revision.py` | Produce a *corrected copy* of the submitted paper (never touch the original). |
+| `methods.py` | 方法定义与工厂函数 |
+| `movingai.py` | MovingAI .map/.scen 解析与 100×100 裁剪 |
+| `prior_stats.py` | Per-map reference quantities and a diagnostic for each prior. |
+| `report.md` | DG-RRT* follow-up — results |
+| `report_f.md` | Study F — prior as sampler vs prior as initial solution |
+| `repro_nirrt_compare.py` | 复现分析：Neural RRT* vs RRT*（论文表 15） |
+| `changelog.txt` | 文本记录 |
+| `run_movingai.py` | 公开基准对比：RRT*/Informed/oracle/corridor/random（论文表 9） |
+| `smoke.py` | Smoke test: run the repo's own RRT* on a 100x100 map and time it. |
+| `study_d.py` | 机制消融 D：先验当采样分布 vs 当初始解 |
+| `study_e.py` | 机制消融 E：先验精度的影响 |
+| `study_f.py` | 机制消融 F：warm start 与 tube 精修的对比（论文表 2） |
+| `tune.py` | Quick map calibration: find parameters where baselines succeed ~100% |
+| `validate.py` | Validate the harness: maps solvable? costs plausible? runtime affordable? |
+| `verify_revision.py` | Verify the revised copy actually contains the fixes and lost nothing. |
+| `更好的方法.md` | ﻿# 更好的方法：诊断、三个已验证的改法、以及没验证但更值钱的方向 |
+
+## `evaluation/research/results`
+
+*2D 评测的逐次运行记录*
+
+| 文件 | 说明 |
+|---|---|
+| `cache_diversity.json` | 运行记录（36 条） |
+| `learned_prior.json` | 配置/结果（2 个键：model_maps, runs…） |
+| `learned_prior_model.json` | 配置/结果（6 个键：mu, sd, W1, b1…） |
+| `movingai_cases.json` | 运行记录（8 条） |
+| `movingai_runs.json` | 运行记录（400 条） |
+| `nirrt_reproduction.json` | 配置/结果（2 个键：per_method, tests…） |
+| `nirrt_reproduction.md` | 复现结果：Neural RRT\*（作者 U-Net 流水线）vs RRT\* |
+| `study_a.json` | 运行记录（1200 条） |
+| `study_b.json` | 运行记录（960 条） |
+| `study_c.json` | 运行记录（240 条） |
+| `study_d.json` | 运行记录（900 条） |
+| `study_e.json` | 运行记录（500 条） |
+| `study_f.json` | 运行记录（990 条） |
+
+## `evaluation/research7d`
+
+*★ 评测研究（7-DOF）*
+
+| 文件 | 说明 |
+|---|---|
+| `PREREGISTRATION.md` | 前瞻验证的预注册文件（写在生成任何新数据之前） |
+| `README.md` | ★ 7-DOF 完整研究报告（600+ 行，含 5 次失败尝试与每一次结论修正） |
+| `analyze7d.py` | Summarise the 7-DOF experiment and draw the comparison figures. |
+| `analyze7d_v2.py` | Analyse the v2 7-DOF experiment: 6 scenarios, 30 runs, shortcutting. |
+| `analyze_ablation.py` | Analyse the prior-content ablation. |
+| `analyze_budget.py` | Does the prior change where the planner ends up, or only how fast it gets there? |
+| `analyze_classical.py` | Analyse the classical-baseline comparison. |
+| `analyze_equal_time.py` | Analyse the equal-time comparison. |
+| `analyze_forward.py` | 前瞻验证的判定（含一个实现错误的如实记录） |
+| `analyze_metrics.py` | 四指标的配对比较 |
+| `analyze_significance.py` | ★ 全部比较的 bootstrap CI 与 Holm 校正（论文 §4.4） |
+| `append_scenarios.py` | 只补生成缺失场景的起终点对，不重写已有结果 |
+| `bitstar.py` | BIT*（k-NN 边集 + 惰性边评估）；实现局限见 README §13.1 |
+| `calibrate.py` | Calibrate the planning budget: one trial per planner per scenario. |
+| `calibrate_slot.py` | 被否决的窄缝几何①：箱体参数扫描 |
+| `calibrate_slot2.py` | 被否决的窄缝几何②：竖直窄缝扫描 |
+| `check_batch.py` | 脚本（无模块 docstring） |
+| `check_solvable.py` | 单场景可解性检验（升级式搜索） |
+| `compare_v2_v3.py` | Compare v2 (self-collision off) with v3 (self-collision on). |
+| `make_scenarios.py` | 生成 6 个主场景的起终点对 |
+| `make_slot_pair.py` | 被否决的窄缝几何③：起终点生成 |
+| `planners7d.py` | ★ 7-DOF 规划器：RRT-Connect / RRT* / Informed / 先验精修（warm start + tube） |
+| `probe_pybullet.py` | Probe PyBullet: joint structure, collision API, and per-check cost. |
+| `problem.py` | ★ 7-DOF 场景与碰撞检测：KUKA iiwa、自碰撞、状态缓存、6 主场景 + 生成的变体 |
+| `repair.py` | Path repair utilities: turn an infeasible waypoint sequence into a feasible one. |
+| `report7d.md` | 7-DOF results |
+| `report7d_v2.md` | 7-DOF v2 results |
+| `report7d_v3.md` | 7-DOF: self-collision on (v3) vs off (v2) |
+| `report_budget.md` | 先验影响的是【收敛速度】还是【收敛值】？ |
+| `report_classical.md` | 最强非学习基线 vs 先验+精修 |
+| `report_equal_time.md` | 等时间预算对比：算力该花在先验上还是迭代上？ |
+| `report_prior_ablation.md` | 先验内容消融：内容重要，还是只要可行就行？ |
+| `run_amortized_prior.py` | Amortised prior: build an offline library of solved queries, then answer new |
+| `run_baselines.py` | 主实验：5 规划器 × 6 场景 × 30 种子（论文表 3） |
+| `run_budget_scaling.py` | 脚本（无模块 docstring） |
+| `run_classical.py` | 最强非学习基线：RRT-Connect 多次重启 + 重短化（论文表 4） |
+| `run_equal_time.py` | 预算分配：便宜先验+4k / +12k / 好先验+4k（论文表 6） |
+| `run_forward_validation.py` | ★ 前瞻验证：8 个未参与归纳的新场景（论文表 14） |
+| `run_insurance.py` | 脚本（无模块 docstring） |
+| `run_insurance_suite.py` | 硬场景“保险”实验（论文表 8、11） |
+| `run_metrics.py` | 四种代价指标重测：长度/平滑度/时长/避障裕度（论文表 13） |
+| `run_oracle_prior.py` | Oracle-prior upper bound in 7-DOF. |
+| `run_premium_vs_retries.py` | ★ 等摊销预算的对照：把保险费花在重试上（论文表 10） |
+| `run_prior_ablation.py` | 先验内容/质量消融（论文表 5、7） |
+| `run_timing.py` | 单进程墙钟计时（论文表 12） |
+| `scenarios.json` | 配置/结果（35 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
+| `screen_new.py` | Screen a *subset* of scenarios with the cheap classical pipeline. |
+| `screen_scenarios.py` | 用经典管线筛场景难度 |
+| `validate_problem.py` | Sanity-check the 7-DOF problem before any planning happens. |
+
+## `evaluation/research7d/results7d`
+
+*7-DOF 逐次运行记录（表与图的唯一真源）*
+
+| 文件 | 说明 |
+|---|---|
+| `amort_library.json` | 配置/结果（3 个键：sparse_a, cluttered_a, wall_a…） |
+| `amort_pairs.json` | 配置/结果（3 个键：sparse_a, cluttered_a, wall_a…） |
+| `amort_results.json` | 运行记录（30 条） |
+| `baselines.json` | 运行记录（300 条） |
+| `baselines_v2.json` | 运行记录（900 条） |
+| `baselines_v3.json` | 运行记录（900 条） |
+| `budget_scaling.json` | 运行记录（144 条） |
+| `classical_baseline.json` | 运行记录（720 条） |
+| `equal_time.json` | 运行记录（540 条） |
+| `equal_time_refs.json` | 配置/结果（6 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
+| `forward_validation.json` | 配置/结果（2 个键：priors, runs…） |
+| `forward_validation.md` | 前瞻验证结果（预注册于 PREREGISTRATION.md） |
+| `insurance.json` | 配置/结果（2 个键：priors, runs…） |
+| `insurance_suite.json` | 配置/结果（2 个键：priors, runs…） |
+| `metric_dependence.md` | 指标依赖检验：先验+tube 相对基线 |
+| `oracle_prior.json` | 配置/结果（2 个键：reference, runs…） |
+| `path_metrics.json` | 运行记录（230 条） |
+| `premium_vs_retries.json` | 配置/结果（2 个键：budget, runs…） |
+| `prior_ablation.json` | 运行记录（900 条） |
+| `scenario_screen.json` | 配置/结果（27 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
+| `significance.md` | 显著性重算：95% bootstrap CI 与 Holm 校正 |
+| `solvability.json` | 配置/结果（5 个键：cluttered_m, cluttered_p, cluttered_q, cluttered_u…） |
+| `timing_single.json` | 运行记录（120 条） |
+
+## `evaluation/research7d/figures7d`
+
+*7-DOF 生成的图*
+
+| 文件 | 说明 |
+|---|---|
+| `budget_scaling.png` | 论文/答辩用图 |
+| `classical_baseline.png` | 论文/答辩用图 |
+| `dof7_comparison.png` | 论文/答辩用图 |
+| `dof7_selfcollision.png` | 论文/答辩用图 |
+| `dof7_v2.png` | 论文/答辩用图 |
+| `equal_time.png` | 论文/答辩用图 |
+| `prior_ablation.png` | 消融实验图 |
+| `quality_transfer.png` | 论文/答辩用图 |
+
+## `evaluation/docs`
+
+*中文文档*
+
+| 文件 | 说明 |
+|---|---|
+| `01-这项科研在做什么.md` | 研究解读：这个项目到底在解决什么问题 |
+| `02-代码阅读与改造路线.md` | 代码阅读顺序与改造路线 |
+| `02b-更好的方法.md` | 对原方法的改进设想 |
+| `03-仓库整理方案.md` | 目录整理方案（tools/reorganize.py 的说明） |
+| `04-代码问题清单.md` | 代码问题清单与修复记录 |
+| `05-论文终稿核对.md` | 论文终稿与仓库结果的一致性核对 |
+| `06-总结-先验到底买什么.md` | ★ 一页纸结论：先验买到什么、三次假设反转 |
+
+## `original-approach`
+
+*原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导）*
+
+| 文件 | 说明 |
+|---|---|
+| `RESEARCH_NOTE.md` | 后续研究笔记：给 DG-RRT\* 换一个立足点 |
 | `add_conditions_to_data.py` | Add start/goal coordinates to existing training data by matching obstacle layouts. |
 | `analyze_heatmaps.py` | Deep heatmap analysis with mask-aware metrics. |
-| `config_reproduction.py` | 论文参数的唯一真源；改参数先改这里 |
-| `convergence_p03_extreme_narrow.png` | 论文 Figure 4 的收敛曲线（p=0.3） |
-| `convergence_p03_maze.png` | 论文 Figure 4 的收敛曲线（p=0.3） |
-| `convergence_p03_narrow_passage.png` | 论文 Figure 4 的收敛曲线（p=0.3） |
+| `config_reproduction.py` | DG-RRT* Paper Reproduction — Parameter Configuration File |
 | `diagnose_bottleneck.py` | Deep diagnosis: data quality, loss, model predictions. |
 | `diagnose_heatmap.py` | Diagnose diffusion heatmap quality: old vs new model on hard maps. |
 | `diffusion_utils.py` | DDPM beta schedule and DDIM sampling utilities. |
@@ -58,9 +246,7 @@
 | `gen_path_mask_v2.py` | Generate path-mask v2 training data with Gaussian disk masks (radius=1.0). |
 | `generate_figure4_convergence.py` | Generate Figure 4: Convergence curves from actual experimental data (50 runs). |
 | `generate_path_mask_data.py` | Generate path-mask training data using Informed RRT* paths. |
-| `paper_revision_prompt.txt` | 论文修订用的提示词与最终数字备忘 |
-| `requirements-research.txt` | 评测研究依赖（**不需要 torch**，仅 numpy/scipy/matplotlib/pybullet） |
-| `requirements.txt` | 原方法依赖（训练需要 torch） |
+| `paper_revision_prompt.txt` | 文本记录 |
 | `run_ablation.py` | Ablation experiment: RRT* vs Informed RRT* vs DG-RRT* with p=0.3. |
 | `run_ablation_ddpm_32.py` | Step 6: DDPM diffusion model comparison experiment. |
 | `run_ablation_final_32.py` | Step 6: Final ablation with UNet_Medium direct regression model. |
@@ -73,7 +259,7 @@
 | `train_v2_final.py` | Train UNet_Medium with FiLM condition on start/goal coordinates. |
 | `validate_heatmap_final.py` | Comprehensive heatmap validation: UNet_Medium direct regression vs Gaussian ground truth. |
 
-## `planners`
+## `original-approach/planners`
 
 *原方法的规划器实现*
 
@@ -83,7 +269,7 @@
 | `diffusion_guided_rrt_star.py` | DG-RRT*：只重写 _random_sample 与 plan 的主循环，其余复用基线 |
 | `rrt_star_base.py` | RRT* 基线：采样→最近邻→steer→碰撞→选父→rewire→回溯 |
 
-## `models`
+## `original-approach/models`
 
 *网络与扩散模型（含训练曲线、checkpoints）*
 
@@ -141,7 +327,7 @@
 | `unet_light.py` | 早期轻量 UNet 变体（已废弃） |
 | `unet_pure.py` | UNet_Medium (pure regression): ResNet-style encoder-decoder with SE bottleneck. |
 
-## `losses`
+## `original-approach/losses`
 
 *损失函数*
 
@@ -151,7 +337,7 @@
 | `dice_bce.py` | Dice + BCE loss for diffusion model training. |
 | `dice_bce_balanced.py` | Balanced Dice + BCE loss with obstacle-aware penalty for heatmap prediction. |
 
-## `utils`
+## `original-approach/utils`
 
 *栅格地图、碰撞检测、几何*
 
@@ -162,7 +348,7 @@
 | `geometry.py` | 几何工具：距离、steer、插值 |
 | `grid_map.py` | 栅格地图、障碍物膨胀、碰撞检测（Bresenham） |
 
-## `train`
+## `original-approach/train`
 
 *训练入口*
 
@@ -173,7 +359,7 @@
 | `train_path_mask.py` | Train diffusion model on path-mask data (tight radius-0.5 masks). |
 | `train_path_mask_v2.py` | Train upgraded diffusion model on v2 path-mask data. |
 
-## `data`
+## `original-approach/data`
 
 *训练数据生成脚本与元数据*
 
@@ -182,7 +368,7 @@
 | `generate_training_data.py` | Generate training data by running RRT* / Informed-RRT* on benchmark maps. |
 | `metadata.json` | 配置/结果（10 个键：maps, augment_std, num_augment, runs_per_map…） |
 
-## `experiments`
+## `original-approach/experiments`
 
 *原论文的实验结果（json + 收敛曲线）*
 
@@ -252,7 +438,7 @@
 | `conv_narrow_passage.png` | 论文/答辩用图 |
 | `results.json` | 配置/结果（2 个键：maps, config…） |
 
-## `figures`
+## `original-approach/figures`
 
 *论文与答辩用图*
 
@@ -263,6 +449,9 @@
 | `convergence_extreme_narrow_v2.pdf` | 收敛曲线 |
 | `convergence_maze_v2.pdf` | 收敛曲线 |
 | `convergence_narrow_passage_v2.pdf` | 收敛曲线 |
+| `convergence_p03_extreme_narrow.png` | 论文 Figure 4 的收敛曲线（p=0.3） |
+| `convergence_p03_maze.png` | 论文 Figure 4 的收敛曲线（p=0.3） |
+| `convergence_p03_narrow_passage.png` | 论文 Figure 4 的收敛曲线（p=0.3） |
 | `data_diagnosis.png` | 论文/答辩用图 |
 | `dg_rrt_algorithm.pdf` | 论文/答辩用图 |
 | `dg_rrt_algorithm.tex` | 论文 LaTeX 源文件 |
@@ -345,192 +534,7 @@
 | `unet_architecture.pdf` | 论文/答辩用图 |
 | `unet_architecture.tex` | 论文 LaTeX 源文件 |
 
-## `tools`
-
-*工具脚本*
-
-| 文件 | 说明 |
-|---|---|
-| `reorganize.py` | 目录整理脚本（幂等、只移动不删除、可回滚）；尚未对真实仓库执行 |
-
-## `research`
-
-*★ 评测研究（2D）*
-
-| 文件 | 说明 |
-|---|---|
-| `REPRODUCTION_NOTES.md` | ★ 复现已发表方法的完整记录：代码可用性、GPU 配置、结果、踩过的坑 |
-| `RESEARCH_NOTE.md` | 后续研究笔记：给 DG-RRT\* 换一个立足点 |
-| `analyze.py` | study A 的统计与报告生成 |
-| `analyze_f.py` | study F 的统计 |
-| `build_movingai_cases.py` | 从公开迷宫筛出可解用例（先筛后评） |
-| `calibrate_priors.py` | Calibrate prior sharpness using a task-relevant diagnostic. |
-| `configs.py` | 地图与先验的配置定义 |
-| `experiments.py` | 主实验（study A）：先验种类 × 地图 × 种子的批量运行 |
-| `anytime_a.png` | 论文/答辩用图 |
-| `anytime_b.png` | 论文/答辩用图 |
-| `bottleneck.png` | 论文/答辩用图 |
-| `dose_response.png` | 论文/答辩用图 |
-| `mechanism.png` | 论文/答辩用图 |
-| `p_sweep.png` | 论文/答辩用图 |
-| `harness.py` | ★ 2D 评测框架：把“先验”作为外生变量注入（oracle/corridor/random/flat），并复用未修改的 RRT* |
-| `inspect_results.py` | Print a compact view of a results json. |
-| `learned_prior.py` | 用 numpy 训练的小型 MLP 先验（无 torch），作为“真正学出来的先验”的旁证 |
-| `make_revision.py` | Produce a *corrected copy* of the submitted paper (never touch the original). |
-| `methods.py` | 方法定义与工厂函数 |
-| `movingai.py` | MovingAI .map/.scen 解析与 100×100 裁剪 |
-| `prior_stats.py` | Per-map reference quantities and a diagnostic for each prior. |
-| `report.md` | DG-RRT* follow-up — results |
-| `report_f.md` | Study F — prior as sampler vs prior as initial solution |
-| `repro_nirrt_compare.py` | 复现分析：Neural RRT* vs RRT*（论文表 15） |
-| `changelog.txt` | 文本记录 |
-| `run_movingai.py` | 公开基准对比：RRT*/Informed/oracle/corridor/random（论文表 9） |
-| `smoke.py` | Smoke test: run the repo's own RRT* on a 100x100 map and time it. |
-| `study_d.py` | 机制消融 D：先验当采样分布 vs 当初始解 |
-| `study_e.py` | 机制消融 E：先验精度的影响 |
-| `study_f.py` | 机制消融 F：warm start 与 tube 精修的对比（论文表 2） |
-| `tune.py` | Quick map calibration: find parameters where baselines succeed ~100% |
-| `validate.py` | Validate the harness: maps solvable? costs plausible? runtime affordable? |
-| `verify_revision.py` | Verify the revised copy actually contains the fixes and lost nothing. |
-
-## `research/results`
-
-*2D 评测的逐次运行记录*
-
-| 文件 | 说明 |
-|---|---|
-| `cache_diversity.json` | 运行记录（36 条） |
-| `learned_prior.json` | 配置/结果（2 个键：model_maps, runs…） |
-| `learned_prior_model.json` | 配置/结果（6 个键：mu, sd, W1, b1…） |
-| `movingai_cases.json` | 运行记录（8 条） |
-| `movingai_runs.json` | 运行记录（400 条） |
-| `nirrt_reproduction.json` | 配置/结果（2 个键：per_method, tests…） |
-| `nirrt_reproduction.md` | 复现结果：Neural RRT\*（作者 U-Net 流水线）vs RRT\* |
-| `study_a.json` | 运行记录（1200 条） |
-| `study_b.json` | 运行记录（960 条） |
-| `study_c.json` | 运行记录（240 条） |
-| `study_d.json` | 运行记录（900 条） |
-| `study_e.json` | 运行记录（500 条） |
-| `study_f.json` | 运行记录（990 条） |
-
-## `research7d`
-
-*★ 评测研究（7-DOF）*
-
-| 文件 | 说明 |
-|---|---|
-| `PREREGISTRATION.md` | 前瞻验证的预注册文件（写在生成任何新数据之前） |
-| `README.md` | ★ 7-DOF 完整研究报告（600+ 行，含 5 次失败尝试与每一次结论修正） |
-| `analyze7d.py` | Summarise the 7-DOF experiment and draw the comparison figures. |
-| `analyze7d_v2.py` | Analyse the v2 7-DOF experiment: 6 scenarios, 30 runs, shortcutting. |
-| `analyze_ablation.py` | Analyse the prior-content ablation. |
-| `analyze_budget.py` | Does the prior change where the planner ends up, or only how fast it gets there? |
-| `analyze_classical.py` | Analyse the classical-baseline comparison. |
-| `analyze_equal_time.py` | Analyse the equal-time comparison. |
-| `analyze_forward.py` | 前瞻验证的判定（含一个实现错误的如实记录） |
-| `analyze_metrics.py` | 四指标的配对比较 |
-| `analyze_significance.py` | ★ 全部比较的 bootstrap CI 与 Holm 校正（论文 §4.4） |
-| `append_scenarios.py` | 只补生成缺失场景的起终点对，不重写已有结果 |
-| `bitstar.py` | BIT*（k-NN 边集 + 惰性边评估）；实现局限见 README §13.1 |
-| `calibrate.py` | Calibrate the planning budget: one trial per planner per scenario. |
-| `calibrate_slot.py` | 被否决的窄缝几何①：箱体参数扫描 |
-| `calibrate_slot2.py` | 被否决的窄缝几何②：竖直窄缝扫描 |
-| `check_batch.py` | 脚本（无模块 docstring） |
-| `check_solvable.py` | 单场景可解性检验（升级式搜索） |
-| `compare_v2_v3.py` | Compare v2 (self-collision off) with v3 (self-collision on). |
-| `make_scenarios.py` | 生成 6 个主场景的起终点对 |
-| `make_slot_pair.py` | 被否决的窄缝几何③：起终点生成 |
-| `planners7d.py` | ★ 7-DOF 规划器：RRT-Connect / RRT* / Informed / 先验精修（warm start + tube） |
-| `probe_pybullet.py` | Probe PyBullet: joint structure, collision API, and per-check cost. |
-| `problem.py` | ★ 7-DOF 场景与碰撞检测：KUKA iiwa、自碰撞、状态缓存、6 主场景 + 生成的变体 |
-| `repair.py` | Path repair utilities: turn an infeasible waypoint sequence into a feasible one. |
-| `report7d.md` | 7-DOF results |
-| `report7d_v2.md` | 7-DOF v2 results |
-| `report7d_v3.md` | 7-DOF: self-collision on (v3) vs off (v2) |
-| `report_budget.md` | 先验影响的是【收敛速度】还是【收敛值】？ |
-| `report_classical.md` | 最强非学习基线 vs 先验+精修 |
-| `report_equal_time.md` | 等时间预算对比：算力该花在先验上还是迭代上？ |
-| `report_prior_ablation.md` | 先验内容消融：内容重要，还是只要可行就行？ |
-| `run_amortized_prior.py` | Amortised prior: build an offline library of solved queries, then answer new |
-| `run_baselines.py` | 主实验：5 规划器 × 6 场景 × 30 种子（论文表 3） |
-| `run_budget_scaling.py` | 脚本（无模块 docstring） |
-| `run_classical.py` | 最强非学习基线：RRT-Connect 多次重启 + 重短化（论文表 4） |
-| `run_equal_time.py` | 预算分配：便宜先验+4k / +12k / 好先验+4k（论文表 6） |
-| `run_forward_validation.py` | ★ 前瞻验证：8 个未参与归纳的新场景（论文表 14） |
-| `run_insurance.py` | 脚本（无模块 docstring） |
-| `run_insurance_suite.py` | 硬场景“保险”实验（论文表 8、11） |
-| `run_metrics.py` | 四种代价指标重测：长度/平滑度/时长/避障裕度（论文表 13） |
-| `run_oracle_prior.py` | Oracle-prior upper bound in 7-DOF. |
-| `run_premium_vs_retries.py` | ★ 等摊销预算的对照：把保险费花在重试上（论文表 10） |
-| `run_prior_ablation.py` | 先验内容/质量消融（论文表 5、7） |
-| `run_timing.py` | 单进程墙钟计时（论文表 12） |
-| `scenarios.json` | 配置/结果（35 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
-| `screen_new.py` | Screen a *subset* of scenarios with the cheap classical pipeline. |
-| `screen_scenarios.py` | 用经典管线筛场景难度 |
-| `validate_problem.py` | Sanity-check the 7-DOF problem before any planning happens. |
-
-## `research7d/results7d`
-
-*7-DOF 逐次运行记录（表与图的唯一真源）*
-
-| 文件 | 说明 |
-|---|---|
-| `amort_library.json` | 配置/结果（3 个键：sparse_a, cluttered_a, wall_a…） |
-| `amort_pairs.json` | 配置/结果（3 个键：sparse_a, cluttered_a, wall_a…） |
-| `amort_results.json` | 运行记录（30 条） |
-| `baselines.json` | 运行记录（300 条） |
-| `baselines_v2.json` | 运行记录（900 条） |
-| `baselines_v3.json` | 运行记录（900 条） |
-| `budget_scaling.json` | 运行记录（144 条） |
-| `classical_baseline.json` | 运行记录（720 条） |
-| `equal_time.json` | 运行记录（540 条） |
-| `equal_time_refs.json` | 配置/结果（6 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
-| `forward_validation.json` | 配置/结果（2 个键：priors, runs…） |
-| `forward_validation.md` | 前瞻验证结果（预注册于 PREREGISTRATION.md） |
-| `insurance.json` | 配置/结果（2 个键：priors, runs…） |
-| `insurance_suite.json` | 配置/结果（2 个键：priors, runs…） |
-| `metric_dependence.md` | 指标依赖检验：先验+tube 相对基线 |
-| `oracle_prior.json` | 配置/结果（2 个键：reference, runs…） |
-| `path_metrics.json` | 运行记录（230 条） |
-| `premium_vs_retries.json` | 配置/结果（2 个键：budget, runs…） |
-| `prior_ablation.json` | 运行记录（900 条） |
-| `scenario_screen.json` | 配置/结果（27 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
-| `significance.md` | 显著性重算：95% bootstrap CI 与 Holm 校正 |
-| `solvability.json` | 配置/结果（5 个键：cluttered_m, cluttered_p, cluttered_q, cluttered_u…） |
-| `timing_single.json` | 运行记录（120 条） |
-
-## `research7d/figures7d`
-
-*7-DOF 生成的图*
-
-| 文件 | 说明 |
-|---|---|
-| `budget_scaling.png` | 论文/答辩用图 |
-| `classical_baseline.png` | 论文/答辩用图 |
-| `dof7_comparison.png` | 论文/答辩用图 |
-| `dof7_selfcollision.png` | 论文/答辩用图 |
-| `dof7_v2.png` | 论文/答辩用图 |
-| `equal_time.png` | 论文/答辩用图 |
-| `prior_ablation.png` | 消融实验图 |
-| `quality_transfer.png` | 论文/答辩用图 |
-
-## `paper`
-
-*论文稿、表格与图*
-
-| 文件 | 说明 |
-|---|---|
-| `build_tables.py` | ★ 从逐次运行记录重算全部 15 张表（数字不可能与数据不一致） |
-| `draft.md` | 中文稿：更详细的推导与写作底稿 |
-| `draft_en.md` | ★ 英文稿（投稿版）：10 个结果小节、引用 15 篇 |
-| `fig1_decoupling.png` | 论文/答辩用图 |
-| `fig2_movingai.png` | 论文/答辩用图 |
-| `fig3_pareto.png` | 论文/答辩用图 |
-| `fig4_insurance.png` | 论文/答辩用图 |
-| `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
-| `tables.md` | 生成的表格（勿手改） |
-
-## `debug_heatmaps`
+## `original-approach/debug_heatmaps`
 
 *热力图调试产物*
 
@@ -546,7 +550,7 @@
 | `overlay_new_model.png` | 图 |
 | `overlay_old_model.png` | 图 |
 
-## `debug_plots`
+## `original-approach/debug_plots`
 
 *调试绘图*
 
@@ -557,7 +561,7 @@
 | `data_distribution_maze.png` | 图 |
 | `data_distribution_narrow_passage.png` | 图 |
 
-## `ppt_images`
+## `original-approach/ppt_images`
 
 *答辩 PPT 用图*
 
@@ -571,20 +575,22 @@
 | `table_full.png` | 图 |
 | `unet_arch.png` | 图 |
 
-## `"docs`
+## `tools`
+
+*工具脚本*
 
 | 文件 | 说明 |
 |---|---|
-| `210.md"` | （无说明） |
-| `277.md"` | （无说明） |
-| `225.md"` | （无说明） |
-| `210.md"` | （无说明） |
-| `225.md"` | （无说明） |
-| `271.md"` | （无说明） |
-| `210.md"` | （无说明） |
+| `build_file_index.py` | Generate FILE_INDEX.md: a one-line description for every tracked file. |
+| `reorganize.py` | 目录整理脚本（幂等、只移动不删除、可回滚）；尚未对真实仓库执行 |
 
-## `"research`
+## 根目录脚本
 
 | 文件 | 说明 |
 |---|---|
-| `225.md"` | （无说明） |
+| `.gitignore` | （无说明） |
+| `FILE_INDEX.md` | 本文件：每个文件的一句话说明（自动生成） |
+| `README.md` | 项目主页：这是什么、关键结果、目录导航（先读这个） |
+| `REPRODUCE.md` | 复现指南：两条线（原方法 / 评测研究）的完整命令与常见坑 |
+| `requirements-research.txt` | 评测研究依赖（**不需要 torch**，仅 numpy/scipy/matplotlib/pybullet） |
+| `requirements.txt` | 原方法依赖（训练需要 torch） |
