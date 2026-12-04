@@ -425,47 +425,44 @@ that matter -- and every further step moves it somewhere else. The recommendatio
 round, no selection**, the same shape as the advice about priors generally: a cheap, correct nudge
 is worth more than an expensive optimisation of the nudge.
 
-**4.11 Where the prior pays: a density threshold (Table 19, Figure 6).** Every experiment so far
-compares priors at a fixed difficulty. Here the difficulty itself is the variable: same robot, same
-query rule, same seed, and only the number of obstacles in the workspace changes from 8 to 36. All
-three arms face the identical query.
+**4.11 What makes a query hard: the query, not the obstacle count (Table 19, Figure 6).** Our
+first attempt at a difficulty axis varied the number of obstacles but re-drew the start/goal pair at
+every level, which produced a dramatic "collapse at 18 obstacles". That result does not survive a
+control: with a single pair held valid at every density, success is 100% at 8 to 36 obstacles and at
+every step size we tried. Each point of the original curve was a different query, not a point on a
+dose-response curve.
+
+Difficulty therefore has to be measured over queries. Sampling 30 random queries at each of two
+densities, with all three arms facing the identical query:
+
+| obstacles | one RRT-Connect | five restarts | prior + tube | queries where 5 fail |
+|---|---|---|---|---|
+| 18 | 77% | 90% | 90% | 3/30 |
+| 24 | 37% | 37% | 37% | 19/30 |
 
 ![Figure 6](figures/fig6_regime.png)
 
-**Figure 6 - Success against obstacle count.** One RRT-Connect attempt, five restarts, and the
-prior-plus-tube pipeline. Success is a step function of density, and the prior arm tracks the
-single-attempt arm exactly.
+**Figure 6 - Success over random queries.** (a) At 18 obstacles the strong baseline and the prior
+pipeline both solve 90% of queries; at 24 both solve 37%. (b) Restricted to the queries where five
+restarts fail, the prior pipeline recovers nothing beyond a single attempt (33% = 33% at 18
+obstacles, 0% at 24).
 
-| obstacles | one RRT-Connect | five restarts | prior + tube |
-|---|---|---|---|
-| 8 | 100% | 100% | 100% |
-| 12 | 100% | 100% | 100% |
-| 18 | 10% | 60% | 10% |
-| 24 | 0% | 0% | 20% |
-| 30 | 0% | 0% | 0% |
-| 36 | 0% | 0% | 0% |
+Two conclusions.
 
-Three things follow.
+First, **density changes the difficulty *distribution* rather than crossing a threshold**: at 18
+obstacles 90% of random queries are solvable, at 24 only 37%. There is no narrow band to target;
+there is a difficulty spread across queries, and which query you draw matters more than how many
+obstacles the workspace has.
 
-First, **success is a step, not a gradient.** It holds at 100% through 12 obstacles, collapses to
-10-60% at 18, and is zero from 30 on. There is no wide "somewhat hard" band for a prior to exploit,
-which is why §4.1-4.3 keep finding a large gain in iterations and little in anything else: most
-scenes are either trivially solvable or effectively unsolvable.
+Second, **a same-source prior cannot recover what its source cannot find.** On the queries where
+five restarts fail, the prior pipeline succeeds exactly as often as a single attempt (33% against
+33% at 18 obstacles; 0% at 24), because its prior is a path produced by that same planner. Even over
+all queries it never exceeds the strong baseline: 90% against 90%, 37% against 37%.
 
-Second, **at the transition retries dominate the prior**: 60% against 10% at 18 obstacles. The prior
-is built by `acquire`, which escalates its own budget (200, 600, 1 500, 3 000 iterations), so it is
-not for want of computing that it fails; five restarts with *different seeds* succeed where one
-longer run does not. Restart diversity, not budget, is what buys reliability.
-
-Third, and the sharpest point: **the prior arm tracks the single-attempt arm exactly** (10% against
-10% at 18 obstacles). Its prior is a path from that same planner, so a prior cannot exceed its
-source. Only where retries fail too (24 obstacles) does the prior arm hold a nonzero success, and
-there the absolute rate is 20%.
-
-The consequence for practice is that the question is not "is a prior better than no prior" but
-**"does the prior carry information the planner cannot obtain by restarting"**. A prior from the same
-planner carries none; the off-line insurance result of §4.5 requires paying 2-57 s for a longer prior
-run, and even then the equal-budget comparison came out a wash (Table 10).
+This is the sharpest form of the paper's thesis. The prior is not a source of new capability; it is
+a way of re-using capability the planner already has, faster. A prior that carries information the
+planner cannot obtain by restarting -- a demonstration, a learned model trained on other scenes --
+is a different object, and §4.8's reproduction is the only evidence here about that case.
 
 ## 5 Discussion: Where Priors Pay
 

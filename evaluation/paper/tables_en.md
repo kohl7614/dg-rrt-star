@@ -289,20 +289,16 @@ random round = mean over rounds 1..11; best round = chosen on the same test set 
 | extreme narrow | 624 | 324 | 416 | 212 | -48% |
 
 
-## Table 19. Regime map along a difficulty axis: retries versus a prior (10 seeds per level)
+## Table 19. Query difficulty at two densities: 30 random queries per level
 
-source: `research7d/results7d\retry_vs_prior.json`
+source: `research7d/results7d\query_difficulty.json`
 
-同一 query 对三条管线; 只改工作空间的障碍数量。
+All three arms run once per query; the last column counts the queries where five restarts fail.
 
-| obstacles | one RRT-Connect | five restarts | prior + tube |
-| --- | --- | --- | --- |
-| 8 | 100% | 100% | 100% |
-| 12 | 100% | 100% | 100% |
-| 18 | 10% | 60% | 10% |
-| 24 | 0% | 0% | 20% |
-| 30 | 0% | 0% | 0% |
-| 36 | 0% | 0% | 0% |
+| obstacles | one RRT-Connect | five restarts | prior + tube | queries where 5 restarts fail |
+| --- | --- | --- | --- | --- |
+| 18 | 77% | 90% | 90% | 3/30 |
+| 24 | 37% | 37% | 37% | 19/30 |
 
 
 ## Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)

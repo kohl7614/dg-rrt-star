@@ -1,0 +1,3214 @@
+{
+  "levels": {
+    "tr_08": 8,
+    "tr_12": 12,
+    "tr_15": 15,
+    "tr_18": 18,
+    "tr_21": 21,
+    "tr_24": 24,
+    "tr_30": 30,
+    "tr_36": 36
+  },
+  "rows": [
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 14.005999997607432
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 7.535700002335943
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 6.649500006460585
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 8.28209999599494
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 7.601200006320141
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 7.446199990226887
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 7.516899990150705
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 10.397699996246956
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 10.492100002011284
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 8.746499996050261
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 11.669300001813099
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 8.476100003463216
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 11.697599999024533
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 4.667300003347918
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 11.77050000114832
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 11.926000006496906
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 10.839900001883507
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 51.73049999575596
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 6.467300001531839
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 4.957299999659881
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 7.711600002949126
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 9.14080000075046
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 10.368000002927147
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 8.695200012880377
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 9.421800001291558
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 12.247999999090098
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 11.682299998938106
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 6.422799997380935
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 4.636400000890717
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 5.414899991592392
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 5.9388000081526116
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 22.054600005503744
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 9.646499995142221
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 10.045199989690445
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 10.56750000861939
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 10.325100010959432
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 11.66400000511203
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 12.395700003253296
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 13.998299997183494
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 5.722700007027015
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 7.101000010152347
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 67.57689999358263
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 20.14160000544507
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 12.316799999098293
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 6.210999999893829
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 7.051600012346171
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 49.81779999798164
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 8.537999994587153
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 11.683600008836947
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 11.239999992540106
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 5.311200002324767
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 8.05039999249857
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 6.809899990912527
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 8.564499992644414
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_08",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 64.51019999803975
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 5.618399998638779
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 6.884399990667589
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 14.389599993592128
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 5.580199998803437
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 6.85539998812601
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 11.431499995524064
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 4.96999999450054
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 12.80409999890253
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 4.3913999979849905
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 4.857200008700602
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 14.120600011665374
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 6.852999998955056
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 5.565500003285706
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 5.498700003954582
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 7.752199991955422
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 53.42450000171084
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 5.972500002826564
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 12.243200006196275
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 7.1336999972118065
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 21.31589999771677
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 7.506800000555813
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 6.888599993544631
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 6.299500004388392
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 5.281799996737391
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 4.28480000118725
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 6.483100005425513
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 15.555599995423108
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 9.864799998467788
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 9.96889999078121
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 9.560899998177774
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 9.514799996395595
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 6.779500006814487
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 7.15390000550542
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 15.467699995497242
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 52.58829999365844
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 5.679000008967705
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 8.112299998174421
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 15.843600005609915
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 10.334000005968846
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 8.296400003018789
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 7.142500006011687
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 60.250000009546056
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 7.648300001164898
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 12.271600004169159
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 10.262199997669086
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 7.994300001882948
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_12",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 47.20200000156183
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 13.343699989491142
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 5.488399998284876
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 8.316600011312403
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 4.248899989761412
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 11.859199992613867
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 11.08399999793619
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 6.903200002852827
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 6.674399992334656
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 5.397100001573563
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 13.075900002149865
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 9.782900000573136
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 19.131799999740906
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 8.443999991868623
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 9.579200006555766
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 7.613699999637902
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 7.2444000106770545
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 10.442600003443658
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 14.382900000782683
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 7.971700004418381
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 11.576699995202944
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 11.503699992317706
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 8.41930000751745
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 8.303099995828234
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 8.901299996068701
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 6.636000005528331
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 14.228899992303923
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 12.554799992358312
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 64.11140000273008
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 6.773700006306171
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 11.610100002144463
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 10.009400008129887
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 46.220200005336665
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 62.823200001730584
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 7.840199992642738
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 5.806600005598739
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 9.730599995236844
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 53.42170000949409
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 11.095499998191372
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 7.267499997396953
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 48.00430001341738
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 8.748699998250231
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 54.031199993914925
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 11.708899997756816
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 6.274100000155158
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 12.20479999028612
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 9.82149998890236
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 42.223399999784306
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 9.361000003991649
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 59.56680000235792
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_15",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 42.097400000784546
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 4.197100002784282
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 12.944099988089874
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 8.427200009464286
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 6.81020000774879
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 5.183700006455183
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 11.965899990173057
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 10.389700008090585
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 17.69090000016149
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 16.080200002761558
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 7.287899992661551
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 12.074800004484132
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 14.04720000573434
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 5.260699996142648
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 13.377600000239909
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 11.653900000965223
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 13.141999996150844
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 5.208499991567805
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 10.917100007645786
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 11.119999995571561
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 9.686899997177534
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 9.584600004018284
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 10.266199999023229
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 8.464200000162236
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 8.008400007383898
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 8.043800000450574
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 13.295400000060908
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 48.888400007854216
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 11.509400006616488
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 7.086199999321252
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 6.829799996921793
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 45.53999999188818
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 8.871099998941645
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 44.36229998827912
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 44.67059999296907
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 5.983199996990152
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 6.845900003099814
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 12.967499991646037
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 10.639500003890134
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 42.27730000275187
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 13.346599997021258
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 51.95240001194179
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 6.688699999358505
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 12.647800002014264
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 6.4655000023776665
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 45.46259999915492
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 11.747800002922304
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 50.07280000427272
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 15.652200003387406
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 13.488900003721938
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 16.3511999999173
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 4.680600002757274
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_18",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 55.66920001001563
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 5.072799991467036
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 8.471100009046495
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 11.550099996384233
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 7.699999987380579
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 5.106799988425337
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 5.218599995714612
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 12.657200000830926
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 12.128000002121553
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 11.414000007789582
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 15.224499991745688
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 8.383299995330162
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 7.63839999854099
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 5.66570000955835
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 6.001700006891042
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 6.744300000718795
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 11.755600004107691
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 20.762300002388656
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 52.615399996284395
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 11.38320000609383
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 9.736599997268058
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 7.527399997343309
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 11.420700000599027
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 7.744199989247136
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 11.344900005497038
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 12.335100007476285
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 45.32620000827592
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 47.59710001235362
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 8.028700001887046
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 8.835900007397868
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 10.367200011387467
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 51.96310000610538
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 8.880500012310222
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 6.974200005060993
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 13.163900002837181
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 14.939000000595115
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 62.56720000237692
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 7.318100004340522
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 42.990300004021265
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 7.5560999976005405
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 68.38180001068395
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 21.70769999793265
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 7.530399991082959
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 11.172200000146404
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 11.102900010882877
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 45.1900000043679
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 47.27029999776278
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 11.073000001488253
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_21",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 45.85880000377074
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 4.733599998871796
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 15.618000004906207
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 9.622799989301711
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 6.745800012140535
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 11.689500010106713
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 5.68119999661576
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 11.698400005116127
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 8.44150000193622
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 15.051400012453087
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 5.306300008669496
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 11.708699996233918
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 16.83529998990707
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 8.180899996659718
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 10.206899998593144
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 7.491800002753735
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 6.5676000085659325
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 6.643699991400354
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 50.51469999307301
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 15.47079998999834
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 10.415299999294803
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 8.641599997645244
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 11.507300005177967
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 9.447599994018674
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 9.676499990746379
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 11.38530000753235
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 12.052299993229099
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 7.3988999938592315
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 17.6416999893263
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 48.439699996379204
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 52.20260001078714
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 7.801300002029166
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 57.32700000226032
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 8.000499990885146
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 7.8830999991623685
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 51.959699994768016
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 7.886100007453933
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 11.457500004325993
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 16.231899993726984
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 11.082900004112162
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 51.23700000694953
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 8.09389998903498
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 62.77800000680145
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 7.965400000102818
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 17.419399999198504
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 12.426900007994846
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 47.045400002389215
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 15.444399992702529
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 56.27550001372583
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_24",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 46.485900005791336
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 10.945500005618669
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 7.803900007274933
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 12.936099999933504
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 11.22400000167545
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 6.278200002270751
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 17.01689999026712
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 9.183000001939945
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 8.636099999421276
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 20.83870000205934
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 15.428699989570305
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 7.870000001275912
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 11.439900001278147
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 17.81499999924563
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 12.632900004973635
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 6.73829999868758
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 12.668800001847558
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 12.4604000011459
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 16.115299993543886
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 41.83349999948405
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 25.02000000094995
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 6.7531000095186755
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 11.156500011566095
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 42.574000006425194
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 14.414300007047132
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 8.706599997822195
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 41.338399998494424
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 37.92760000214912
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 13.288100002682768
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 45.67219999444205
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 8.602399990195408
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 43.210799994994886
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 8.607800002209842
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 13.151899998774752
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 51.812499994412065
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 12.321500005782582
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 46.44510000071023
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 14.806899998802692
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 43.32090000389144
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 8.173800000804476
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 49.58809999516234
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 60.4077000025427
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 8.621999993920326
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 54.60940000193659
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 13.725199998589233
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 8.060200008912943
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 43.278600001940504
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 0,
+      "success": true,
+      "ms": 14.231000008294359
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 41.018799995072186
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 1,
+      "success": true,
+      "ms": 9.795999998459592
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 47.05090000061318
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_30",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 63.149599998723716
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 3,
+      "success": true,
+      "ms": 5.598400006419979
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 2,
+      "success": true,
+      "ms": 23.861000008764677
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 4,
+      "success": true,
+      "ms": 11.90689999202732
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 5,
+      "success": true,
+      "ms": 5.853399998159148
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 8,
+      "success": true,
+      "ms": 7.461500004865229
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 6,
+      "success": true,
+      "ms": 13.435699991532601
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 9,
+      "success": true,
+      "ms": 8.321699991938658
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.4,
+      "seed": 7,
+      "success": true,
+      "ms": 11.898500000825152
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 1,
+      "success": true,
+      "ms": 10.922600005869754
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 0,
+      "success": true,
+      "ms": 21.14609999989625
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 2,
+      "success": true,
+      "ms": 13.984400007757358
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 4,
+      "success": true,
+      "ms": 10.387900008936413
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 5,
+      "success": true,
+      "ms": 11.846900000819005
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 3,
+      "success": true,
+      "ms": 18.578000002889894
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 6,
+      "success": true,
+      "ms": 11.829200011561625
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 8,
+      "success": true,
+      "ms": 8.861700000124983
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 9,
+      "success": true,
+      "ms": 20.864999998593703
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 0.8,
+      "seed": 7,
+      "success": true,
+      "ms": 42.98719999496825
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 0,
+      "success": true,
+      "ms": 14.856399997370318
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 3,
+      "success": true,
+      "ms": 6.466599996201694
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 4,
+      "success": true,
+      "ms": 10.587199998553842
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 2,
+      "success": true,
+      "ms": 14.67150000098627
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 1,
+      "success": true,
+      "ms": 36.46699999808334
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 6,
+      "success": true,
+      "ms": 9.905699989758432
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 5,
+      "success": true,
+      "ms": 36.42119999858551
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 7,
+      "success": true,
+      "ms": 43.895399998291396
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 8,
+      "success": true,
+      "ms": 41.53110001061577
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 0,
+      "success": true,
+      "ms": 14.827899998635985
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 3,
+      "success": true,
+      "ms": 9.0630000049714
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 2,
+      "success": true,
+      "ms": 10.232700005872175
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.2,
+      "seed": 9,
+      "success": true,
+      "ms": 47.150499987765215
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 1,
+      "success": true,
+      "ms": 43.43959999096114
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 4,
+      "success": true,
+      "ms": 15.290199997252785
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 6,
+      "success": true,
+      "ms": 8.475199996610172
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 5,
+      "success": true,
+      "ms": 44.45739999937359
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 2,
+      "success": true,
+      "ms": 7.841899991035461
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 0,
+      "success": true,
+      "ms": 13.224500013166107
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 7,
+      "success": true,
+      "ms": 50.88850000174716
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 9,
+      "success": true,
+      "ms": 48.98700000194367
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 1.8,
+      "seed": 8,
+      "success": true,
+      "ms": 59.542000002693385
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 3,
+      "success": true,
+      "ms": 8.238700000219978
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 4,
+      "success": true,
+      "ms": 14.076199993724003
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 1,
+      "success": true,
+      "ms": 53.37399999552872
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 6,
+      "success": true,
+      "ms": 8.128699992084876
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 5,
+      "success": true,
+      "ms": 41.93959999247454
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 7,
+      "success": true,
+      "ms": 44.400900005712174
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 8,
+      "success": true,
+      "ms": 45.45540000253823
+    },
+    {
+      "mode": "planner",
+      "scenario": "tr_36",
+      "step": 2.4,
+      "seed": 9,
+      "success": true,
+      "ms": 41.952400002628565
+    }
+  ]
+}

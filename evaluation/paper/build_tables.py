@@ -437,24 +437,28 @@ def table_sil_fix():
 
 
 def table_regime():
-    path = os.path.join(R7, "retry_vs_prior.json")
+    path = os.path.join(R7, "query_difficulty.json")
     if not os.path.exists(path):
         return None
     d = load(path)
     rows = d["rows"]
-    levels = d["levels"]
     body = []
-    for lv, n in levels.items():
-        cells = [n]
+    for n in d["densities"]:
+        sub = [r for r in rows if r["n"] == n]
+        cells = [str(n)]
         for arm in ("classic1", "classic5", "tube"):
-            sub = [r for r in rows if r["scenario"] == lv and r["arm"] == arm]
-            cells.append(f"{np.mean([r['success'] for r in sub]):.0%}")
+            a = [r for r in sub if r["arm"] == arm]
+            cells.append(f"{np.mean([r['success'] for r in a]):.0%}")
+        hard = {r["query"] for r in sub
+                if r["arm"] == "classic5" and not r["success"]}
+        cells.append(f"{len(hard)}/{d['queries']}")
         body.append(cells)
-    body.sort(key=lambda r: r[0])
-    return ("表 19  难度轴上的 regime map：重试 vs 先验（每级 10 个种子）",
-            os.path.join("research7d/results7d", "retry_vs_prior.json"),
-            "同一 query 对三条管线；只改工作空间的障碍数量。\n\n"
-            + md_table(["障碍数", "单次 RRT-Connect", "5 次重启", "先验 + tube"], body))
+    return ("表 19  query 难度分布：同一密度下随机抽 %d 个 query" % d["queries"],
+            os.path.join("research7d/results7d", "query_difficulty.json"),
+            "All three arms run once per query; the last column counts the queries "
+            "where five restarts fail.\n\n"
+            + md_table(["障碍数", "单次 RRT-Connect", "5 次重启", "先验 + tube",
+                        "5 次重启失败"], body))
 
 
 def table_movingai():

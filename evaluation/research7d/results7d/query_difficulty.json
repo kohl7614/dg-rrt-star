@@ -1,0 +1,1449 @@
+{
+  "densities": [
+    18,
+    24
+  ],
+  "queries": 30,
+  "rows": [
+    {
+      "n": 18,
+      "query": 1,
+      "arm": "classic1",
+      "success": true,
+      "cost": 14.246459658575196,
+      "ms": 251.60600000526756
+    },
+    {
+      "n": 18,
+      "query": 0,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 621.0787999880267
+    },
+    {
+      "n": 18,
+      "query": 2,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 683.7357000040356
+    },
+    {
+      "n": 18,
+      "query": 3,
+      "arm": "classic1",
+      "success": true,
+      "cost": 8.508341530996459,
+      "ms": 208.77610000025015
+    },
+    {
+      "n": 18,
+      "query": 2,
+      "arm": "classic5",
+      "success": true,
+      "cost": 8.717858764399194,
+      "ms": 1473.6838000098942
+    },
+    {
+      "n": 18,
+      "query": 0,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.719849195185231,
+      "ms": 1555.0560999981826
+    },
+    {
+      "n": 18,
+      "query": 1,
+      "arm": "classic5",
+      "success": true,
+      "cost": 11.626885034674558,
+      "ms": 1525.2081000071485
+    },
+    {
+      "n": 18,
+      "query": 3,
+      "arm": "classic5",
+      "success": true,
+      "cost": 9.360338480301838,
+      "ms": 856.0265999985859
+    },
+    {
+      "n": 18,
+      "query": 4,
+      "arm": "classic1",
+      "success": true,
+      "cost": 10.77206207241981,
+      "ms": 720.1487999991514
+    },
+    {
+      "n": 18,
+      "query": 5,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 730.9946000023047
+    },
+    {
+      "n": 18,
+      "query": 1,
+      "arm": "tube",
+      "success": true,
+      "cost": 11.691370419761643,
+      "ms": 5119.130899998709
+    },
+    {
+      "n": 18,
+      "query": 6,
+      "arm": "classic1",
+      "success": true,
+      "cost": 4.691639431010043,
+      "ms": 42.13800000434276
+    },
+    {
+      "n": 18,
+      "query": 0,
+      "arm": "tube",
+      "success": true,
+      "cost": 5.780178449411659,
+      "ms": 5376.85159999819
+    },
+    {
+      "n": 18,
+      "query": 4,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 3813.693100004457
+    },
+    {
+      "n": 18,
+      "query": 5,
+      "arm": "classic5",
+      "success": true,
+      "cost": 8.427397755853734,
+      "ms": 3060.5039999936707
+    },
+    {
+      "n": 18,
+      "query": 6,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.2559763894976,
+      "ms": 178.04569999861997
+    },
+    {
+      "n": 18,
+      "query": 7,
+      "arm": "classic1",
+      "success": true,
+      "cost": 5.751341621045181,
+      "ms": 258.20999999996275
+    },
+    {
+      "n": 18,
+      "query": 3,
+      "arm": "tube",
+      "success": true,
+      "cost": 7.3197030607958755,
+      "ms": 4859.137899999041
+    },
+    {
+      "n": 18,
+      "query": 2,
+      "arm": "tube",
+      "success": true,
+      "cost": 12.870657700557835,
+      "ms": 5903.7320999923395
+    },
+    {
+      "n": 18,
+      "query": 7,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.786340472782216,
+      "ms": 838.6484999937238
+    },
+    {
+      "n": 18,
+      "query": 8,
+      "arm": "classic1",
+      "success": true,
+      "cost": 9.620648028954458,
+      "ms": 593.0043999978807
+    },
+    {
+      "n": 18,
+      "query": 9,
+      "arm": "classic1",
+      "success": true,
+      "cost": 10.383638963256303,
+      "ms": 90.15489999728743
+    },
+    {
+      "n": 18,
+      "query": 4,
+      "arm": "tube",
+      "success": true,
+      "cost": 11.044750954266915,
+      "ms": 5713.870399995358
+    },
+    {
+      "n": 18,
+      "query": 9,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.654839135959498,
+      "ms": 889.9729000113439
+    },
+    {
+      "n": 18,
+      "query": 8,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.2025567248634905,
+      "ms": 1798.2199999969453
+    },
+    {
+      "n": 18,
+      "query": 10,
+      "arm": "classic1",
+      "success": true,
+      "cost": 11.78008002487052,
+      "ms": 369.91379999381024
+    },
+    {
+      "n": 18,
+      "query": 11,
+      "arm": "classic1",
+      "success": true,
+      "cost": 12.656058503659805,
+      "ms": 408.9389000000665
+    },
+    {
+      "n": 18,
+      "query": 5,
+      "arm": "tube",
+      "success": true,
+      "cost": 8.446581033929963,
+      "ms": 6103.167900000699
+    },
+    {
+      "n": 18,
+      "query": 10,
+      "arm": "classic5",
+      "success": true,
+      "cost": 10.782334826829782,
+      "ms": 1299.1383999906247
+    },
+    {
+      "n": 18,
+      "query": 12,
+      "arm": "classic1",
+      "success": true,
+      "cost": 12.511399718136524,
+      "ms": 236.51750000135507
+    },
+    {
+      "n": 18,
+      "query": 11,
+      "arm": "classic5",
+      "success": true,
+      "cost": 11.667526394788158,
+      "ms": 1095.4338000010466
+    },
+    {
+      "n": 18,
+      "query": 6,
+      "arm": "tube",
+      "success": true,
+      "cost": 4.8209306147077235,
+      "ms": 4103.419599996414
+    },
+    {
+      "n": 18,
+      "query": 7,
+      "arm": "tube",
+      "success": true,
+      "cost": 5.915190583369055,
+      "ms": 4572.5180999870645
+    },
+    {
+      "n": 18,
+      "query": 13,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 718.4218000038527
+    },
+    {
+      "n": 18,
+      "query": 12,
+      "arm": "classic5",
+      "success": true,
+      "cost": 10.049370224289124,
+      "ms": 1436.1208000045735
+    },
+    {
+      "n": 18,
+      "query": 14,
+      "arm": "classic1",
+      "success": true,
+      "cost": 10.176836837365208,
+      "ms": 96.36280000268016
+    },
+    {
+      "n": 18,
+      "query": 9,
+      "arm": "tube",
+      "success": true,
+      "cost": 8.301388074348976,
+      "ms": 4113.339300005464
+    },
+    {
+      "n": 18,
+      "query": 8,
+      "arm": "tube",
+      "success": true,
+      "cost": 7.97838764815494,
+      "ms": 4851.558700000169
+    },
+    {
+      "n": 18,
+      "query": 15,
+      "arm": "classic1",
+      "success": true,
+      "cost": 8.884204125509395,
+      "ms": 60.793799988459796
+    },
+    {
+      "n": 18,
+      "query": 14,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.231703070038743,
+      "ms": 928.021700005047
+    },
+    {
+      "n": 18,
+      "query": 15,
+      "arm": "classic5",
+      "success": true,
+      "cost": 10.165854057837176,
+      "ms": 382.14940000034403
+    },
+    {
+      "n": 18,
+      "query": 16,
+      "arm": "classic1",
+      "success": true,
+      "cost": 4.962048271291946,
+      "ms": 33.12259999802336
+    },
+    {
+      "n": 18,
+      "query": 16,
+      "arm": "classic5",
+      "success": true,
+      "cost": 3.218434742518709,
+      "ms": 52.26379999658093
+    },
+    {
+      "n": 18,
+      "query": 13,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 18,
+      "query": 17,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.34232958783952,
+      "ms": 78.06049998907838
+    },
+    {
+      "n": 18,
+      "query": 17,
+      "arm": "classic5",
+      "success": true,
+      "cost": 6.838685105562266,
+      "ms": 236.4751000131946
+    },
+    {
+      "n": 18,
+      "query": 10,
+      "arm": "tube",
+      "success": true,
+      "cost": 8.813925758731358,
+      "ms": 4997.6777999982005
+    },
+    {
+      "n": 18,
+      "query": 13,
+      "arm": "classic5",
+      "success": true,
+      "cost": 12.167315310585497,
+      "ms": 2922.1907000028295
+    },
+    {
+      "n": 18,
+      "query": 18,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 713.3402999897953
+    },
+    {
+      "n": 18,
+      "query": 11,
+      "arm": "tube",
+      "success": true,
+      "cost": 11.079012467590019,
+      "ms": 5030.55100000347
+    },
+    {
+      "n": 18,
+      "query": 12,
+      "arm": "tube",
+      "success": true,
+      "cost": 11.359301302578233,
+      "ms": 4241.315599996597
+    },
+    {
+      "n": 18,
+      "query": 19,
+      "arm": "classic1",
+      "success": true,
+      "cost": 9.365882255248184,
+      "ms": 337.9012999939732
+    },
+    {
+      "n": 18,
+      "query": 19,
+      "arm": "classic5",
+      "success": true,
+      "cost": 10.041236833969876,
+      "ms": 634.6344999910798
+    },
+    {
+      "n": 18,
+      "query": 20,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.962936144007871,
+      "ms": 194.7982999990927
+    },
+    {
+      "n": 18,
+      "query": 14,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.500525279109725,
+      "ms": 4124.036499997601
+    },
+    {
+      "n": 18,
+      "query": 20,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.268305262127782,
+      "ms": 430.59650000941474
+    },
+    {
+      "n": 18,
+      "query": 21,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.733512174503677,
+      "ms": 72.60959999985062
+    },
+    {
+      "n": 18,
+      "query": 21,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.225711923545299,
+      "ms": 126.04129999817815
+    },
+    {
+      "n": 18,
+      "query": 16,
+      "arm": "tube",
+      "success": true,
+      "cost": 3.4100974865162055,
+      "ms": 4074.402400001418
+    },
+    {
+      "n": 18,
+      "query": 15,
+      "arm": "tube",
+      "success": true,
+      "cost": 8.15589403951779,
+      "ms": 4470.979000005173
+    },
+    {
+      "n": 18,
+      "query": 18,
+      "arm": "classic5",
+      "success": true,
+      "cost": 6.178479650457876,
+      "ms": 3068.2343000080436
+    },
+    {
+      "n": 18,
+      "query": 17,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.363952526814362,
+      "ms": 3807.800099995802
+    },
+    {
+      "n": 18,
+      "query": 23,
+      "arm": "classic1",
+      "success": true,
+      "cost": 8.065469217297847,
+      "ms": 66.71030000143219
+    },
+    {
+      "n": 18,
+      "query": 22,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 681.9919999979902
+    },
+    {
+      "n": 18,
+      "query": 23,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.543951271649882,
+      "ms": 170.34569999668747
+    },
+    {
+      "n": 18,
+      "query": 24,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.959740516090969,
+      "ms": 69.03730001067743
+    },
+    {
+      "n": 18,
+      "query": 24,
+      "arm": "classic5",
+      "success": true,
+      "cost": 6.427996897116365,
+      "ms": 134.9361000029603
+    },
+    {
+      "n": 18,
+      "query": 22,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 18,
+      "query": 25,
+      "arm": "classic1",
+      "success": true,
+      "cost": 14.330185108041306,
+      "ms": 208.41269999800716
+    },
+    {
+      "n": 18,
+      "query": 25,
+      "arm": "classic5",
+      "success": true,
+      "cost": 10.94258453885361,
+      "ms": 561.3698000088334
+    },
+    {
+      "n": 18,
+      "query": 19,
+      "arm": "tube",
+      "success": true,
+      "cost": 7.854176938341064,
+      "ms": 4957.780400000047
+    },
+    {
+      "n": 18,
+      "query": 20,
+      "arm": "tube",
+      "success": true,
+      "cost": 5.885170317594701,
+      "ms": 4407.80280000763
+    },
+    {
+      "n": 18,
+      "query": 18,
+      "arm": "tube",
+      "success": true,
+      "cost": 10.436740479726824,
+      "ms": 6185.465999995358
+    },
+    {
+      "n": 18,
+      "query": 22,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 3614.9522999912733
+    },
+    {
+      "n": 18,
+      "query": 26,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 736.8986999936169
+    },
+    {
+      "n": 18,
+      "query": 27,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.006166716390683,
+      "ms": 138.8396999973338
+    },
+    {
+      "n": 18,
+      "query": 27,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.407554149341043,
+      "ms": 194.12099999317434
+    },
+    {
+      "n": 18,
+      "query": 21,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.545973984144091,
+      "ms": 4636.60830000299
+    },
+    {
+      "n": 18,
+      "query": 28,
+      "arm": "classic1",
+      "success": true,
+      "cost": 9.117062907510391,
+      "ms": 132.55029999709222
+    },
+    {
+      "n": 18,
+      "query": 28,
+      "arm": "classic5",
+      "success": true,
+      "cost": 8.53915166832144,
+      "ms": 218.18599999824073
+    },
+    {
+      "n": 18,
+      "query": 29,
+      "arm": "classic1",
+      "success": true,
+      "cost": 12.56355996081298,
+      "ms": 338.66029999626335
+    },
+    {
+      "n": 18,
+      "query": 29,
+      "arm": "classic5",
+      "success": true,
+      "cost": 10.122404920730173,
+      "ms": 402.4883000092814
+    },
+    {
+      "n": 18,
+      "query": 23,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.837529913198205,
+      "ms": 4559.145899998839
+    },
+    {
+      "n": 24,
+      "query": 0,
+      "arm": "classic1",
+      "success": true,
+      "cost": 7.8635705097911135,
+      "ms": 96.01890000340063
+    },
+    {
+      "n": 18,
+      "query": 26,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 0,
+      "arm": "classic5",
+      "success": true,
+      "cost": 3.907977366216241,
+      "ms": 80.91829999466427
+    },
+    {
+      "n": 18,
+      "query": 24,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.621182556452237,
+      "ms": 4538.575700004003
+    },
+    {
+      "n": 24,
+      "query": 1,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.089211187038401,
+      "ms": 246.63470000086818
+    },
+    {
+      "n": 24,
+      "query": 1,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.494382561098429,
+      "ms": 851.2377000006381
+    },
+    {
+      "n": 24,
+      "query": 2,
+      "arm": "classic1",
+      "success": true,
+      "cost": 9.603940647236762,
+      "ms": 109.27620000438765
+    },
+    {
+      "n": 18,
+      "query": 26,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 3619.812799995998
+    },
+    {
+      "n": 18,
+      "query": 25,
+      "arm": "tube",
+      "success": true,
+      "cost": 9.25426945538396,
+      "ms": 4140.309800000978
+    },
+    {
+      "n": 24,
+      "query": 3,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.080180690625083,
+      "ms": 73.01649999863002
+    },
+    {
+      "n": 24,
+      "query": 2,
+      "arm": "classic5",
+      "success": true,
+      "cost": 7.254120275708734,
+      "ms": 383.44710000092164
+    },
+    {
+      "n": 24,
+      "query": 3,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.215767824661799,
+      "ms": 337.2191000089515
+    },
+    {
+      "n": 18,
+      "query": 27,
+      "arm": "tube",
+      "success": true,
+      "cost": 4.977284093338094,
+      "ms": 4044.152499991469
+    },
+    {
+      "n": 24,
+      "query": 4,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 613.6824999994133
+    },
+    {
+      "n": 24,
+      "query": 1,
+      "arm": "tube",
+      "success": true,
+      "cost": 5.928610341608133,
+      "ms": 2641.4223999890964
+    },
+    {
+      "n": 18,
+      "query": 28,
+      "arm": "tube",
+      "success": true,
+      "cost": 8.851099805721276,
+      "ms": 4725.68330001377
+    },
+    {
+      "n": 24,
+      "query": 5,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 393.5611999913817
+    },
+    {
+      "n": 24,
+      "query": 4,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 6,
+      "arm": "classic1",
+      "success": true,
+      "cost": 7.160462699603042,
+      "ms": 107.69910000090022
+    },
+    {
+      "n": 24,
+      "query": 0,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.459985376888122,
+      "ms": 4381.694900002913
+    },
+    {
+      "n": 24,
+      "query": 5,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 18,
+      "query": 29,
+      "arm": "tube",
+      "success": true,
+      "cost": 9.440767967131322,
+      "ms": 4843.75590000127
+    },
+    {
+      "n": 24,
+      "query": 7,
+      "arm": "classic1",
+      "success": true,
+      "cost": 5.599120860575677,
+      "ms": 71.84659999620635
+    },
+    {
+      "n": 24,
+      "query": 7,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.419044224947201,
+      "ms": 68.58459999784827
+    },
+    {
+      "n": 24,
+      "query": 6,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.1990331127964895,
+      "ms": 312.73989999317564
+    },
+    {
+      "n": 24,
+      "query": 8,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 654.0244999923743
+    },
+    {
+      "n": 24,
+      "query": 4,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2893.9882999984547
+    },
+    {
+      "n": 24,
+      "query": 5,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2094.8683000024175
+    },
+    {
+      "n": 24,
+      "query": 2,
+      "arm": "tube",
+      "success": true,
+      "cost": 9.376291647566765,
+      "ms": 4221.403400006238
+    },
+    {
+      "n": 24,
+      "query": 3,
+      "arm": "tube",
+      "success": true,
+      "cost": 4.897021331219143,
+      "ms": 4189.751399986562
+    },
+    {
+      "n": 24,
+      "query": 9,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 422.36109999066684
+    },
+    {
+      "n": 24,
+      "query": 10,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 623.4784999978729
+    },
+    {
+      "n": 24,
+      "query": 9,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 8,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 11,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 596.8415999959689
+    },
+    {
+      "n": 24,
+      "query": 9,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2014.0106000035303
+    },
+    {
+      "n": 24,
+      "query": 8,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 3034.5562000002246
+    },
+    {
+      "n": 24,
+      "query": 10,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 12,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 589.1112999961479
+    },
+    {
+      "n": 24,
+      "query": 7,
+      "arm": "tube",
+      "success": true,
+      "cost": 5.4338373179451445,
+      "ms": 3851.284399992437
+    },
+    {
+      "n": 24,
+      "query": 11,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 10,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2960.9045999968657
+    },
+    {
+      "n": 24,
+      "query": 13,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 613.0952000094112
+    },
+    {
+      "n": 24,
+      "query": 6,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.602528358195987,
+      "ms": 4601.483599995845
+    },
+    {
+      "n": 24,
+      "query": 14,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 437.256500008516
+    },
+    {
+      "n": 24,
+      "query": 15,
+      "arm": "classic1",
+      "success": true,
+      "cost": 4.752115454130418,
+      "ms": 33.62620000552852
+    },
+    {
+      "n": 24,
+      "query": 15,
+      "arm": "classic5",
+      "success": true,
+      "cost": 4.752115454130418,
+      "ms": 31.820100004551932
+    },
+    {
+      "n": 24,
+      "query": 12,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 11,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2859.2578000098
+    },
+    {
+      "n": 24,
+      "query": 14,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 16,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 598.471100005554
+    },
+    {
+      "n": 24,
+      "query": 13,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 17,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 395.09560000442434
+    },
+    {
+      "n": 24,
+      "query": 12,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 3046.126599991112
+    },
+    {
+      "n": 24,
+      "query": 14,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2068.8621000008425
+    },
+    {
+      "n": 24,
+      "query": 18,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 511.8305999931181
+    },
+    {
+      "n": 24,
+      "query": 16,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 13,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2954.5973999920534
+    },
+    {
+      "n": 24,
+      "query": 17,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 19,
+      "arm": "classic1",
+      "success": true,
+      "cost": 7.844735850800317,
+      "ms": 431.09410000033677
+    },
+    {
+      "n": 24,
+      "query": 19,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.540983873321711,
+      "ms": 691.6045999969356
+    },
+    {
+      "n": 24,
+      "query": 17,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 1978.0054000002565
+    },
+    {
+      "n": 24,
+      "query": 20,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 533.6821000091732
+    },
+    {
+      "n": 24,
+      "query": 18,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 16,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 3021.133699992788
+    },
+    {
+      "n": 24,
+      "query": 15,
+      "arm": "tube",
+      "success": true,
+      "cost": 4.752115454130418,
+      "ms": 3422.3503999965033
+    },
+    {
+      "n": 24,
+      "query": 21,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 443.4601999964798
+    },
+    {
+      "n": 24,
+      "query": 22,
+      "arm": "classic1",
+      "success": true,
+      "cost": 6.0211523887550795,
+      "ms": 42.33310000563506
+    },
+    {
+      "n": 24,
+      "query": 22,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.38033706170764,
+      "ms": 79.67570000619162
+    },
+    {
+      "n": 24,
+      "query": 23,
+      "arm": "classic1",
+      "success": true,
+      "cost": 2.6150925959136186,
+      "ms": 70.63260000722948
+    },
+    {
+      "n": 24,
+      "query": 23,
+      "arm": "classic5",
+      "success": true,
+      "cost": 2.6150925959136186,
+      "ms": 104.16370000166353
+    },
+    {
+      "n": 24,
+      "query": 20,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 18,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2869.1652999987127
+    },
+    {
+      "n": 24,
+      "query": 21,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 24,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 364.8499999981141
+    },
+    {
+      "n": 24,
+      "query": 21,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2105.196300006355
+    },
+    {
+      "n": 24,
+      "query": 25,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 541.4526999957161
+    },
+    {
+      "n": 24,
+      "query": 24,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 20,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2814.431799997692
+    },
+    {
+      "n": 24,
+      "query": 26,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 551.4163000043482
+    },
+    {
+      "n": 24,
+      "query": 24,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 1901.3727999990806
+    },
+    {
+      "n": 24,
+      "query": 25,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 19,
+      "arm": "tube",
+      "success": true,
+      "cost": 4.996252157551712,
+      "ms": 4656.4348000101745
+    },
+    {
+      "n": 24,
+      "query": 23,
+      "arm": "tube",
+      "success": true,
+      "cost": 2.6150925959136186,
+      "ms": 3059.831899998244
+    },
+    {
+      "n": 24,
+      "query": 27,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 656.6676999937044
+    },
+    {
+      "n": 24,
+      "query": 28,
+      "arm": "classic1",
+      "success": true,
+      "cost": 5.923508648780433,
+      "ms": 96.25380000215955
+    },
+    {
+      "n": 24,
+      "query": 22,
+      "arm": "tube",
+      "success": true,
+      "cost": 6.008446738571314,
+      "ms": 3695.2068000100553
+    },
+    {
+      "n": 24,
+      "query": 28,
+      "arm": "classic5",
+      "success": true,
+      "cost": 5.063717342005152,
+      "ms": 301.20390000229236
+    },
+    {
+      "n": 24,
+      "query": 26,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 29,
+      "arm": "classic1",
+      "success": false,
+      "cost": null,
+      "ms": 538.1811999977799
+    },
+    {
+      "n": 24,
+      "query": 25,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2885.116100005689
+    },
+    {
+      "n": 24,
+      "query": 26,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2746.041399994283
+    },
+    {
+      "n": 24,
+      "query": 27,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 29,
+      "arm": "tube",
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "n": 24,
+      "query": 27,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2708.546900001238
+    },
+    {
+      "n": 24,
+      "query": 29,
+      "arm": "classic5",
+      "success": false,
+      "cost": null,
+      "ms": 2603.7932000035653
+    },
+    {
+      "n": 24,
+      "query": 28,
+      "arm": "tube",
+      "success": true,
+      "cost": 5.087111182017401,
+      "ms": 3510.3261999902315
+    }
+  ]
+}

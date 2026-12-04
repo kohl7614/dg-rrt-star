@@ -4,7 +4,7 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **450** 个受版本控制的文件。
+共 **457** 个受版本控制的文件。
 
 ## 总览
 
@@ -13,9 +13,9 @@
 | `evaluation/paper` | 19 | 论文稿、表格与图 |
 | `evaluation/research` | 36 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 20 | 2D 评测的逐次运行记录 |
-| `evaluation/research7d` | 54 | ★ 评测研究（7-DOF） |
-| `evaluation/research7d/results7d` | 27 | 7-DOF 逐次运行记录（表与图的唯一真源） |
-| `evaluation/research7d/figures7d` | 9 | 7-DOF 生成的图 |
+| `evaluation/research7d` | 57 | ★ 评测研究（7-DOF） |
+| `evaluation/research7d/results7d` | 30 | 7-DOF 逐次运行记录（表与图的唯一真源） |
+| `evaluation/research7d/figures7d` | 10 | 7-DOF 生成的图 |
 | `evaluation/docs` | 7 | 中文文档 |
 | `original-approach` | 29 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
 | `original-approach/planners` | 3 | 原方法的规划器实现 |
@@ -144,6 +144,7 @@
 | `analyze_equal_time.py` | Analyse the equal-time comparison. |
 | `analyze_forward.py` | 前瞻验证的判定（含一个实现错误的如实记录） |
 | `analyze_metrics.py` | 四指标的配对比较 |
+| `analyze_query_difficulty.py` | Correct analysis: query difficulty, and why a same-source prior cannot help. |
 | `analyze_retry_vs_prior.py` | Analyse the retry-versus-prior sweep and draw the regime map. |
 | `analyze_significance.py` | ★ 全部比较的 bootstrap CI 与 Holm 校正（论文 §4.4） |
 | `append_scenarios.py` | 只补生成缺失场景的起终点对，不重写已有结果 |
@@ -182,8 +183,10 @@
 | `run_oracle_prior.py` | Oracle-prior upper bound in 7-DOF. |
 | `run_premium_vs_retries.py` | ★ 等摊销预算的对照：把保险费花在重试上（论文表 10） |
 | `run_prior_ablation.py` | 先验内容/质量消融（论文表 5、7） |
+| `run_query_difficulty.py` | What actually makes a 7-DOF query hard: the query, not the obstacle count. |
 | `run_retry_vs_prior.py` | Retries versus a prior, on one difficulty axis. |
 | `run_timing.py` | 单进程墙钟计时（论文表 12） |
+| `run_transition_probe.py` | Is the success step at ~18 obstacles geometric, or an artefact of max_step? |
 | `scenarios.json` | 配置/结果（35 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
 | `screen_new.py` | Screen a *subset* of scenarios with the cheap classical pipeline. |
 | `screen_scenarios.py` | 用经典管线筛场景难度 |
@@ -216,12 +219,15 @@
 | `path_metrics.json` | 运行记录（230 条） |
 | `premium_vs_retries.json` | 配置/结果（2 个键：budget, runs…） |
 | `prior_ablation.json` | 运行记录（900 条） |
+| `query_difficulty.json` | 配置/结果（3 个键：densities, queries, rows…） |
+| `query_difficulty.md` | 难度到底由什么决定：query，不是障碍数 |
 | `retry_vs_prior.json` | 配置/结果（3 个键：seeds, levels, rows…） |
 | `retry_vs_prior.md` | 重试 vs 先验：难度轴上的 regime map |
 | `scenario_screen.json` | 配置/结果（27 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
 | `significance.md` | 显著性重算：95% bootstrap CI 与 Holm 校正 |
 | `solvability.json` | 配置/结果（5 个键：cluttered_m, cluttered_p, cluttered_q, cluttered_u…） |
 | `timing_single.json` | 运行记录（120 条） |
+| `transition_planner.json` | 配置/结果（2 个键：levels, rows…） |
 
 ## `evaluation/research7d/figures7d`
 
@@ -237,6 +243,7 @@
 | `equal_time.png` | 论文/答辩用图 |
 | `prior_ablation.png` | 消融实验图 |
 | `quality_transfer.png` | 论文/答辩用图 |
+| `query_difficulty.png` | 论文/答辩用图 |
 | `retry_vs_prior.png` | 论文/答辩用图 |
 
 ## `evaluation/docs`
