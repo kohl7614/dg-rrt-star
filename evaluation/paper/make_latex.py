@@ -36,6 +36,7 @@ TABLE_CAPTIONS = {
     "budget": ("10", "Spending the insurance premium on retries instead of on a prior."),
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
+    "discordant": ("20", "Learned prior versus restarting on identical queries."),
     "prior + tube": ("19", "Regime map along a difficulty axis: retries versus a prior."),
     "random round (mean)": ("18", "How many rounds to run: round 1 against a random round and the best round."),
     "checks": ("16", "The strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube."),
@@ -114,7 +115,8 @@ def table_latex(rows, num=None, caption=None, as_float=True):
     ncol = len(header)
     if num is None:
         key = None
-        for k in TABLE_CAPTIONS:
+        # longest key first: "discordant" must win over the generic "budget"
+        for k in sorted(TABLE_CAPTIONS, key=len, reverse=True):
             if any(k in h.lower() for h in header):
                 key = k
                 break

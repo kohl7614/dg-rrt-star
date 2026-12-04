@@ -4,15 +4,15 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **457** 个受版本控制的文件。
+共 **468** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 19 | 论文稿、表格与图 |
-| `evaluation/research` | 36 | ★ 评测研究（2D） |
-| `evaluation/research/results` | 20 | 2D 评测的逐次运行记录 |
+| `evaluation/paper` | 20 | 论文稿、表格与图 |
+| `evaluation/research` | 40 | ★ 评测研究（2D） |
+| `evaluation/research/results` | 26 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 57 | ★ 评测研究（7-DOF） |
 | `evaluation/research7d/results7d` | 30 | 7-DOF 逐次运行记录（表与图的唯一真源） |
 | `evaluation/research7d/figures7d` | 10 | 7-DOF 生成的图 |
@@ -48,6 +48,7 @@
 | `fig4_insurance.png` | 论文/答辩用图 |
 | `fig5_sil_rounds.png` | 论文/答辩用图 |
 | `fig6_regime.png` | 论文/答辩用图 |
+| `fig7_prior_restart.png` | 论文/答辩用图 |
 | `hdrs.txt` | 文本记录 |
 | `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
 | `make_latex.py` | Convert evaluation/paper/draft_en.md into an IEEEtran conference LaTeX file. |
@@ -68,11 +69,13 @@
 | `RESEARCH_NOTE.md` | 后续研究笔记：给 DG-RRT\* 换一个立足点 |
 | `analyze.py` | study A 的统计与报告生成 |
 | `analyze_f.py` | study F 的统计 |
+| `analyze_prior_vs_restart.py` | Paired statistics for prior versus restart, and the summary table. |
 | `analyze_sil.py` | Analyse the long SIL-RRT* run and draw the round-by-round curve. |
 | `build_movingai_cases.py` | 从公开迷宫筛出可解用例（先筛后评） |
 | `calibrate_priors.py` | Calibrate prior sharpness using a task-relevant diagnostic. |
 | `configs.py` | 地图与先验的配置定义 |
 | `experiments.py` | 主实验（study A）：先验种类 × 地图 × 种子的批量运行 |
+| `prior_vs_restart.png` | 论文/答辩用图 |
 | `sil_rounds.png` | 论文/答辩用图 |
 | `harness.py` | ★ 2D 评测框架：把“先验”作为外生变量注入（oracle/corridor/random/flat），并复用未修改的 RRT* |
 | `inspect_results.py` | Print a compact view of a results json. |
@@ -83,11 +86,13 @@
 | `prior_stats.py` | Per-map reference quantities and a diagnostic for each prior. |
 | `report.md` | DG-RRT* follow-up — results |
 | `report_f.md` | Study F — prior as sampler vs prior as initial solution |
+| `report_prior_vs_restart.md` | 学习先验 vs 重启：它到底恢复了什么 |
 | `report_sil.md` | SIL-RRT\*：自模仿学习采样分布的复现 |
 | `report_sil_fix.md` | 自模仿学习该怎么用：三条修法都失败，答案是"只跑一轮" |
 | `repro_nirrt_compare.py` | 复现分析：Neural RRT* vs RRT*（论文表 15） |
 | `changelog.txt` | 文本记录 |
 | `run_movingai.py` | 公开基准对比：RRT*/Informed/oracle/corridor/random（论文表 9） |
+| `run_prior_vs_restart.py` | Does a learned prior beat restarting the classical planner? |
 | `sil_ensemble.py` | SIL-Ens: average the self-imitation rounds instead of choosing one. |
 | `sil_morepaths.py` | Does the instability come from too little data per round? |
 | `sil_rrt_star.py` | SIL-RRT*: self-imitation learning of a sampling distribution. |
@@ -109,11 +114,17 @@
 |---|---|
 | `cache_diversity.json` | 运行记录（36 条） |
 | `learned_prior.json` | 配置/结果（2 个键：model_maps, runs…） |
-| `learned_prior_model.json` | 配置/结果（6 个键：mu, sd, W1, b1…） |
 | `movingai_cases.json` | 运行记录（8 条） |
 | `movingai_runs.json` | 运行记录（400 条） |
 | `nirrt_reproduction.json` | 配置/结果（2 个键：per_method, tests…） |
 | `nirrt_reproduction.md` | 复现结果：Neural RRT\*（作者 U-Net 流水线）vs RRT\* |
+| `prior_vs_restart.json` | 配置/结果（3 个键：iters, restarts, rows…） |
+| `prior_vs_restart.md` | 学习先验 vs 重启：配对结果 |
+| `prior_vs_restart_200_q40.json` | 配置/结果（3 个键：iters, restarts, rows…） |
+| `prior_vs_restart_300.json` | 配置/结果（3 个键：iters, restarts, rows…） |
+| `prior_vs_restart_300_q40.json` | 配置/结果（3 个键：iters, restarts, rows…） |
+| `prior_vs_restart_500_q40.json` | 配置/结果（3 个键：iters, restarts, rows…） |
+| `prior_vs_restart_summary.json` | 运行记录（9 条） |
 | `sil_ensemble.json` | 配置/结果（2 个键：arms, per_map…） |
 | `sil_long.json` | 配置/结果（4 个键：train, eval, rounds, eval_seeds…） |
 | `sil_long.md` | SIL-RRT* 长程实验（11 轮自模仿） |

@@ -332,6 +332,51 @@ Second, \textbf{a same-source prior cannot recover what its source cannot find.}
 
 This is the sharpest form of the paper's thesis. The prior is not a source of new capability; it is a way of re-using capability the planner already has, faster. A prior that carries information the planner cannot obtain by restarting -- a demonstration, a learned model trained on other scenes -- is a different object, and \S4.8's reproduction is the only evidence here about that case.
 
+\subsection{A prior from elsewhere does recover what retrying cannot (Table 20, Figure 7)}
+
+\S4.11 shows that a prior produced by the planner itself buys nothing over restarting it, because its success is capped by the source's. The obvious follow-up is whether a prior trained on \emph{other} scenes behaves differently. In 2D we have exactly that: an MLP trained on 40 other maps, used here as the sampling distribution of a guided RRT*.
+
+Both arms get the same number of restarts (5), the same per-run budget, and the identical query; only the sampling distribution differs. A tight budget is used deliberately so that failures exist at all.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig7_prior_restart.pdf}}
+\caption{Learned prior against restarting, at equal budget.. (a) Success for uniform and learned sampling on three map families at three budgets. (b) The difference; it is positive wherever the uniform planner is mid-difficulty and negative where it is already easy.}
+\label{fig:fig7}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 20. Learned prior versus restarting on identical queries.}
+\label{tab:20}
+\begin{tabular}{lrrrrrrr}
+\toprule
+budget & map & uniform & learned & delta & discordant & p & p (Holm) \\
+\midrule
+200 & narrow passage & 92\% & 92\% & +0 pp & 2/2 & 1.000 & 1.000 \\
+200 & maze & 42\% & 52\% & +10 pp & 4/0 & 0.125 & 0.875 \\
+200 & extreme narrow & 25\% & 30\% & +5 pp & 3/1 & 0.625 & 1.000 \\
+300 & narrow passage & 98\% & 90\% & -7 pp & 0/3 & 0.250 & 1.000 \\
+300 & maze & 50\% & 68\% & \textbf{+18 pp} & 7/0 & \textbf{0.016} & 0.128 \\
+300 & extreme narrow & 42\% & 48\% & +5 pp & 3/1 & 0.625 & 1.000 \\
+500 & narrow passage & 100\% & 98\% & -3 pp & 0/1 & 1.000 & 1.000 \\
+500 & maze & 62\% & 85\% & \textbf{+22 pp} & 9/0 & \textbf{0.004} & \textbf{0.036} \\
+500 & extreme narrow & 60\% & 62\% & +3 pp & 4/3 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three readings.
+
+\textbf{Where the uniform planner is mid-difficulty, the learned prior converts failures into successes.} On the maze at 500 iterations per restart it lifts success from 62\% to 85\% (+22 pp), and all nine discordant pairs favour the prior -- it never turns a success into a failure. This is the only result in the paper that survives Holm correction on a \emph{success} metric.
+
+\textbf{Where the uniform planner is already easy, the prior is neutral or slightly harmful}: narrow passage goes 98\% to 90\% at 300 iterations (not significant, three losses and no gains). A prior that is wrong in an easy scene costs a restart.
+
+\textbf{And the effect is absent where the problem is nearly impossible} (extreme narrow, +3 to +5 pp, all ns). A prior can reallocate search effort; it cannot manufacture a corridor that is not there.
+
+Together with \S4.11 this pins the answer to the paper's question. A learned prior buys exactly one thing: \textbf{the failures that restarting the same planner cannot retry away, provided the prior carries information from outside the query.} It does not buy optimality (\S4.3), it does not buy reliability that extra restarts already provide (\S4.11), and it does not buy solvability where none exists.
+
 \section{Discussion: Where Priors Pay}
 
 The results combine into a single boundary condition. A prior pays when the classical pipeline \textbf{cannot retry its way to a solution}:

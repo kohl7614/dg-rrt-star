@@ -461,6 +461,31 @@ def table_regime():
                         "5 次重启失败"], body))
 
 
+def table_prior_restart():
+    path = os.path.join(R2, "prior_vs_restart_summary.json")
+    if not os.path.exists(path):
+        return None
+    rows = load(path)
+    # Holm across the tests reported here
+    ps = sorted(range(len(rows)), key=lambda i: rows[i]["p"])
+    m = len(rows)
+    for rank, i in enumerate(ps, 1):
+        rows[i]["p_holm"] = min(1.0, rows[i]["p"] * (m - rank + 1))
+    body = []
+    for r in rows:
+        body.append([str(r["budget"]), r["map"].replace("_", " "),
+                     f"{r['informed']:.0%}", f"{r['learned']:.0%}",
+                     f"{r['delta_pp']:+.0f}", f"{r['b01']}/{r['b10']}",
+                     f"{r['p']:.3f}", f"{r['p_holm']:.3f}"])
+    return ("表 20  学习先验 vs 重启：同一 query 上的配对比较（每格 40 个 query）",
+            os.path.join("research/results", "prior_vs_restart_summary.json"),
+            "Both arms get up to five restarts at the same per-run budget; the discordant "
+            "column counts (uniform fails, learned succeeds). p is exact McNemar, "
+            "p_holm is Holm across all nine tests.\n\n"
+            + md_table(["预算", "地图", "uniform", "learned", "Δ (pp)",
+                        "Discordant", "p", "p (Holm)"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -495,7 +520,7 @@ def main():
            table_refine_gain, table_premium_retries, table_timing,
            table_metric_dependence, table_forward, table_reproduction,
            table_bitstar, table_sil, table_sil_fix, table_regime,
-           table_movingai]
+           table_prior_restart, table_movingai]
     for fn in fns:
         res = fn()
         if res is None:

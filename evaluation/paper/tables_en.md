@@ -301,6 +301,25 @@ All three arms run once per query; the last column counts the queries where five
 | 24 | 37% | 37% | 37% | 19/30 |
 
 
+## Table 20. Learned prior versus restarting: paired comparison on identical queries (40 queries per cell)
+
+source: `research/results\prior_vs_restart_summary.json`
+
+Both arms get up to five restarts at the same per-run budget; the discordant column counts (uniform fails, learned succeeds). p is exact McNemar, p_holm is Holm across all nine tests.
+
+| budget | map | uniform | learned | Δ (pp) | discordant | p | p (Holm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 200 | narrow passage | 92% | 92% | +0 | 2/2 | 1.000 | 1.000 |
+| 200 | maze | 42% | 52% | +10 | 4/0 | 0.125 | 0.875 |
+| 200 | extreme narrow | 25% | 30% | +5 | 3/1 | 0.625 | 1.000 |
+| 300 | narrow passage | 98% | 90% | -7 | 0/3 | 0.250 | 1.000 |
+| 300 | maze | 50% | 68% | +18 | 7/0 | 0.016 | 0.125 |
+| 300 | extreme narrow | 42% | 48% | +5 | 3/1 | 0.625 | 1.000 |
+| 500 | narrow passage | 100% | 98% | -3 | 0/1 | 1.000 | 1.000 |
+| 500 | maze | 62% | 85% | +22 | 9/0 | 0.004 | 0.035 |
+| 500 | extreme narrow | 60% | 62% | +3 | 4/3 | 1.000 | 1.000 |
+
+
 ## Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)
 
 source: `research/results\movingai_runs.json`

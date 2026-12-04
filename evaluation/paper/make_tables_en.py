@@ -37,10 +37,15 @@ CAPTIONS = {
     19: "Query difficulty at two densities: 30 random queries per level",
     18: "How many rounds to run: round 1 against a random round and the best round (11 rounds x 20 seeds)",
     17: "SIL-RRT* self-imitation: performance after each round on the same held-out queries",
+    20: "Learned prior versus restarting: paired comparison on identical queries (40 queries per cell)",
     16: "Strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube (6 scenes x 20 seeds)",
 }
 
 CELLS = {
+    "p (Holm)": "p (Holm)",
+    "Discordant": "discordant",
+    "Δ (pp)": "Δ (pp)",
+    "预算": "budget",
     "5 次重启失败": "queries where 5 restarts fail",
     "先验 + tube": "prior + tube",
     "5 次重启": "five restarts",

@@ -1,0 +1,2406 @@
+{
+  "iters": 200,
+  "restarts": 5,
+  "rows": [
+    {
+      "kind": "narrow_passage",
+      "query": 1,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 91,
+      "ms": 12.580499998875894,
+      "cost": 62.29926626705752
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 0,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 221,
+      "ms": 29.27139999519568,
+      "cost": 87.2792380072331
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 0,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 106,
+      "ms": 22.11969999189023,
+      "cost": 86.10849673600201
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 2,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 415,
+      "ms": 47.80639999080449,
+      "cost": 60.16695083633233
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 1,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 245,
+      "ms": 28.110700004617684,
+      "cost": 62.30237316951508
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 3,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 528,
+      "ms": 41.319699987070635,
+      "cost": 98.5929702421898
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 2,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 261,
+      "ms": 31.781799989403225,
+      "cost": 60.20510348079877
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 5,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 172,
+      "ms": 9.398099995451048,
+      "cost": 108.02063735366963
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 3,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 108,
+      "ms": 14.774800001760013,
+      "cost": 99.54071187394
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 4,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 28.8309999887133,
+      "cost": null
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 6,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 58,
+      "ms": 17.923199993674643,
+      "cost": 64.10752674550247
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 6,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 170,
+      "ms": 6.408699991879985,
+      "cost": 66.73141088532651
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 7,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 145,
+      "ms": 26.26720000989735,
+      "cost": 62.828644061135776
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 5,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 71,
+      "ms": 27.47920001274906,
+      "cost": 104.92669212906114
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 7,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 92,
+      "ms": 14.605000003939494,
+      "cost": 61.80196985747006
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 9,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 167,
+      "ms": 13.670599990291521,
+      "cost": 90.5129842830494
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 8,
+      "arm": "informed",
+      "success": true,
+      "restarts": 4,
+      "iters": 769,
+      "ms": 54.738500009989366,
+      "cost": 95.98759394423011
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 9,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 113,
+      "ms": 19.18620000651572,
+      "cost": 89.78054916715203
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 11,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 47,
+      "ms": 18.500300007872283,
+      "cost": 71.46501870379261
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 10,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 31,
+      "ms": 20.892700005788356,
+      "cost": 61.99671202782604
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 10,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 233,
+      "ms": 45.85330000554677,
+      "cost": 60.817760546083576
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 4,
+      "arm": "learned",
+      "success": true,
+      "restarts": 4,
+      "iters": 739,
+      "ms": 45.09890000917949,
+      "cost": 89.43132075022191
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 12,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 42,
+      "ms": 14.665199996670708,
+      "cost": 53.02566289650604
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 11,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 49,
+      "ms": 12.85230000212323,
+      "cost": 72.74927226216613
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 15,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 59,
+      "ms": 18.70549999875948,
+      "cost": 83.07567485197661
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 13,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 553,
+      "ms": 28.505299997050315,
+      "cost": 87.77900835305167
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 14,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 32,
+      "ms": 28.442599999834783,
+      "cost": 61.362001932620466
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 12,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 46,
+      "ms": 10.775300004752353,
+      "cost": 53.022255264864555
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 16,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 97,
+      "ms": 15.576999998302199,
+      "cost": 79.72737904220335
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 14,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 45,
+      "ms": 19.8246000072686,
+      "cost": 61.32781220767679
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 17,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 20,
+      "ms": 19.998999996460043,
+      "cost": 61.91122806313553
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 16,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 173,
+      "ms": 8.350500007509254,
+      "cost": 83.90755792684774
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 18,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 256,
+      "ms": 26.87869999499526,
+      "cost": 97.41121486053858
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 19,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 16,
+      "ms": 21.97959998738952,
+      "cost": 63.328254771437756
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 15,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 230,
+      "ms": 22.076799999922514,
+      "cost": 82.3285607346756
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 20,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 167,
+      "ms": 9.322500001871958,
+      "cost": 73.61007664346701
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 17,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 13,
+      "ms": 18.258900003274903,
+      "cost": 61.914082416218335
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 19,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 31,
+      "ms": 13.485999996191822,
+      "cost": 65.39352985609933
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 21,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 262,
+      "ms": 23.916400008602068,
+      "cost": 93.43784054765831
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 13,
+      "arm": "learned",
+      "success": true,
+      "restarts": 4,
+      "iters": 746,
+      "ms": 35.28539999388158,
+      "cost": 87.00465473480675
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 18,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 301,
+      "ms": 23.620699997991323,
+      "cost": 98.86472046320776
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 8,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 91.4001999917673,
+      "cost": null
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 22,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 276,
+      "ms": 40.118899996741675,
+      "cost": 68.02904185216522
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 23,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 233,
+      "ms": 28.14510000462178,
+      "cost": 77.11318831810738
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 22,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 71,
+      "ms": 11.68320000579115,
+      "cost": 70.18073557227812
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 21,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 270,
+      "ms": 21.19049998873379,
+      "cost": 93.80010309787774
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 24,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 33,
+      "ms": 32.34659999725409,
+      "cost": 67.74478123351957
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 25,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 351,
+      "ms": 13.648199994349852,
+      "cost": 91.39393606502017
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 23,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 361,
+      "ms": 10.810200008563697,
+      "cost": 77.0160206528735
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 26,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 131,
+      "ms": 14.771000001928769,
+      "cost": 129.9544390516003
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 24,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 42,
+      "ms": 17.266499999095686,
+      "cost": 67.48661500713092
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 27,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 99,
+      "ms": 22.580399992875755,
+      "cost": 72.02967038772685
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 20,
+      "arm": "learned",
+      "success": true,
+      "restarts": 3,
+      "iters": 477,
+      "ms": 40.631500000017695,
+      "cost": 70.19235478834753
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 25,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 86,
+      "ms": 12.239999996381812,
+      "cost": 90.88109661751379
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 29,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 23,
+      "ms": 21.084799998789094,
+      "cost": 81.54129337841525
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 28,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 89,
+      "ms": 27.059600004577078,
+      "cost": 91.88096580183657
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 27,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 10,
+      "ms": 17.819599990616553,
+      "cost": 66.99186103872981
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 28,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 107,
+      "ms": 15.834000005270354,
+      "cost": 91.13824340418992
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 30,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 29.925099996034987,
+      "cost": null
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 32,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 152,
+      "ms": 15.14800000586547,
+      "cost": 87.00563632694785
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 29,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 26,
+      "ms": 18.27689999481663,
+      "cost": 80.83415114377794
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 26,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 398,
+      "ms": 26.96169998671394,
+      "cost": 121.17162481630226
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 31,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 246,
+      "ms": 30.186000003595836,
+      "cost": 61.97070010425806
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 33,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 33,
+      "ms": 18.17940000910312,
+      "cost": 85.51503082601604
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 35,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 251,
+      "ms": 21.93599999009166,
+      "cost": 55.15280407498489
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 33,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 36,
+      "ms": 15.996699992683716,
+      "cost": 84.40781157579131
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 36,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 39,
+      "ms": 15.405600002850406,
+      "cost": 105.4318186664239
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 31,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 267,
+      "ms": 32.20080000755843,
+      "cost": 63.23162676539587
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 35,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 14,
+      "ms": 15.045799998915754,
+      "cost": 55.03257901046427
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 32,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 353,
+      "ms": 28.743600007146597,
+      "cost": 83.19434731474963
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 34,
+      "arm": "informed",
+      "success": true,
+      "restarts": 4,
+      "iters": 722,
+      "ms": 54.7107999882428,
+      "cost": 101.35955129562232
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 37,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 389,
+      "ms": 19.090500005404465,
+      "cost": 90.37003821461411
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 36,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 142,
+      "ms": 14.257999995606951,
+      "cost": 101.60114438903635
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 30,
+      "arm": "learned",
+      "success": true,
+      "restarts": 4,
+      "iters": 758,
+      "ms": 42.79130000213627,
+      "cost": 190.21420880229485
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 38,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 21,
+      "ms": 25.78640000137966,
+      "cost": 48.05205540030429
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 37,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 132,
+      "ms": 14.14350001141429,
+      "cost": 72.7638003318645
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 38,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 17,
+      "ms": 15.856300000450574,
+      "cost": 48.05304626222298
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 39,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 54.074999992735684,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 0,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 52.18660001992248,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 1,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 46.23450001236051,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 2,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 50.00500001187902,
+      "cost": null
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 34,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 65.1198999985354,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 3,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 42.59920000913553,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 4,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 11,
+      "ms": 27.236800000537187,
+      "cost": 46.485267551618904
+    },
+    {
+      "kind": "maze",
+      "query": 4,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 13,
+      "ms": 11.5016000054311,
+      "cost": 46.777910688641086
+    },
+    {
+      "kind": "maze",
+      "query": 5,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 34.43499997956678,
+      "cost": null
+    },
+    {
+      "kind": "narrow_passage",
+      "query": 39,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 68.18489999568556,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 1,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 46.22219999146182,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 6,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 217,
+      "ms": 34.48529999877792,
+      "cost": 66.96864444530682
+    },
+    {
+      "kind": "maze",
+      "query": 0,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 62.05429998226464,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 2,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.66099998715799,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 7,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 20,
+      "ms": 18.89550000487361,
+      "cost": 50.159744820345054
+    },
+    {
+      "kind": "maze",
+      "query": 8,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 29,
+      "ms": 18.779599995468743,
+      "cost": 88.71908888043806
+    },
+    {
+      "kind": "maze",
+      "query": 6,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 28,
+      "ms": 14.228300002287142,
+      "cost": 68.64928911831332
+    },
+    {
+      "kind": "maze",
+      "query": 7,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 67,
+      "ms": 10.732099995948374,
+      "cost": 50.160825019519564
+    },
+    {
+      "kind": "maze",
+      "query": 3,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 49.033800009055994,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 8,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 173,
+      "ms": 9.477400002651848,
+      "cost": 88.8791561158256
+    },
+    {
+      "kind": "maze",
+      "query": 9,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 410,
+      "ms": 36.352099996292964,
+      "cost": 73.78506879507432
+    },
+    {
+      "kind": "maze",
+      "query": 12,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 19,
+      "ms": 25.958099999115802,
+      "cost": 62.62099566178265
+    },
+    {
+      "kind": "maze",
+      "query": 10,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 47.11459999089129,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 9,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 219,
+      "ms": 19.65800000471063,
+      "cost": 75.43244950991267
+    },
+    {
+      "kind": "maze",
+      "query": 5,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.751000003074296,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 12,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 10,
+      "ms": 13.623899998492561,
+      "cost": 60.48733790521341
+    },
+    {
+      "kind": "maze",
+      "query": 11,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 51.642100006574765,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 13,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 46.216999980970286,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 15,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.369699995499104,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 14,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 44.190999993588775,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 10,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 42.7886000397848,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 16,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 43.30190000473522,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 17,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 43.586500018136576,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 18,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 36,
+      "ms": 12.556000001495704,
+      "cost": 55.03815091149905
+    },
+    {
+      "kind": "maze",
+      "query": 11,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 52.54119999881368,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 13,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.90109999640845,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 18,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 65,
+      "ms": 10.129899994353764,
+      "cost": 55.052128329724304
+    },
+    {
+      "kind": "maze",
+      "query": 16,
+      "arm": "learned",
+      "success": true,
+      "restarts": 3,
+      "iters": 513,
+      "ms": 30.891299989889376,
+      "cost": 94.44642552514387
+    },
+    {
+      "kind": "maze",
+      "query": 19,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 37.688500015065074,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 15,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 43.51730000053067,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 21,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 39.562499994644895,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 14,
+      "arm": "learned",
+      "success": true,
+      "restarts": 5,
+      "iters": 970,
+      "ms": 83.82679999340326,
+      "cost": 146.53810004949952
+    },
+    {
+      "kind": "maze",
+      "query": 22,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 387,
+      "ms": 30.489600001601502,
+      "cost": 74.52681013845233
+    },
+    {
+      "kind": "maze",
+      "query": 20,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 60.60490000527352,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 22,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 31,
+      "ms": 13.417900001513772,
+      "cost": 65.9501980019796
+    },
+    {
+      "kind": "maze",
+      "query": 17,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 51.81579999043606,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 24,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 44.17740000644699,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 23,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 48.86509999050759,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 19,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 45.081399992341176,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 25,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 124,
+      "ms": 20.099000001209788,
+      "cost": 87.28197991837934
+    },
+    {
+      "kind": "maze",
+      "query": 20,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 46.00360001495574,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 23,
+      "arm": "learned",
+      "success": true,
+      "restarts": 3,
+      "iters": 431,
+      "ms": 26.664399993023835,
+      "cost": 54.044238248742445
+    },
+    {
+      "kind": "maze",
+      "query": 21,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 47.85329998412635,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 27,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.949900033301674,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 26,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 52.170299997669645,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 25,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 266,
+      "ms": 22.344400000292808,
+      "cost": 86.68082140482643
+    },
+    {
+      "kind": "maze",
+      "query": 29,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 62,
+      "ms": 13.761600013822317,
+      "cost": 70.20747205536308
+    },
+    {
+      "kind": "maze",
+      "query": 28,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 432,
+      "ms": 39.26199999114033,
+      "cost": 76.61687512363967
+    },
+    {
+      "kind": "maze",
+      "query": 30,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 64,
+      "ms": 17.97939999960363,
+      "cost": 91.14088109712557
+    },
+    {
+      "kind": "maze",
+      "query": 31,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 63,
+      "ms": 10.760100005427375,
+      "cost": 52.00013040186956
+    },
+    {
+      "kind": "maze",
+      "query": 28,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 26,
+      "ms": 17.30390000739135,
+      "cost": 73.77265179707868
+    },
+    {
+      "kind": "maze",
+      "query": 27,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 396,
+      "ms": 18.106199990143068,
+      "cost": 116.94362846911832
+    },
+    {
+      "kind": "maze",
+      "query": 29,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 39,
+      "ms": 16.819399999803863,
+      "cost": 74.14316235491582
+    },
+    {
+      "kind": "maze",
+      "query": 30,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 45,
+      "ms": 16.0842000041157,
+      "cost": 91.34900106170579
+    },
+    {
+      "kind": "maze",
+      "query": 24,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 44.94299998623319,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 32,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 337,
+      "ms": 26.964699995005503,
+      "cost": 83.13576013141576
+    },
+    {
+      "kind": "maze",
+      "query": 31,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 44,
+      "ms": 10.376599995652214,
+      "cost": 52.00054913145156
+    },
+    {
+      "kind": "maze",
+      "query": 32,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 135,
+      "ms": 10.091500007547438,
+      "cost": 84.1938278316581
+    },
+    {
+      "kind": "maze",
+      "query": 34,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.59220000170171,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 33,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 52.68609999620821,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 26,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 49.88129998673685,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 35,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 37.877800001297146,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 37,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 18,
+      "ms": 16.48659999773372,
+      "cost": 79.90974889593531
+    },
+    {
+      "kind": "maze",
+      "query": 36,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 45.514699988416396,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 38,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 41,
+      "ms": 19.79570000548847,
+      "cost": 78.00761285600422
+    },
+    {
+      "kind": "maze",
+      "query": 37,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 50,
+      "ms": 11.770299999625422,
+      "cost": 79.96387870367955
+    },
+    {
+      "kind": "maze",
+      "query": 38,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 45,
+      "ms": 9.081299998797476,
+      "cost": 88.18655853952727
+    },
+    {
+      "kind": "maze",
+      "query": 39,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 27,
+      "ms": 23.835500003769994,
+      "cost": 77.84243743777134
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 0,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 13.111199994455092,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 39,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 50,
+      "ms": 17.171700004837476,
+      "cost": 77.38942046547037
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 1,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.695699982345104,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 33,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 40.312899989658035,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 2,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 445,
+      "ms": 17.03179998730775,
+      "cost": 64.19707684954219
+    },
+    {
+      "kind": "maze",
+      "query": 34,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 40.48819997115061,
+      "cost": null
+    },
+    {
+      "kind": "maze",
+      "query": 35,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 35.242300014942884,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 2,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 86,
+      "ms": 6.735900009516627,
+      "cost": 64.73412003855131
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 3,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.334700005245395,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 4,
+      "arm": "informed",
+      "success": true,
+      "restarts": 2,
+      "iters": 240,
+      "ms": 15.114099980564788,
+      "cost": 89.27039670781814
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 5,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 36,
+      "ms": 8.199499992770143,
+      "cost": 53.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 6,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 20.296200003940612,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 5,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 16,
+      "ms": 7.057299997541122,
+      "cost": 53.0
+    },
+    {
+      "kind": "maze",
+      "query": 36,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 48.550499996053986,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 7,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.064000003505498,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 0,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 15.98050000029616,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 4,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 259,
+      "ms": 11.942800003453158,
+      "cost": 89.64610871604822
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 8,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 22.6521999866236,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 1,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 22.50169999024365,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 10,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 12.726000000839122,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 9,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 23.771300009684637,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 11,
+      "arm": "informed",
+      "success": true,
+      "restarts": 5,
+      "iters": 936,
+      "ms": 17.95309998851735,
+      "cost": 73.23223446375309
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 3,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 17.02690002275631,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 12,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 47,
+      "ms": 15.345400010119192,
+      "cost": 55.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 6,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.473399999085814,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 13,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 15.236500024911948,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 12,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 44,
+      "ms": 9.70519999100361,
+      "cost": 55.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 7,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.638599998666905,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 14,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.21949999430217,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 15,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 15.656999996281229,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 8,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 22.960900008911267,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 16,
+      "arm": "informed",
+      "success": true,
+      "restarts": 3,
+      "iters": 586,
+      "ms": 10.616300016408786,
+      "cost": 69.23606797749979
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 10,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.46749999781605,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 11,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 24.02919997985009,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 17,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 13.069099994027056,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 9,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 43.845799984410405,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 18,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 14.183099992806092,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 19,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 17.766400007531047,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 16,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 322,
+      "ms": 15.800699984538369,
+      "cost": 69.67181810555743
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 13,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 21.752100001322106,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 20,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 30.173199978889897,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 14,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 24.69570003449917,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 21,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 19.28059999772813,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 15,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 22.484599976451136,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 22,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 24.43370000401046,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 23,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.26740001665894,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 18,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.089900003862567,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 17,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 20.01270001346711,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 21,
+      "arm": "learned",
+      "success": true,
+      "restarts": 3,
+      "iters": 584,
+      "ms": 13.439299989840947,
+      "cost": 54.41972030682642
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 19,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 21.223600007942878,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 24,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 20.242600003257394,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 25,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 17.8227999858791,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 27,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 44,
+      "ms": 12.923500005854294,
+      "cost": 60.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 26,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 17.989600033615716,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 20,
+      "arm": "learned",
+      "success": true,
+      "restarts": 5,
+      "iters": 937,
+      "ms": 24.226099980296567,
+      "cost": 109.00004230514047
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 28,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 19.74410002003424,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 22,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 15.155600005527958,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 27,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 44,
+      "ms": 6.870299999718554,
+      "cost": 60.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 26,
+      "arm": "learned",
+      "success": true,
+      "restarts": 2,
+      "iters": 329,
+      "ms": 11.755300001823343,
+      "cost": 113.00051708963647
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 29,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.1184000025969,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 30,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 16.406900002039038,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 31,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 15.642900005332194,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 23,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 14.909899982740171,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 24,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 20.215399999869987,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 32,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 15.807899995706975,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 33,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.548499981989153,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 25,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 20.097100001294166,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 28,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.921999988378957,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 34,
+      "arm": "informed",
+      "success": true,
+      "restarts": 5,
+      "iters": 934,
+      "ms": 22.63690000108909,
+      "cost": 76.23606797749979
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 34,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 191,
+      "ms": 6.654600001638755,
+      "cost": 76.38667345867948
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 35,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.478600002708845,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 36,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 36,
+      "ms": 10.851500002900138,
+      "cost": 47.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 29,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 21.55890001449734,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 30,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 14.895000000251457,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 37,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 19.35300001059659,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 32,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 14.623900002334267,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 38,
+      "arm": "informed",
+      "success": true,
+      "restarts": 1,
+      "iters": 24,
+      "ms": 16.612999999779277,
+      "cost": 58.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 36,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 33,
+      "ms": 8.127900000545196,
+      "cost": 47.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 31,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 20.370199999888428,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 33,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 18.833499983884394,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 39,
+      "arm": "informed",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 23.39909996953793,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 38,
+      "arm": "learned",
+      "success": true,
+      "restarts": 1,
+      "iters": 36,
+      "ms": 8.686500004841946,
+      "cost": 58.0
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 35,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 23.524700009147637,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 37,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 17.7010000043083,
+      "cost": null
+    },
+    {
+      "kind": "extreme_narrow",
+      "query": 39,
+      "arm": "learned",
+      "success": false,
+      "restarts": 5,
+      "iters": 1000,
+      "ms": 14.796399991610087,
+      "cost": null
+    }
+  ]
+}
