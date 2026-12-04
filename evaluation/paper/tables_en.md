@@ -267,9 +267,9 @@ paired n = 100: BIT* is +11.6% versus prior+tube (6.63 vs 5.94), equal wall cloc
 
 source: `research/results\sil_long.json`
 
-uniform = 第 0 轮 (均匀 Informed RRT*); 最好/最差轮次按first-solution iterations选。
+uniform = round 0; best/worst rounds are selected by first-solution iterations.
 
-| map | uniform | 最好轮次 | 最好 | 最差 | 相对 uniform |
+| map | uniform | best round | best | worst | vs uniform |
 | --- | --- | --- | --- | --- | --- |
 | extreme_narrow | 624 | 9 | 212 | 759 | -66% |
 | maze | 168 | 1 | 72 | 184 | -57% |
@@ -280,9 +280,9 @@ uniform = 第 0 轮 (均匀 Informed RRT*); 最好/最差轮次按first-solution
 
 source: `research/results\sil_long.json`
 
-随机轮次的期望 = 第 1..11 轮first-solution iterations的均值; 最优轮 = 在同一测试集上挑 (有选择性偏差, 仅作上界)。
+random round = mean over rounds 1..11; best round = chosen on the same test set (selection bias, upper bound only).
 
-| map | uniform | 第 1 轮 | 随机轮次 (期望) | 最优轮 | 第 1 轮相对 uniform |
+| map | uniform | round 1 | random round (mean) | best round (oracle) | round 1 vs uniform |
 | --- | --- | --- | --- | --- | --- |
 | narrow passage | 414 | 264 | 346 | 243 | -36% |
 | maze | 168 | 72 | 116 | 72 | -57% |

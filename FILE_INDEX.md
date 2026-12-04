@@ -4,13 +4,13 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **441** 个受版本控制的文件。
+共 **442** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 17 | 论文稿、表格与图 |
+| `evaluation/paper` | 18 | 论文稿、表格与图 |
 | `evaluation/research` | 36 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 20 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 51 | ★ 评测研究（7-DOF） |
@@ -38,6 +38,7 @@
 
 | 文件 | 说明 |
 |---|---|
+| `STRUCTURE_REVIEW.md` | 结构审查：把"实验流水账"改成"论证" |
 | `build_tables.py` | ★ 从逐次运行记录重算全部 15 张表（数字不可能与数据不一致） |
 | `draft.md` | 中文稿：更详细的推导与写作底稿 |
 | `draft_en.md` | ★ 英文稿（投稿版）：10 个结果小节、引用 15 篇 |

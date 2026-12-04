@@ -267,7 +267,7 @@ paired n = 100: BIT* is +11.6% versus prior+tube (6.63 vs 5.94), equal wall cloc
 
 来源：`research/results\sil_long.json`
 
-uniform = 第 0 轮（均匀 Informed RRT*）；最好/最差轮次按首解迭代选。
+uniform = round 0; best/worst rounds are selected by first-solution iterations.
 
 | 地图 | uniform | 最好轮次 | 最好 | 最差 | 相对 uniform |
 |---|---|---|---|---|---|
@@ -280,7 +280,7 @@ uniform = 第 0 轮（均匀 Informed RRT*）；最好/最差轮次按首解迭�
 
 来源：`research/results\sil_long.json`
 
-随机轮次的期望 = 第 1..11 轮首解迭代的均值；最优轮 = 在同一测试集上挑（有选择性偏差，仅作上界）。
+random round = mean over rounds 1..11; best round = chosen on the same test set (selection bias, upper bound only).
 
 | 地图 | uniform | 第 1 轮 | 随机轮次（期望） | 最优轮 | 第 1 轮相对 uniform |
 |---|---|---|---|---|---|

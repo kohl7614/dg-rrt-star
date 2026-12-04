@@ -100,7 +100,7 @@ benefit and a strong training-free baseline are typically absent.
 **Experience-based and lazy planning.** Reusing a previously computed solution to accelerate
 later queries is an old idea: Lightning stores and repairs paths from earlier queries [13],
 Thunder builds a sparse roadmap spanner from experience [14], and LazySP formalises when an
-edge is worth evaluating at all [15]. Our §4.6 result — a feasible prior guarantees success,
+edge is worth evaluating at all [15]. Our §4.5 result — a feasible prior guarantees success,
 while refinement improves its cost by 4.8–25.2% — is best read as a **measurement of the value
 of exactly this reuse** on a 7-DOF manipulator, at a stated amortisation horizon. To our
 knowledge that magnitude has not previously been reported alongside an upper bound and a
@@ -117,7 +117,7 @@ refinement). The planner is the repository's unmodified RRT\*, so the tree updat
 rewiring and goal test are identical across methods; only the sampling layer changes.
 
 **3.2 2D setting.** 100×100 grids, three map families (narrow passage, maze, extremely
-narrow corridor), 50 runs per cell, 2 000 iterations. The public-benchmark setting (§4.0) is
+narrow corridor), 50 runs per cell, 2 000 iterations. The public-benchmark setting (§4.1) is
 **not** the same protocol: 100×100 crops of 512×512 mazes need `max_step` ≈ one corridor width
 and 6 000–8 000 iterations, because a 2 000-iteration budget barely grows a tree in a 1-cell-wide
 maze. The two 2D experiments are therefore each internally paired but **not** directly comparable
@@ -135,12 +135,14 @@ RRT-Connect (≈19 ms), a long-RRT\* reference, another query's path, and random
 with a Wilcoxon signed-rank test over seeds where *both* methods succeed; success rates with an
 exact McNemar test. Every comparison also carries a **paired percentile bootstrap** 95% confidence
 interval (10 000 resamples) of the mean difference, and Holm–Bonferroni adjustment is applied
-across all 17 tests in the paper; §4.4 discusses one claim that does not survive it. Every method's final path receives the *same* random
+across all 17 tests in the paper; §4.3 discusses one claim that does not survive it. Every method's final path receives the *same* random
 shortcutting post-processing, and both raw and shortened costs are reported. Collision
 checks are counted separately so that comparisons are algorithmic rather than
 implementation-speed contests.
 
 ---
+
+## 4 Results
 
 ## 4 Results
 
@@ -150,28 +152,23 @@ implementation-speed contests.
 each. (a) A prior cuts the iterations to the first solution by 58–60%; a random prior does
 not (+1.7%). (b) The final path cost is indistinguishable from the baselines (+0.4%).
 
-**4.0 Public benchmark (Table 9).** Eight 100×100 crops from MovingAI `maze512-8-*`,
-pre-screened for solvability, 10 seeds each (400 runs). First-solution iterations fall by
-**58.4%** (oracle) and **60.4%** (geodesic corridor), $p<0.001$, while final cost changes
-by +0.4% and +0.1%. A random prior changes first-solution iterations by +1.7%
-($p=0.87$), confirming that the gain comes from the prior's information rather than from
-the cache-based sampling mechanism. An incidental finding: Informed RRT\* spends 265 k
-collision checks against 63–66 k for guided sampling — in mazes the ellipsoid wastes
-substantial validity checking that a prior avoids.
+**4.1 Setting and the ceiling (Tables 9, 1).** Eight 100x100 crops from MovingAI
+`maze512-8-*`, pre-screened for solvability, 10 seeds each (400 runs). First-solution iterations
+fall by **58.4%** (oracle) and **60.4%** (geodesic corridor), $p<0.001$, while final cost changes by
++0.4% and +0.1%. A random prior changes first-solution iterations by +1.7% ($p=0.87$), confirming
+that the gain comes from the prior's information rather than from the cache-based sampling
+mechanism. An incidental finding: Informed RRT\* spends 265 k collision checks against 63-66 k for
+guided sampling -- in mazes the ellipsoid wastes substantial validity checking that a prior avoids.
 
-**4.1 Upper bound (Table 1).** With an oracle prior — a Gaussian corridor (σ = 3 cells) around the
-A\*-optimal path, *not* the optimal path itself, so the bound is if anything conservative — on 2D
-maps, first-solution iterations fall by at most 30% (maze: 1369 → 946) while final cost falls by 3%
-(196.1 → 190.0). On the extremely narrow map every method — including random priors —
-lands within 0.2% of every other: that map saturates and cannot discriminate.
+What is the ceiling for this effect? With an oracle prior -- a Gaussian corridor (sigma = 3 cells)
+around the A\*-optimal path, *not* the optimal path itself, so the bound is if anything
+conservative -- on 2D maps first-solution iterations fall by at most 30% (maze: 1369 -> 946) while
+final cost falls by 3% (196.1 -> 190.0). On the extremely narrow map every method, including random
+priors, lands within 0.2% of every other: that map saturates and cannot discriminate. **The ceiling
+on the 2D benchmark is therefore large in iterations and small in cost**, which is the pattern every
+later experiment reproduces.
 
-**4.2 Usage matters more than accuracy (Table 2).** Using the same prior as an initial
-solution plus tube refinement gives 173.03–173.37, better than using it as a sampling
-distribution (177.67) or Informed RRT\* (179.34). Final cost is insensitive to the
-proposal's accuracy: degrading the proposal from 1.00× to 1.30× optimal leaves the result
-essentially unchanged.
-
-**4.3 7-DOF: the benefit is reliability (Table 3).** With self-collision enabled, only
+**4.2 7-DOF: the benefit is reliability (Table 3).** With self-collision enabled, only
 30–57% of random configurations are valid. Success rates: cluttered 12% → 53%, wall
 22% → 100%, sparse 77% → 100%. Final cost improves only on the sparse family
 (5.77 → 4.91).
@@ -183,19 +180,28 @@ log scale. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad in 0.74 
 prior-plus-refinement pipeline reaches 6.13 rad in 5.33 s — 7.2× the time for 2.4% of cost,
 at the same success rate.
 
-**4.4 The strong baseline catches up (Tables 4, 12).** Multi-restart RRT-Connect plus
+**4.3 What it does not buy: optimality (Tables 2, 4, 6, 12).** The prior improves how the
+path is *found*, not how good it is. Using the same prior as an initial solution plus tube refinement
+gives 173.03-173.37, better than using it as a sampling distribution (177.67) or Informed RRT\*
+(179.34); and final cost is insensitive to the proposal's accuracy, since degrading the proposal
+from 1.00x to 1.30x optimal leaves the result essentially unchanged.
+
+The comparison that matters is against a baseline that already works. Multi-restart RRT-Connect plus
 shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured
-**single-process** (Table 12, 6 scenes × 5 runs, no worker contention) these take 0.39 s and
-2.74 s respectively — **7.0× the time for 3.3% of cost** (paired bootstrap CI [+0.7, +6.1]%).
+**single-process** (Table 12, 6 scenes x 5 runs, no worker contention) these take 0.39 s and 2.74 s
+respectively -- **7.0x the time for 3.3% of cost** (paired bootstrap CI [+0.7, +6.1]%). That 3.3%
+does not survive correction: across the 17 tests in this paper, Holm-adjusted p = 0.25. The honest
+statement is therefore not "the prior buys 2.4%", but **"the prior's cost advantage is too small to
+distinguish from noise, while a 7x time difference is unambiguous."** Note that the same correction
+leaves the prior's advantage over **Informed RRT\*** intact (+18.7%, CI [+13.0, +25.4]%, adjusted
+p < 0.001), so the strong baseline, not the absent benefit, is what closes the gap.
 
-That 3.3% does not survive correction: across the 17 tests in this paper, Holm-adjusted
-p = 0.25. The honest statement is therefore not "the prior buys 2.4%", but **"the prior's cost
-advantage is too small to distinguish from noise, while a 7× time difference is unambiguous."**
-Note that the same correction leaves the prior's advantage over **Informed RRT\*** intact
-(+18.7%, CI [+13.0, +25.4]%, adjusted p < 0.001), so the strong baseline, not the absent benefit,
-is what closes the gap.
+Buying a better prior is not a way around this. Raising the refinement budget from 4 k to 12 k
+iterations buys -4% cost for 5.6x the wall clock, while the good-versus-poor prior gap narrows by
+only 24%; and a "good prior" built with a long RRT\* run is not competitive, its prior (6.5-7.5)
+being worse than what cheap-prior plus 4 k refinement already reaches (6.13).
 
-**4.5 Prior content versus prior quality (Tables 5, 7).** Replacing the prior with another
+**4.4 Prior content versus prior quality (Tables 5, 7).** Replacing the prior with another
 query's path changes nothing (84% success, 6.13 rad, $p=0.745$): route identity is
 irrelevant. Prior *quality* is not: Pearson $r=+0.72$ between prior cost and final cost,
 slope 0.233, i.e. only ~23% of a prior's excess cost survives refinement; the best prior
@@ -207,7 +213,7 @@ quartile finishes at 4.84 rad versus 7.55 rad for the worst.
 on 0–47% of seeds and the cheap-prior arm on 0–10%; an offline prior built once per scene
 (1.6–57.3 s, annotated) restores 100% success in every scene.
 
-**4.6 A feasible prior: what is guaranteed and what is not (Tables 8, 10, 11).** Screening 27
+**4.5 A feasible prior: what is guaranteed and what is not (Tables 8, 10, 11).** Screening 27
 scenes with the classical pipeline leaves six that are both hard (0–47% success) and solvable.
 An offline prior built once per scene (2.2–57.3 s) raises success to 100% in every scene.
 
@@ -220,7 +226,7 @@ tautological are: can such a prior be obtained, at what cost, and does refinemen
 Table 11 answers the third. Refinement reduces the prior's cost by **4.8–25.2%** (e.g. 19.28 →
 16.05 rad, 18.98 → 14.20 rad). On the seeds where both arms succeed, the classical pipeline finds lower-cost paths in the
 *induction* set (+12.5%, CI [+4.6, +19.9]%, n = 28) — but the forward set reverses the sign
-(§4.9: −2.3%, CI [−4.7, +0.3]%, n = 150). The honest reading is that **cost is a wash whose sign
+(§4.7: −2.3%, CI [−4.7, +0.3]%, n = 150). The honest reading is that **cost is a wash whose sign
 depends on the scene set**, not that prior seeding damages path quality.
 
 **Is the prior just more compute?** The obvious objection to the insurance result is that the
@@ -251,7 +257,7 @@ pipeline does get the full 57 s and can find a solution itself — but that sear
 build. A prior converts one expensive search into a cheap per-query policy; what it saves is not
 the first search but the second through the $N$-th.
 
-**4.7 Is the conclusion an artefact of the cost metric? (Table 13).** Every result above scores a
+**4.6 Is the conclusion an artefact of the cost metric? (Table 13).** Every result above scores a
 path by its Euclidean length in joint space after shortcutting, and shortcutting compresses that
 metric. We therefore re-scored the four arms on three further metrics: joint-space smoothness (mean
 squared acceleration after arclength resampling), time-optimal duration under per-joint velocity
@@ -277,15 +283,7 @@ length-only evaluation would have hidden. Note that the pooled means suggest the
 clearance (0.035 vs 0.039 rad); pairing on common successes reverses it, which is a further reminder
 that pooled means over different success sets are not comparable.
 
-**4.8 Spending compute (Table 6).** Raising the refinement budget from 4 k to 12 k
-iterations buys −4% cost for 5.6× the wall clock, while the good-versus-poor prior gap
-narrows by only 24%. A "good prior" built with a long RRT\* run is not competitive:
-its prior (6.5–7.5) is worse than what cheap-prior plus 4 k refinement already
-reaches (6.13).
-
----
-
-**4.9 Forward validation of the boundary condition (Table 14).** The boundary condition in §5 —
+**4.7 Forward validation of the boundary condition (Table 14).** The boundary condition in §5 —
 "priors pay where the classical pipeline cannot retry its way to a solution" — was induced from six
 scenes that had been *selected* because the classical pipeline failed there. Testing it on that same
 set is circular, so the rule, its quantitative thresholds and the analysis plan were **registered
@@ -321,7 +319,7 @@ failed, and both failures are informative:**
 Pooled success gain over the forward set is **+12.5 pp** (CI [+8.3, +16.7], n = 240), but it is
 entirely carried by one scene; the median scene gains nothing.
 
-**4.10 Reproduction of a published learned method (Table 15).** The preceding sections use an
+**4.8 Reproduction of a published learned method (Table 15).** The preceding sections use an
 injected prior proxy. To check that the conclusions transfer to a real learned method, we ran the
 public implementation of Neural Informed RRT\* [8] (MIT, `tedhuang96/nirrt_star`). That repository
 implements the U-Net variant only for **Neural RRT\*** [7], not for the informed version, so we
@@ -347,7 +345,7 @@ The −21.5% is also consistent with the −13% to −17% our 2D proxies produce
 −58% to −60% the oracle corridor achieves on the public MovingAI mazes — as it must be, since the
 prior here is a trained model rather than near-optimal information.
 
-**4.11 The strongest asymptotically-optimal baseline (Table 16).** The earlier version of this paper
+**4.9 The strongest asymptotically-optimal baseline (Table 16).** The earlier version of this paper
 reported BIT\* only as a spot check, because our first implementation stalled in 7-DOF. That
 implementation had four defects, each of which had to be fixed before it could serve as a baseline:
 samples proposed edges only to each other (an empty queue), the batch was never allowed to end,
@@ -375,11 +373,11 @@ therefore **"BIT\* needs roughly 3.5× the checks and 15× the time to overtake 
 7-DOF"**, not "BIT\* is weak" — its convergence rate in seven dimensions is simply slower than the
 topological information a prior supplies.
 
-**4.12 A second learned method: SIL-RRT\* reimplemented (Table 17, Figure 5).** Only Neural
+**4.10 Self-imitation: useful, but only for one round (Tables 17, 18, Figure 5).** Only Neural
 RRT\* has public code, so the study rests on one learned method plus injected priors. SIL-RRT\* [9]
-learns its sampling distribution by imitating **its own** successful paths — no expert data and no
-pretrained model — which makes it the cheapest learned baseline to reproduce: the algorithm is fully
-described in the paper and the loop is short.
+learns its sampling distribution by imitating **its own** successful paths -- no expert data and no
+pretrained model -- which makes it the cheapest learned baseline to reproduce: the algorithm is
+fully described in the paper and the loop is short.
 
 We reimplemented that loop on the 2D benchmark: plan with the current distribution, collect the
 paths the planner itself found, fit a per-cell predictor (a 32-unit MLP over clearance, obstacle
@@ -389,60 +387,43 @@ queries, 20 seeds each.
 
 ![Figure 5](figures/fig5_sil_rounds.png)
 
-**Figure 5 — SIL-RRT* is unstable across rounds.** Iterations to first solution (a) and converged cost (b) after each self-imitation round; round 0 is uniform Informed RRT*. The first-solution curves swing by a factor of three between rounds while the cost curves are flat.
-
-| map | uniform | best round | best | worst | vs uniform |
-|---|---|---|---|---|---|
-| narrow passage | 414 | 7 | 243 | 460 | −41% |
-| maze | 168 | 1 | 72 | 184 | −57% |
-| extreme narrow | 624 | 9 | 212 | 759 | −66% |
-
-Three observations, and the third is the one that matters:
-
-1. **Self-imitation does cut time-to-first-solution on hard maps**, by 41–66% at the best round.
-2. **It leaves the converged cost alone** (Figure 5b): the curves are flat, with or without
-   self-imitation. This is the same shape as §4.1–4.3 and §4.10 — a prior buys time, not quality.
-3. **The benefit is unstable from round to round.** On the extreme map the best round needs 212
-   iterations and the worst 759 — a 3.6× spread that dwarfs the difference between methods, and
-   which round is best differs per map (7, 1 and 9 here). A single-run report, which is how these
-   methods are usually presented, would show only the good round.
-
-The practical consequence is that the loop needs a validation signal: picking the round on the
-evaluation queries is selection bias, and picking it blind is a lottery. Reducing the variance — more
-paths per round, early stopping, or an explicit entropy penalty — is the difference between a method
-that works and a method that sometimes works.
-
-**4.13 What to do about it: stop after one round (Table 18).** §4.12 leaves the round unselected,
-which is not usable advice. We tried the three obvious fixes, and all three fail:
-
-- *(i) Validation-based early stopping.* Watch a held-out validation query after each round, keep
-  the best round, stop when it stops improving. The signal is too noisy at 5 seeds: on two of the
-  three maps the selector never saw an improvement and **stopped at round 0, i.e. no training at
-  all**; on the third it picked round 3 when round 2 was best.
-- *(ii) Averaging the rounds.* Keep the heatmaps of the last K rounds and average them — one model
-  trained on six paths is noisy, several should agree on the corridor. No consistent win: the
-  average of five rounds is worse than uniform sampling on the narrow map (629 vs 414), and the
-  best ensemble member differs per map.
-- *(iii) More paths per round.* Training on 18 paths instead of 6 roughly halves the round-to-round
-  spread (547 → 342 iterations on the extreme map, 217 → 122 on the narrow one) but does **not**
-  make the curve monotone, so it treats the symptom rather than the cause.
-
-What does work is doing *nothing*: run one round and stop. Round 1 is in the top three on every map,
-captures 73–100% of the gain the best round achieves, and is within 0–12% of it, whereas a randomly
-chosen round is 25–30% worse (Table 18).
+**Figure 5 - SIL-RRT* is unstable across rounds.** Iterations to first solution (a) and converged
+cost (b) after each self-imitation round; round 0 is uniform Informed RRT*. The first-solution
+curves swing by a factor of three between rounds while the cost curves are flat.
 
 | map | uniform | round 1 | random round (mean) | best round | round 1 vs uniform |
 |---|---|---|---|---|---|
-| narrow passage | 414 | 264 | 346 | 243 | −36% |
-| maze | 168 | 72 | 116 | 72 | −57% |
-| extreme narrow | 624 | 324 | 416 | 212 | −48% |
+| narrow passage | 414 | 264 | 346 | 243 | -36% |
+| maze | 168 | 72 | 116 | 72 | -57% |
+| extreme narrow | 624 | 324 | 416 | 212 | -48% |
 
-The mechanism is a feedback loop with no fixed point: each round's predictor changes which samples
-the planner draws, which changes the paths it collects, which changes the predictor. One step of
-that loop is informative — it moves sampling to the corridors that matter — and every further step
-moves it somewhere else. The recommendation is therefore **one round, no selection**, which is the
-same shape as the recommendation for priors in general: a cheap, correct nudge is worth more than an
-expensive optimisation of the nudge.
+Self-imitation does cut time-to-first-solution on hard maps and leaves the converged cost alone --
+the same shape as every earlier experiment. The problem is that **the benefit is unstable from round
+to round**: on the extreme map the best round needs 212 iterations and the worst 759, a 3.6x spread
+that dwarfs the difference between methods, and which round is best differs per map. A single-run
+report, which is how these methods are usually presented, would show only the good round.
+
+We tried the three obvious fixes, and all three fail:
+
+- *(i) Validation-based early stopping.* Watch a held-out validation query after each round and keep
+  the best. The signal is too noisy at 5 seeds: on two of the three maps the selector never saw an
+  improvement and **stopped at round 0, i.e. no training at all**; on the third it picked round 3
+  when round 2 was best.
+- *(ii) Averaging the rounds.* Keep the heatmaps of the last K rounds and average them. No consistent
+  win: the average of five rounds is worse than uniform sampling on the narrow map (629 vs 414), and
+  the best ensemble member differs per map.
+- *(iii) More paths per round.* Training on 18 paths instead of 6 roughly halves the round-to-round
+  spread (547 -> 342 on the extreme map, 217 -> 122 on the narrow one) but does **not** make the
+  curve monotone, so it treats the symptom rather than the cause.
+
+What does work is doing *nothing*: run one round and stop. Round 1 is in the top three on every map,
+captures 73-100% of the gain the best round achieves, and is within 0-12% of it, whereas a randomly
+chosen round is 25-30% worse. The mechanism is a feedback loop with no fixed point: each round's
+predictor changes which samples the planner draws, which changes the paths it collects, which
+changes the predictor. One step of that loop is informative -- it moves sampling to the corridors
+that matter -- and every further step moves it somewhere else. The recommendation is therefore **one
+round, no selection**, the same shape as the advice about priors generally: a cheap, correct nudge
+is worth more than an expensive optimisation of the nudge.
 
 ## 5 Discussion: Where Priors Pay
 
@@ -472,23 +453,23 @@ argument for evaluation work of this kind.
 
 ## 6 Limitations
 
-1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.0), but the
+1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.1), but the
    7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on
    Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt.
 2. **Prior proxy plus two learned methods.** Most experiments inject priors rather than run a
-   published method. §4.10 closes that gap for Neural RRT\* [7] using the authors' own code, at
-   reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19). §4.12
+   published method. §4.8 closes that gap for Neural RRT\* [7] using the authors' own code, at
+   reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19). §4.10
    reimplements SIL-RRT\* [9] from its description, since no code exists, with a 32-unit MLP in
    place of their network and a 3-round loop. Neither reproduction is a faithful re-creation, so we
    do not claim that any published method fails — only that the measured benefit has the same shape
    as the proxies', and that self-imitation is not monotone.
-3. **BIT\* is our own implementation.** §4.11 reports it as a formal baseline after four fixes,
+3. **BIT\* is our own implementation.** §4.9 reports it as a formal baseline after four fixes,
    but it is not OMPL's BIT\*: edges come from a *k*-nearest set capped at 1.5 rad rather than the
    theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap
    makes the graph behave more like RRT\* than RRT; a reference implementation could converge
    faster, which is why the claim is stated as a budget ratio rather than as a property of BIT\*
    itself.
-4. **Cost is averaged over successes**, mitigated by paired tests but not eliminated; §4.7 shows
+4. **Cost is averaged over successes**, mitigated by paired tests but not eliminated; §4.6 shows
    that pairing on common successes can reverse a pooled-mean comparison.
 5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all of
    which are geometric. Execution-level costs — tracking error, torque limits, dynamic feasibility —

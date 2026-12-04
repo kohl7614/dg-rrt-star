@@ -40,6 +40,14 @@ CAPTIONS = {
 }
 
 CELLS = {
+    "最好轮次": "best round",
+    "最好": "best",
+    "最差": "worst",
+    "第 1 轮": "round 1",
+    "随机轮次（期望）": "random round (mean)",
+    "最优轮": "best round (oracle)",
+    "第 1 轮相对 uniform": "round 1 vs uniform",
+    "相对 uniform": "vs uniform",
     "n": "n", "p": "p", "Δ": "Δ", "95% CI": "95% CI",
     "中位": "median", "代价": "cost", "代价变化": "Δcost",
     "先验": "prior", "先验+精修": "prior + refine",

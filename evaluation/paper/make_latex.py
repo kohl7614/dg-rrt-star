@@ -37,8 +37,6 @@ TABLE_CAPTIONS = {
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
     "random round (mean)": ("18", "How many rounds to run: round 1 against a random round and the best round."),
-    "best round": ("17", "SIL-RRT* across self-imitation rounds: the best round is chosen on the evaluation queries."),
-    "stage 0": ("17", "SIL-RRT* self-imitation across rounds: iterations to first solution per map (stage 0 = uniform Informed RRT*)."),
     "checks": ("16", "The strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube."),
     "first solution (mean)": ("15", "Reproduction of a published learned method: Neural RRT* versus RRT* on the authors' benchmark."),
 }
@@ -356,7 +354,7 @@ def main():
     flush()
 
     # ---- Appendix C: every table the main text does not inline -----------
-    inline_nums = {int(v[0]) for v in TABLE_CAPTIONS.values()} | {16, 17}
+    inline_nums = {int(v[0]) for v in TABLE_CAPTIONS.values()} | {16, 18}
     ten = os.path.join(HERE, "tables_en.md")
     if os.path.exists(ten):
         blocks = parse_tables_en(open(ten, encoding="utf-8").read())

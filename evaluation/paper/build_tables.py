@@ -407,7 +407,7 @@ def table_sil():
                      f"{f[worst]:.0f}", f"{(f[best]-base)/base*100:+.0f}%"])
     return ("表 17  SIL-RRT* 长程实验：自模仿轮次之间的不稳定（11 轮 × 20 种子）",
             os.path.join("research/results", "sil_long.json"),
-            "uniform = 第 0 轮（均匀 Informed RRT*）；最好/最差轮次按首解迭代选。\n\n"
+            "uniform = round 0; best/worst rounds are selected by first-solution iterations.\n\n"
             + md_table(["地图", "uniform", "最好轮次", "最好", "最差", "相对 uniform"],
                        body))
 
@@ -430,8 +430,8 @@ def table_sil_fix():
                      f"{(rest[0]-base)/base*100:+.0f}%"])
     return ("表 18  该跑几轮：第 1 轮对比随机轮次与最优轮次（11 轮 × 20 种子）",
             os.path.join("research/results", "sil_long.json"),
-            "随机轮次的期望 = 第 1..11 轮首解迭代的均值；最优轮 = 在同一测试集上挑"
-            "（有选择性偏差，仅作上界）。\n\n"
+            "random round = mean over rounds 1..11; best round = chosen on the same test set "
+            "(selection bias, upper bound only).\n\n"
             + md_table(["地图", "uniform", "第 1 轮", "随机轮次（期望）", "最优轮",
                         "第 1 轮相对 uniform"], body))
 
