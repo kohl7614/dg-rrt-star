@@ -4,7 +4,7 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **420** 个受版本控制的文件。
+共 **421** 个受版本控制的文件。
 
 ## 总览
 
@@ -19,7 +19,7 @@
 | `evaluation/docs` | 7 | 中文文档 |
 | `original-approach` | 29 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
 | `original-approach/planners` | 3 | 原方法的规划器实现 |
-| `original-approach/models` | 51 | 网络与扩散模型（含训练曲线、checkpoints） |
+| `original-approach/models` | 52 | 网络与扩散模型（含训练曲线、checkpoints） |
 | `original-approach/losses` | 3 | 损失函数 |
 | `original-approach/utils` | 4 | 栅格地图、碰撞检测、几何 |
 | `original-approach/data` | 1 | 造数据脚本的输出目录（.pt 不入库） |
@@ -276,6 +276,7 @@
 
 | 文件 | 说明 |
 |---|---|
+| `README.md` | models/ —— 网络定义与训练记录 |
 | `__init__.py` | 包的导出入口 |
 | `training_history.json` | 配置/结果（2 个键：train_loss, val_loss…） |
 | `val_epoch_0005.png` | 训练曲线 / 权重检查点 |

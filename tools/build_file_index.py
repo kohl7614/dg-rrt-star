@@ -31,6 +31,7 @@ OUT = os.path.join(ROOT, "FILE_INDEX.md")
 # 1. curated notes for the files a reader is most likely to look for
 # --------------------------------------------------------------------------
 CURATED = {
+    "models/README.md": "★ 网络定义的架构对照、训练记录目录、权重缺失说明与重建步骤",
     "README.md": "项目主页：这是什么、关键结果、目录导航（先读这个）",
     "REPRODUCE.md": "复现指南：两条线（原方法 / 评测研究）的完整命令与常见坑",
     "FILE_INDEX.md": "本文件：每个文件的一句话说明（自动生成）",

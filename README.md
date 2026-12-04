@@ -105,8 +105,14 @@ python evaluation/paper/make_figures.py     # 4 张图
 # ② 原方法（训练需要 torch；必须在 original-approach/ 目录内运行）
 pip install -r requirements.txt
 cd original-approach
+python data_heatmap_3maps.py               # 先造数据
 python train_unet_3maps.py                    # 训练 UNet（参数见 config_reproduction.py）
 ```
+
+> ⚠️ **仓库不含任何模型权重**（`.pt` 未入库），所以 `eval_*` / `diag_*` 脚本直接跑会报
+> `FileNotFoundError`。先用 `python data_heatmap_3maps.py` + `python train_unet_3maps.py`
+> 重建 `models/final_32/model_best.pt`；各模型与记录目录的说明见
+> [`original-approach/models/README.md`](original-approach/models/README.md)。
 
 完整步骤、数据下载与常见坑见 [`REPRODUCE.md`](REPRODUCE.md)。
 
