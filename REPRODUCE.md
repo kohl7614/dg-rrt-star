@@ -128,7 +128,13 @@ python diag_heatmap_vs_gt.py        # ④ 热力图质量对比（Figure 5）
 
 其余脚本是四条演化线（扩散 → 直接回归 → FiLM → 注意力/自适应 p）的探索记录，
 **每个脚本读什么、写什么、属于哪条线**，见 [`original-approach/HISTORY.md`](original-approach/HISTORY.md)。
-`data/`、`train/` 子目录里还有一份更早的实现，功能与上面四个脚本重叠，保留作对照。
+
+更早的第 0 代（航点数据 + 条件扩散）收在 [`original-approach/legacy_diffusion/`](original-approach/legacy_diffusion/README.md)，
+包括它的数据生成器、三个扩散训练器和一份 `metadata.json`——被淘汰的原因是
+少步 DDIM 重建热力图会累积误差。
+
+`original-approach/data/` 只是造数据脚本的**输出目录**（里面的 `.pt` 不入库），
+详见该目录的 `README.md`。
 
 ---
 

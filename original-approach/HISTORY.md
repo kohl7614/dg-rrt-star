@@ -115,3 +115,35 @@ python diag_heatmap_vs_gt.py        # 热力图质量（Figure 5）
 - 用 `git mv` 完成，**git 历史可追溯**（`git log --follow` 能看到改名前的提交）；
 - 旧的对照关系永久保留在本文件；`evaluation/docs/03`、`04` 里出现的旧名字是**当时状态的记录**，
   已加注说明。
+
+---
+
+## 二·补 第 0 代：航点数据 + 条件扩散（`legacy_diffusion/`）
+
+`data/` 与 `train/` 两个子目录原本各有一份**更早的实现**，属于热力图主线之前的一代：
+
+```
+跑 Informed RRT*（4 图 × 200 次）
+   ↓ 收集路径航点 + 高斯抖动增广（std=0.3，每点扩 2 份）→ 27 134 个航点样本
+条件扩散模型（CondUNet + DDPM）从噪声生成热力图
+   ↓ 少步 DDIM 采样
+引导 RRT*
+```
+
+| 旧位置 | 新位置 | 作用 |
+|---|---|---|
+| `data/generate_training_data.py` | `legacy_diffusion/generate_waypoint_data.py` | 采航点 + 增广 → `data/train_data.npz` |
+| `data/metadata.json` | `legacy_diffusion/metadata.json` | 记录 4 图 × 200 次、27 134 样本、seed 42 等 |
+| `train/train_diffusion.py` | `legacy_diffusion/train_diffusion.py` | 条件扩散训练（多种损失模式）|
+| `train/train_path_mask.py` | `legacy_diffusion/train_path_mask.py` | 路径掩码版（半径 0.5 紧掩码）|
+| `train/train_path_mask_v2.py` | `legacy_diffusion/train_path_mask_v2.py` | CondUNet + SpatialTransformer |
+| `train/__init__.py` | （删除）| 空包标记，`train` 已不再是包，且无人 import |
+
+**被淘汰的原因**：少步 DDIM 从纯噪声重建热力图会累积误差，质量不如直接回归。
+这正是项目改名（Diffusion-Guided → Data-Guided）的由来，也是第 ② 代存在的理由。
+
+**两条线最直接的区别**：这一代用 `models/unet.py` 的 `CondUNet` + DDPM；
+主线用 `models/unet_32.py` 的 `UNet_Medium` 直接回归。
+
+另：`data/` 目录本身保留，因为 `data_*.py` 与六个 `train_*.py` 都按相对路径读写它
+（它们不会自动创建该目录），现在里面只有一个 `README.md` 说明这件事。

@@ -4,7 +4,7 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **419** 个受版本控制的文件。
+共 **420** 个受版本控制的文件。
 
 ## 总览
 
@@ -22,8 +22,8 @@
 | `original-approach/models` | 51 | 网络与扩散模型（含训练曲线、checkpoints） |
 | `original-approach/losses` | 3 | 损失函数 |
 | `original-approach/utils` | 4 | 栅格地图、碰撞检测、几何 |
-| `original-approach/train` | 4 | 训练入口 |
-| `original-approach/data` | 2 | 训练数据生成脚本与元数据 |
+| `original-approach/data` | 1 | 造数据脚本的输出目录（.pt 不入库） |
+| `original-approach/legacy_diffusion` | 6 | 第 0 代：航点数据 + 条件扩散（已淘汰，保留作记录） |
 | `original-approach/experiments` | 63 | 原论文的实验结果（json + 收敛曲线） |
 | `original-approach/figures` | 89 | 论文与答辩用图 |
 | `original-approach/debug_heatmaps` | 9 | 热力图调试产物 |
@@ -349,25 +349,26 @@
 | `geometry.py` | 几何工具：距离、steer、插值 |
 | `grid_map.py` | 栅格地图、障碍物膨胀、碰撞检测（Bresenham） |
 
-## `original-approach/train`
+## `original-approach/data`
 
-*训练入口*
+*造数据脚本的输出目录（.pt 不入库）*
 
 | 文件 | 说明 |
 |---|---|
-| `__init__.py` | 包的导出入口 |
+| `README.md` | data/ —— 训练数据的输出目录 |
+
+## `original-approach/legacy_diffusion`
+
+*第 0 代：航点数据 + 条件扩散（已淘汰，保留作记录）*
+
+| 文件 | 说明 |
+|---|---|
+| `README.md` | 第 0 代：航点数据 + 条件扩散（已被淘汰，保留作记录） |
+| `generate_waypoint_data.py` | Generate training data by running RRT* / Informed-RRT* on benchmark maps. |
+| `metadata.json` | 配置/结果（10 个键：maps, augment_std, num_augment, runs_per_map…） |
 | `train_diffusion.py` | Training script for the conditional diffusion path planner. |
 | `train_path_mask.py` | Train diffusion model on path-mask data (tight radius-0.5 masks). |
 | `train_path_mask_v2.py` | Train upgraded diffusion model on v2 path-mask data. |
-
-## `original-approach/data`
-
-*训练数据生成脚本与元数据*
-
-| 文件 | 说明 |
-|---|---|
-| `generate_training_data.py` | Generate training data by running RRT* / Informed-RRT* on benchmark maps. |
-| `metadata.json` | 配置/结果（10 个键：maps, augment_std, num_augment, runs_per_map…） |
 
 ## `original-approach/experiments`
 
