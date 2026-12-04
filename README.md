@@ -179,7 +179,7 @@ pybullet 3.2.7 ·（可选）torch 2.11.0+cu128 + torchvision 0.26.0（RTX 5060 
 @misc{dg_rrt_star_eval,
   title  = {What does a learned prior actually buy? An empirical evaluation of
             learning-guided sampling-based planning},
-  author = {Yang, [Name]},
+  author = {Yang, Yuxiang},
   year   = {2026},
   note   = {Manuscript in preparation},
   url    = {https://github.com/kohl7614/dg-rrt-star}

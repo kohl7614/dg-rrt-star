@@ -167,6 +167,7 @@ def main():
     i = 0
     in_refs = False
     in_abstract = False
+    in_frontmatter = False
     appendix_started = False
     refs = []
     while i < len(lines):
@@ -206,6 +207,8 @@ def main():
             i += 1
             continue
         if not ln.strip() or ln.strip() == "---":
+            if ln.strip() == "---":
+                in_frontmatter = False      # a horizontal rule ends the cover
             flush()
             i += 1
             continue
@@ -215,8 +218,15 @@ def main():
             continue
         if subtitle and ln.strip() == "## " + subtitle:
             flush()
+            in_frontmatter = True
             i += 1
             continue
+        if in_frontmatter:
+            if ln.startswith("---") or ln.startswith("#"):
+                in_frontmatter = False      # front matter ends here
+            else:
+                i += 1                      # authors, draft note, etc.
+                continue
         if ln.startswith("## "):
             flush()
             t = ln[3:].strip()
@@ -318,8 +328,8 @@ def main():
 \graphicspath{{figures/}}
 
 \title{%s \\[6pt] \large %s}
-\author{\IEEEauthorblockN{[Your Name]}\\
-\IEEEauthorblockA{{[University]}\\ {[Major]}\\ {[email]}\\ {[GitHub URL]}}}
+\author{\IEEEauthorblockN{Yuxiang Yang}\\
+\IEEEauthorblockA{{Guangdong University of Finance and Economics}\\ {xiaoda614@qq.com}\\ {\url{https://github.com/kohl7614}}}}
 \begin{document}
 \maketitle
 \begin{abstract}

@@ -1,7 +1,10 @@
 # What Does a Learned Prior Actually Buy?
 ## An Empirical Evaluation of Learning-Guided Sampling-Based Planning
 
-*Draft v0.1 — all numbers trace to `paper/tables.md`, generated from per-run records.*
+**Yuxiang Yang**  
+Guangdong University of Finance and Economics · xiaoda614@qq.com · [github.com/kohl7614](https://github.com/kohl7614)  
+
+*Draft v0.1 — all numbers trace to `evaluation/paper/tables.md`, generated from per-run records.*
 
 ---
 
