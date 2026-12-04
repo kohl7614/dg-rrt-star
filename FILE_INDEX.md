@@ -4,15 +4,15 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **434** 个受版本控制的文件。
+共 **433** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 16 | 论文稿、表格与图 |
-| `evaluation/research` | 36 | ★ 评测研究（2D） |
-| `evaluation/research/results` | 14 | 2D 评测的逐次运行记录 |
+| `evaluation/paper` | 17 | 论文稿、表格与图 |
+| `evaluation/research` | 31 | ★ 评测研究（2D） |
+| `evaluation/research/results` | 17 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 51 | ★ 评测研究（7-DOF） |
 | `evaluation/research7d/results7d` | 24 | 7-DOF 逐次运行记录（表与图的唯一真源） |
 | `evaluation/research7d/figures7d` | 8 | 7-DOF 生成的图 |
@@ -45,6 +45,7 @@
 | `fig2_movingai.png` | 论文/答辩用图 |
 | `fig3_pareto.png` | 论文/答辩用图 |
 | `fig4_insurance.png` | 论文/答辩用图 |
+| `fig5_sil_rounds.png` | 论文/答辩用图 |
 | `hdrs.txt` | 文本记录 |
 | `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
 | `make_latex.py` | Convert evaluation/paper/draft_en.md into an IEEEtran conference LaTeX file. |
@@ -65,16 +66,11 @@
 | `RESEARCH_NOTE.md` | 后续研究笔记：给 DG-RRT\* 换一个立足点 |
 | `analyze.py` | study A 的统计与报告生成 |
 | `analyze_f.py` | study F 的统计 |
+| `analyze_sil.py` | Analyse the long SIL-RRT* run and draw the round-by-round curve. |
 | `build_movingai_cases.py` | 从公开迷宫筛出可解用例（先筛后评） |
 | `calibrate_priors.py` | Calibrate prior sharpness using a task-relevant diagnostic. |
 | `configs.py` | 地图与先验的配置定义 |
 | `experiments.py` | 主实验（study A）：先验种类 × 地图 × 种子的批量运行 |
-| `anytime_a.png` | 论文/答辩用图 |
-| `anytime_b.png` | 论文/答辩用图 |
-| `bottleneck.png` | 论文/答辩用图 |
-| `dose_response.png` | 论文/答辩用图 |
-| `mechanism.png` | 论文/答辩用图 |
-| `p_sweep.png` | 论文/答辩用图 |
 | `harness.py` | ★ 2D 评测框架：把“先验”作为外生变量注入（oracle/corridor/random/flat），并复用未修改的 RRT* |
 | `inspect_results.py` | Print a compact view of a results json. |
 | `learned_prior.py` | 用 numpy 训练的小型 MLP 先验（无 torch），作为“真正学出来的先验”的旁证 |
@@ -111,7 +107,10 @@
 | `movingai_runs.json` | 运行记录（400 条） |
 | `nirrt_reproduction.json` | 配置/结果（2 个键：per_method, tests…） |
 | `nirrt_reproduction.md` | 复现结果：Neural RRT\*（作者 U-Net 流水线）vs RRT\* |
+| `sil_long.json` | 配置/结果（4 个键：train, eval, rounds, eval_seeds…） |
+| `sil_long.md` | SIL-RRT* 长程实验（11 轮自模仿） |
 | `sil_rrt_star.json` | 配置/结果（2 个键：train, eval…） |
+| `sil_rrt_star_long.json` | 配置/结果（4 个键：train, eval, rounds, eval_seeds…） |
 | `study_a.json` | 运行记录（1200 条） |
 | `study_b.json` | 运行记录（960 条） |
 | `study_c.json` | 运行记录（240 条） |

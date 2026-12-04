@@ -1,0 +1,362 @@
+{
+  "train": [
+    {
+      "iteration": 0,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.661640890828336
+    },
+    {
+      "iteration": 1,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.78349910289016
+    },
+    {
+      "iteration": 2,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.562625528410795
+    },
+    {
+      "iteration": 3,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.778304381939291
+    },
+    {
+      "iteration": 4,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.275059606571077
+    },
+    {
+      "iteration": 5,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.474739265246253
+    },
+    {
+      "iteration": 6,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.835669402422607
+    },
+    {
+      "iteration": 7,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.628317482255607
+    },
+    {
+      "iteration": 8,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.57486750026272
+    },
+    {
+      "iteration": 9,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.986754914952508
+    },
+    {
+      "iteration": 10,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.37437981218957
+    }
+  ],
+  "eval": [
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "success": 0.95,
+      "first_iter": 414.3157894736842,
+      "first_median": 334.0,
+      "cost": 80.09386448838431
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "success": 0.95,
+      "first_iter": 263.7894736842105,
+      "first_median": 185.0,
+      "cost": 80.65802691910633
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 261.2,
+      "first_median": 206.0,
+      "cost": 80.76491565726357
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 3,
+      "success": 1.0,
+      "first_iter": 428.9,
+      "first_median": 359.5,
+      "cost": 80.76694671973993
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 4,
+      "success": 1.0,
+      "first_iter": 411.55,
+      "first_median": 357.0,
+      "cost": 80.84282123402656
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 5,
+      "success": 1.0,
+      "first_iter": 460.5,
+      "first_median": 334.0,
+      "cost": 80.73177959833698
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 6,
+      "success": 1.0,
+      "first_iter": 427.45,
+      "first_median": 376.0,
+      "cost": 80.70594128079891
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 7,
+      "success": 1.0,
+      "first_iter": 243.4,
+      "first_median": 211.0,
+      "cost": 80.56869284267182
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 8,
+      "success": 1.0,
+      "first_iter": 423.6,
+      "first_median": 364.0,
+      "cost": 80.79805172606551
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 9,
+      "success": 1.0,
+      "first_iter": 293.2,
+      "first_median": 222.5,
+      "cost": 80.60502359455093
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 10,
+      "success": 1.0,
+      "first_iter": 304.15,
+      "first_median": 244.5,
+      "cost": 80.81665730852718
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 11,
+      "success": 1.0,
+      "first_iter": 292.05,
+      "first_median": 218.5,
+      "cost": 80.72513763533988
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 168.45,
+      "first_median": 34.0,
+      "cost": 86.53900854527974
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 72.5,
+      "first_median": 41.0,
+      "cost": 86.53900854533588
+    },
+    {
+      "map": "maze",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 90.6,
+      "first_median": 35.0,
+      "cost": 86.53900854528044
+    },
+    {
+      "map": "maze",
+      "stage": 3,
+      "success": 1.0,
+      "first_iter": 175.5,
+      "first_median": 45.0,
+      "cost": 86.53900859202014
+    },
+    {
+      "map": "maze",
+      "stage": 4,
+      "success": 1.0,
+      "first_iter": 115.6,
+      "first_median": 37.0,
+      "cost": 86.539008545294
+    },
+    {
+      "map": "maze",
+      "stage": 5,
+      "success": 1.0,
+      "first_iter": 83.0,
+      "first_median": 38.5,
+      "cost": 86.53900854531058
+    },
+    {
+      "map": "maze",
+      "stage": 6,
+      "success": 1.0,
+      "first_iter": 166.85,
+      "first_median": 48.0,
+      "cost": 86.53900854564671
+    },
+    {
+      "map": "maze",
+      "stage": 7,
+      "success": 1.0,
+      "first_iter": 103.9,
+      "first_median": 48.0,
+      "cost": 86.5390085453128
+    },
+    {
+      "map": "maze",
+      "stage": 8,
+      "success": 1.0,
+      "first_iter": 80.3,
+      "first_median": 42.0,
+      "cost": 86.53900854555624
+    },
+    {
+      "map": "maze",
+      "stage": 9,
+      "success": 1.0,
+      "first_iter": 82.0,
+      "first_median": 36.0,
+      "cost": 86.53900854527998
+    },
+    {
+      "map": "maze",
+      "stage": 10,
+      "success": 1.0,
+      "first_iter": 183.5,
+      "first_median": 42.0,
+      "cost": 86.53900854588156
+    },
+    {
+      "map": "maze",
+      "stage": 11,
+      "success": 1.0,
+      "first_iter": 120.5,
+      "first_median": 32.5,
+      "cost": 86.53900854820681
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 623.65,
+      "first_median": 602.5,
+      "cost": 88.76693805469623
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 323.5,
+      "first_median": 267.0,
+      "cost": 88.92772833902191
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 367.3,
+      "first_median": 286.0,
+      "cost": 88.9799069935433
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 3,
+      "success": 1.0,
+      "first_iter": 758.65,
+      "first_median": 792.5,
+      "cost": 89.25466302528412
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 4,
+      "success": 1.0,
+      "first_iter": 417.35,
+      "first_median": 406.0,
+      "cost": 89.07389685085337
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 5,
+      "success": 1.0,
+      "first_iter": 478.85,
+      "first_median": 342.0,
+      "cost": 89.16104887793252
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 6,
+      "success": 1.0,
+      "first_iter": 584.3,
+      "first_median": 435.0,
+      "cost": 89.03211446798392
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 7,
+      "success": 1.0,
+      "first_iter": 371.5,
+      "first_median": 264.5,
+      "cost": 88.94052040378138
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 8,
+      "success": 1.0,
+      "first_iter": 387.05,
+      "first_median": 366.0,
+      "cost": 89.02172435151701
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 9,
+      "success": 1.0,
+      "first_iter": 211.85,
+      "first_median": 176.5,
+      "cost": 88.92456093462555
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 10,
+      "success": 1.0,
+      "first_iter": 365.5,
+      "first_median": 285.0,
+      "cost": 89.00443566214628
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 11,
+      "success": 1.0,
+      "first_iter": 310.05,
+      "first_median": 242.5,
+      "cost": 89.01183863451212
+    }
+  ],
+  "rounds": 10,
+  "eval_seeds": 20
+}

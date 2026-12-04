@@ -390,27 +390,26 @@ def table_bitstar():
 
 
 def table_sil():
-    path = os.path.join(R2, "sil_rrt_star.json")
+    path = os.path.join(R2, "sil_long.json")
     if not os.path.exists(path):
         return None
     d = load(path)
     evals = d["eval"]
-    stages = sorted({e["stage"] for e in evals})
     maps = sorted({e["map"] for e in evals})
     body = []
     for m in maps:
-        for s in stages:
-            e = next((x for x in evals if x["map"] == m and x["stage"] == s), None)
-            if e is None:
-                continue
-            body.append([m, s, f"{e['success']:.0%}",
-                         f"{e['first_iter']:.0f}" if e["first_iter"] else "-",
-                         f"{e['cost']:.2f}" if e["cost"] else "-"])
-    train = ", ".join(f"iter {t['iteration']}: {t['paths']} paths" for t in d["train"])
-    return ("表 17  SIL-RRT* 自模仿学习：每轮在同一批留出查询上的表现",
-            os.path.join("research/results", "sil_rrt_star.json"),
-            f"训练：{train}。stage 0 = 均匀 Informed RRT*，stage k = 第 k 轮自训练后的模型。\n\n"
-            + md_table(["地图", "stage", "成功率", "首解迭代", "代价"], body))
+        f = {e["stage"]: e["first_iter"] for e in evals if e["map"] == m}
+        stages = sorted(k for k in f if k > 0 and f[k])
+        base = f[0]
+        best = min(stages, key=lambda k: f[k])
+        worst = max(stages, key=lambda k: f[k])
+        body.append([m, f"{base:.0f}", str(best), f"{f[best]:.0f}",
+                     f"{f[worst]:.0f}", f"{(f[best]-base)/base*100:+.0f}%"])
+    return ("表 17  SIL-RRT* 长程实验：自模仿轮次之间的不稳定（11 轮 × 20 种子）",
+            os.path.join("research/results", "sil_long.json"),
+            "uniform = 第 0 轮（均匀 Informed RRT*）；最好/最差轮次按首解迭代选。\n\n"
+            + md_table(["地图", "uniform", "最好轮次", "最好", "最差", "相对 uniform"],
+                       body))
 
 
 def table_movingai():

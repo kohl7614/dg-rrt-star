@@ -1,0 +1,92 @@
+{
+  "train": [
+    {
+      "iteration": 0,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.661640890828336
+    },
+    {
+      "iteration": 1,
+      "paths": 6,
+      "cells": 40388,
+      "heatmap_entropy": 8.813693157706533
+    }
+  ],
+  "eval": [
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 296.5,
+      "first_median": 254.0,
+      "cost": 80.03467327120904
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 264.0,
+      "first_median": 256.5,
+      "cost": 81.03026946056187
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 368.75,
+      "first_median": 369.5,
+      "cost": 81.49656194943826
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 90.25,
+      "first_median": 29.0,
+      "cost": 86.5390085452797
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 110.0,
+      "first_median": 57.5,
+      "cost": 86.5390085452803
+    },
+    {
+      "map": "maze",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 36.25,
+      "first_median": 33.5,
+      "cost": 86.53900854527984
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "success": 1.0,
+      "first_iter": 469.5,
+      "first_median": 551.5,
+      "cost": 88.82860302836944
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "success": 1.0,
+      "first_iter": 293.5,
+      "first_median": 257.0,
+      "cost": 88.7854263223048
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 2,
+      "success": 1.0,
+      "first_iter": 251.5,
+      "first_median": 269.0,
+      "cost": 88.8244364647979
+    }
+  ],
+  "rounds": 1,
+  "eval_seeds": 4
+}

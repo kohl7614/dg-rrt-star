@@ -375,38 +375,42 @@ therefore **"BIT\* needs roughly 3.5× the checks and 15× the time to overtake 
 7-DOF"**, not "BIT\* is weak" — its convergence rate in seven dimensions is simply slower than the
 topological information a prior supplies.
 
-**4.12 A second learned method: SIL-RRT\* reimplemented (Table 17).** Only Neural RRT\* has public
-code, so the study has so far rested on one learned method plus injected priors. SIL-RRT\* [9]
-learns its sampling distribution by imitating **its own** successful paths — no expert data, no
-pretrained model — which makes it the cheapest learned baseline to reproduce: the algorithm is
-fully described in the paper and the loop is short.
+**4.12 A second learned method: SIL-RRT\* reimplemented (Table 17, Figure 5).** Only Neural
+RRT\* has public code, so the study rests on one learned method plus injected priors. SIL-RRT\* [9]
+learns its sampling distribution by imitating **its own** successful paths — no expert data and no
+pretrained model — which makes it the cheapest learned baseline to reproduce: the algorithm is fully
+described in the paper and the loop is short.
 
 We reimplemented that loop on the 2D benchmark: plan with the current distribution, collect the
 paths the planner itself found, fit a per-cell predictor (a 32-unit MLP over clearance, obstacle
 density, position and endpoint distances), and plan again with the predicted heatmap at p = 0.3.
-Training and evaluation use disjoint queries, and every stage is evaluated on the same held-out
-queries.
+Training and evaluation use disjoint queries, and **every** round is evaluated on the same held-out
+queries, 20 seeds each.
 
-| map | stage 0 | 1 | 2 | 3 | 4 |
+![Figure 5](figures/fig5_sil_rounds.png)
+
+**Figure 5 — SIL-RRT* is unstable across rounds.** Iterations to first solution (a) and converged cost (b) after each self-imitation round; round 0 is uniform Informed RRT*. The first-solution curves swing by a factor of three between rounds while the cost curves are flat.
+
+| map | uniform | best round | best | worst | vs uniform |
 |---|---|---|---|---|---|
-| narrow_passage, first solution | 468 | **302** | **263** | 413 | 431 |
-| maze, first solution | 27 | 33 | 37 | 29 | 42 |
-| extreme_narrow, first solution | 1166 | **723** | 938 | 1027 | 937 |
-| extreme_narrow, cost | 106.1 | 90.7 | 90.6 | 90.6 | 90.5 |
+| narrow passage | 414 | 7 | 243 | 460 | −41% |
+| maze | 168 | 1 | 72 | 184 | −57% |
+| extreme narrow | 624 | 9 | 212 | 759 | −66% |
 
-Three observations, all of which matter for the paper's thesis:
+Three observations, and the third is the one that matters:
 
-1. **Self-imitation does cut time-to-first-solution where the map is hard** — 468 → 263 (−44%) on
-   the narrow map and 1166 → 723 (−38%) on the extreme one — while leaving the converged cost
-   essentially unchanged (or, on the extreme map, improving it by 15%).
-2. **It does nothing where the baseline is already fast**: the maze needs 27 iterations and the
-   loop cannot improve on noise.
-3. **The loop is not monotone.** On the narrow map the best stage is 2 and stages 3–4 regress;
-   on the extreme map stage 1 is best. Iterating self-imitation without a safeguard eventually
-   drifts, which is a property of the method that a single-run report would hide.
+1. **Self-imitation does cut time-to-first-solution on hard maps**, by 41–66% at the best round.
+2. **It leaves the converged cost alone** (Figure 5b): the curves are flat, with or without
+   self-imitation. This is the same shape as §4.1–4.3 and §4.10 — a prior buys time, not quality.
+3. **The benefit is unstable from round to round.** On the extreme map the best round needs 212
+   iterations and the worst 759 — a 3.6× spread that dwarfs the difference between methods, and
+   which round is best differs per map (7, 1 and 9 here). A single-run report, which is how these
+   methods are usually presented, would show only the good round.
 
-Point 3 is the honest counterweight to the published narrative, and it is only visible because
-every stage is evaluated on the same queries.
+The practical consequence is that the loop needs a validation signal: picking the round on the
+evaluation queries is selection bias, and picking it blind is a lottery. Reducing the variance — more
+paths per round, early stopping, or an explicit entropy penalty — is the difference between a method
+that works and a method that sometimes works.
 
 ## 5 Discussion: Where Priors Pay
 

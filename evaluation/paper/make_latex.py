@@ -36,6 +36,7 @@ TABLE_CAPTIONS = {
     "budget": ("10", "Spending the insurance premium on retries instead of on a prior."),
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
+    "best round": ("17", "SIL-RRT* across self-imitation rounds: the best round is chosen on the evaluation queries."),
     "stage 0": ("17", "SIL-RRT* self-imitation across rounds: iterations to first solution per map (stage 0 = uniform Informed RRT*)."),
     "checks": ("16", "The strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube."),
     "first solution (mean)": ("15", "Reproduction of a published learned method: Neural RRT* versus RRT* on the authors' benchmark."),
@@ -129,8 +130,8 @@ def table_latex(rows, num=None, caption=None, as_float=True):
                f"\\label{{tab:{num}}}", f"\\begin{{tabular}}{{{spec}}}", "\\toprule",
                " & ".join(inline(c) for c in header) + " \\\\", "\\midrule"]
     else:
-        out = ["\\begin{center}", "\\footnotesize",
-               f"\\captionof{{table}}{{Table {num}. {caption}}}",
+        out = ["\\begin{table}[H]", "\\centering", "\\footnotesize",
+               f"\\caption{{Table {num}. {caption}}}",
                f"\\label{{tab:{num}}}", f"\\begin{{tabular}}{{{spec}}}", "\\toprule",
                " & ".join(inline(c) for c in header) + " \\\\", "\\midrule"]
     for r in body:
@@ -139,7 +140,7 @@ def table_latex(rows, num=None, caption=None, as_float=True):
     if as_float:
         out += ["\\bottomrule", "\\end{tabular}", f"\\end{{{env}}}"]
     else:
-        out += ["\\bottomrule", "\\end{tabular}", "\\end{center}", "\\vspace{2mm}"]
+        out += ["\\bottomrule", "\\end{tabular}", "\\end{table}", "\\vspace{1mm}"]
     return "\n".join(out)
 
 
@@ -380,6 +381,7 @@ def main():
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage{float}
 \captionsetup[table]{labelformat=empty}
 \usepackage{array}
 \usepackage{url}
@@ -415,6 +417,10 @@ def main():
     for f in os.listdir(FIGSRC):
         if f.endswith(".pdf"):
             shutil.copy2(os.path.join(FIGSRC, f), os.path.join(FIGDST, f))
+    # the appendix tables are wider than a column: full page
+    tex = tex.replace("\\section*{Appendix C:", "\\onecolumn\n\\section*{Appendix C:")
+    tex = tex.replace("\\begin{thebibliography}", "\\twocolumn\n\\begin{thebibliography}")
+
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(tex)
     print(f"wrote {OUT}")

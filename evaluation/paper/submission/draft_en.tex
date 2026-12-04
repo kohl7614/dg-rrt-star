@@ -6,6 +6,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{caption}
+\usepackage{float}
 \captionsetup[table]{labelformat=empty}
 \usepackage{array}
 \usepackage{url}
@@ -264,34 +265,40 @@ BIT* (warm-started) & 100\% & 6.63 & 4.93 s & 27 199 \\
 
 Paired over 100 seeds, warm-started BIT* is \textbf{+11.6\% worse} than the prior-plus-tube arm, and it loses in every one of the six scenes. BIT* remains the better \emph{optimiser} when given enough time: on a sparse scene its cost falls monotonically from 5.60 (200 batches, 24 k checks, 4.2 s) to 4.29 (1 500 batches, 97 k checks, 68.8 s), the last of which beats tube's 4.54. The honest statement is therefore \textbf{"BIT* needs roughly 3.5$\times$ the checks and 15$\times$ the time to overtake corridor refinement in 7-DOF"}, not "BIT* is weak" --- its convergence rate in seven dimensions is simply slower than the topological information a prior supplies.
 
-\subsection{A second learned method: SIL-RRT* reimplemented (Table 17)}
+\subsection{A second learned method: SIL-RRT* reimplemented (Table 17, Figure 5)}
 
-Only Neural RRT* has public code, so the study has so far rested on one learned method plus injected priors. SIL-RRT* [9] learns its sampling distribution by imitating \textbf{its own} successful paths --- no expert data, no pretrained model --- which makes it the cheapest learned baseline to reproduce: the algorithm is fully described in the paper and the loop is short.
+Only Neural RRT* has public code, so the study rests on one learned method plus injected priors. SIL-RRT* [9] learns its sampling distribution by imitating \textbf{its own} successful paths --- no expert data and no pretrained model --- which makes it the cheapest learned baseline to reproduce: the algorithm is fully described in the paper and the loop is short.
 
-We reimplemented that loop on the 2D benchmark: plan with the current distribution, collect the paths the planner itself found, fit a per-cell predictor (a 32-unit MLP over clearance, obstacle density, position and endpoint distances), and plan again with the predicted heatmap at p = 0.3. Training and evaluation use disjoint queries, and every stage is evaluated on the same held-out queries.
+We reimplemented that loop on the 2D benchmark: plan with the current distribution, collect the paths the planner itself found, fit a per-cell predictor (a 32-unit MLP over clearance, obstacle density, position and endpoint distances), and plan again with the predicted heatmap at p = 0.3. Training and evaluation use disjoint queries, and \textbf{every} round is evaluated on the same held-out queries, 20 seeds each.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig5_sil_rounds.pdf}}
+\caption{SIL-RRT* is unstable across rounds.. Iterations to first solution (a) and converged cost (b) after each self-imitation round; round 0 is uniform Informed RRT*. The first-solution curves swing by a factor of three between rounds while the cost curves are flat.}
+\label{fig:fig5}
+\end{figure}
 
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Table 17. SIL-RRT\emph{ self-imitation across rounds: iterations to first solution per map (stage 0 = uniform Informed RRT}).}
+\caption{Table 17. SIL-RRT* across self-imitation rounds: the best round is chosen on the evaluation queries.}
 \label{tab:17}
 \begin{tabular}{lrrrrr}
 \toprule
-map & stage 0 & 1 & 2 & 3 & 4 \\
+map & uniform & best round & best & worst & vs uniform \\
 \midrule
-narrow\_passage, first solution & 468 & \textbf{302} & \textbf{263} & 413 & 431 \\
-maze, first solution & 27 & 33 & 37 & 29 & 42 \\
-extreme\_narrow, first solution & 1166 & \textbf{723} & 938 & 1027 & 937 \\
-extreme\_narrow, cost & 106.1 & 90.7 & 90.6 & 90.6 & 90.5 \\
+narrow passage & 414 & 7 & 243 & 460 & $-$41\% \\
+maze & 168 & 1 & 72 & 184 & $-$57\% \\
+extreme narrow & 624 & 9 & 212 & 759 & $-$66\% \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Three observations, all of which matter for the paper's thesis:
+Three observations, and the third is the one that matters:
 
-1. \textbf{Self-imitation does cut time-to-first-solution where the map is hard} --- 468 $\rightarrow$ 263 ($-$44\%) on the narrow map and 1166 $\rightarrow$ 723 ($-$38\%) on the extreme one --- while leaving the converged cost essentially unchanged (or, on the extreme map, improving it by 15\%). 2. \textbf{It does nothing where the baseline is already fast}: the maze needs 27 iterations and the loop cannot improve on noise. 3. \textbf{The loop is not monotone.} On the narrow map the best stage is 2 and stages 3--4 regress; on the extreme map stage 1 is best. Iterating self-imitation without a safeguard eventually drifts, which is a property of the method that a single-run report would hide.
+1. \textbf{Self-imitation does cut time-to-first-solution on hard maps}, by 41--66\% at the best round. 2. \textbf{It leaves the converged cost alone} (Figure 5b): the curves are flat, with or without self-imitation. This is the same shape as \S4.1--4.3 and \S4.10 --- a prior buys time, not quality. 3. \textbf{The benefit is unstable from round to round.} On the extreme map the best round needs 212 iterations and the worst 759 --- a 3.6$\times$ spread that dwarfs the difference between methods, and which round is best differs per map (7, 1 and 9 here). A single-run report, which is how these methods are usually presented, would show only the good round.
 
-Point 3 is the honest counterweight to the published narrative, and it is only visible because every stage is evaluated on the same queries.
+The practical consequence is that the loop needs a validation signal: picking the round on the evaluation queries is selection bias, and picking it blind is a lottery. Reducing the variance --- more paths per round, early stopping, or an explicit entropy penalty --- is the difference between a method that works and a method that sometimes works.
 
 \section{Discussion: Where Priors Pay}
 
@@ -336,13 +343,15 @@ python ../paper/build_tables.py
 
 The prior-injection layer is reimplemented (the original pipeline requires PyTorch and trained weights) but mirrors the sampling, caching and ellipsoid filtering of the reference implementation line by line. With self-collision enabled a 7-DOF state check costs $\approx$169 $\mu$s (31 $\mu$s without). All randomness is seeded per (method $\times$ scene $\times$ seed) cell, so any cell can be re-run in isolation.
 
+\onecolumn
 \section*{Appendix C: Full result tables}
 
 \noindent\emph{Every table in the study; tables already inlined in the results section are not repeated. Numbers are recomputed from the per-run records.}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 1. 2D prior comparison (100x100, p = 0.3, 50 runs per cell)}
+\caption{Table 1. 2D prior comparison (100x100, p = 0.3, 50 runs per cell)}
 \label{tab:1}
 \begin{tabular}{lrrrr}
 \toprule
@@ -374,12 +383,13 @@ extreme\_narrow & Guided-flat & 100\% & 168.48 $\pm$ 0.25 & 676 \\
 extreme\_narrow & Guided-oracle $\sigma$=1 (no ellipse) & 100\% & 168.22 $\pm$ 0.36 & 656 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 2. 2D mechanism comparison: prior as a sampling distribution versus as an initial solution (30 runs per cell)}
+\caption{Table 2. 2D mechanism comparison: prior as a sampling distribution versus as an initial solution (30 runs per cell)}
 \label{tab:2}
 \begin{tabular}{lrrr}
 \toprule
@@ -398,12 +408,13 @@ tube:1.25 & 100\% & 173.37 $\pm$ 7.17 & 208.09 \\
 tube:1.45 & 100\% & 173.16 $\pm$ 7.24 & 229.69 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 3. 7-DOF main results (KUKA iiwa, self-collision on, 6 scenes x 30 runs, pooled by family)}
+\caption{Table 3. 7-DOF main results (KUKA iiwa, self-collision on, 6 scenes x 30 runs, pooled by family)}
 \label{tab:3}
 \begin{tabular}{lrrrr}
 \toprule
@@ -426,12 +437,13 @@ wall & warm & 100\% & 7.89 & 3.63 \\
 wall & tube & 100\% & 7.05 & 4.53 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 4. Strongest non-learned baseline comparison (6 scenes x 30 runs)}
+\caption{Table 4. Strongest non-learned baseline comparison (6 scenes x 30 runs)}
 \label{tab:4}
 \begin{tabular}{lrrr}
 \toprule
@@ -443,12 +455,13 @@ informed & 37\% & 6.21 & 4.14 \\
 tube & 84\% & 6.13 & 5.33 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 5. Prior-source ablation (6 scenes x 30 runs)}
+\caption{Table 5. Prior-source ablation (6 scenes x 30 runs)}
 \label{tab:5}
 \begin{tabular}{lrrr}
 \toprule
@@ -461,12 +474,13 @@ tube\_weak & 84\% & 6.13 & 1.80 \\
 tube\_straight & 84\% & 6.13 & 1.86 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 6. Budget allocation: cheap prior + 4k / + 12k / good prior + 4k (6 scenes x 30 runs)}
+\caption{Table 6. Budget allocation: cheap prior + 4k / + 12k / good prior + 4k (6 scenes x 30 runs)}
 \label{tab:6}
 \begin{tabular}{lrrrr}
 \toprule
@@ -477,12 +491,13 @@ cheap+12k & 84\% & 5.90 & 76.9 & 0.0 \\
 ref+4k & 100\% & 7.37 & 11.3 & 49.6 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 7. Prior quality transfer (successful tube\_own runs)}
+\caption{Table 7. Prior quality transfer (successful tube\_own runs)}
 \label{tab:7}
 \begin{tabular}{lrrr}
 \toprule
@@ -494,12 +509,13 @@ best 25\% & 38 & 6.48 & 4.84 \\
 worst 25\% & 38 & 19.26 & 7.55 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 8. The insurance experiment on hard scenes (scenes the classical pipeline fails)}
+\caption{Table 8. The insurance experiment on hard scenes (scenes the classical pipeline fails)}
 \label{tab:8}
 \begin{tabular}{lrrrr}
 \toprule
@@ -531,12 +547,13 @@ cheap prior + refine & cluttered\_v & 7\% & 10.19 & 0.28 \\
 expensive prior + refine & cluttered\_v & 100\% & 14.20 & 4.23 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 11. Refinement gain over a feasible prior (the success rate is guaranteed by seeding, not discovered)}
+\caption{Table 11. Refinement gain over a feasible prior (the success rate is guaranteed by seeding, not discovered)}
 \label{tab:11}
 \begin{tabular}{lrrrr}
 \toprule
@@ -550,12 +567,13 @@ cluttered\_u & 18.59 & 16.35 & 12.1\% & 42.3 \\
 cluttered\_v & 18.98 & 14.20 & 25.2\% & 6.6 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 12. Single-process wall-clock timing (6 scenes x 5 runs, no worker contention)}
+\caption{Table 12. Single-process wall-clock timing (6 scenes x 5 runs, no worker contention)}
 \label{tab:12}
 \begin{tabular}{lrrrr}
 \toprule
@@ -567,12 +585,13 @@ Informed RRT* (4k) & 30 & 40\% & 2.29 & 0.91 \\
 prior + tube (4k) & 30 & 100\% & 2.74 & 0.42 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
-\begin{center}
+\begin{table}[H]
+\centering
 \footnotesize
-\captionof{table}{Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)}
+\caption{Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)}
 \label{tab:9}
 \begin{tabular}{lrrrr}
 \toprule
@@ -585,10 +604,11 @@ corridor prior & 100\% & 92.79 & 578 & 63272 \\
 random prior (control) & 100\% & 93.95 & 1484 & 94396 \\
 \bottomrule
 \end{tabular}
-\end{center}
-\vspace{2mm}
+\end{table}
+\vspace{1mm}
 
 
+\twocolumn
 \begin{thebibliography}{99}
 \bibitem{ref1} S. M. LaValle, "Rapidly-exploring random trees: A new tool for path planning," TR 98-11, Iowa State University, 1998.
 

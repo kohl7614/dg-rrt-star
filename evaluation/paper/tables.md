@@ -263,29 +263,17 @@ paired n = 100: BIT* is +11.6% versus prior+tube (6.63 vs 5.94), equal wall cloc
 | prior + tube | 100% | 5.94 | 5.26 |
 
 
-## 表 17  SIL-RRT* 自模仿学习：每轮在同一批留出查询上的表现
+## 表 17  SIL-RRT* 长程实验：自模仿轮次之间的不稳定（11 轮 × 20 种子）
 
-来源：`research/results\sil_rrt_star.json`
+来源：`research/results\sil_long.json`
 
-训练：iter 0: 6 paths, iter 1: 6 paths, iter 2: 6 paths, iter 3: 6 paths。stage 0 = 均匀 Informed RRT*，stage k = 第 k 轮自训练后的模型。
+uniform = 第 0 轮（均匀 Informed RRT*）；最好/最差轮次按首解迭代选。
 
-| 地图 | stage | 成功率 | 首解迭代 | 代价 |
-|---|---|---|---|---|
-| extreme_narrow | 0 | 100% | 1166 | 106.12 |
-| extreme_narrow | 1 | 80% | 723 | 90.68 |
-| extreme_narrow | 2 | 90% | 938 | 90.55 |
-| extreme_narrow | 3 | 70% | 1027 | 90.56 |
-| extreme_narrow | 4 | 80% | 937 | 90.48 |
-| maze | 0 | 100% | 27 | 81.01 |
-| maze | 1 | 100% | 33 | 81.01 |
-| maze | 2 | 100% | 37 | 81.01 |
-| maze | 3 | 100% | 29 | 81.01 |
-| maze | 4 | 100% | 42 | 81.01 |
-| narrow_passage | 0 | 90% | 468 | 80.15 |
-| narrow_passage | 1 | 100% | 302 | 80.46 |
-| narrow_passage | 2 | 100% | 263 | 80.71 |
-| narrow_passage | 3 | 100% | 413 | 80.57 |
-| narrow_passage | 4 | 100% | 431 | 80.92 |
+| 地图 | uniform | 最好轮次 | 最好 | 最差 | 相对 uniform |
+|---|---|---|---|---|---|
+| extreme_narrow | 624 | 9 | 212 | 759 | -66% |
+| maze | 168 | 1 | 72 | 184 | -57% |
+| narrow_passage | 414 | 7 | 243 | 460 | -41% |
 
 
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
