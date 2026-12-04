@@ -436,6 +436,27 @@ def table_sil_fix():
                         "第 1 轮相对 uniform"], body))
 
 
+def table_regime():
+    path = os.path.join(R7, "retry_vs_prior.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    rows = d["rows"]
+    levels = d["levels"]
+    body = []
+    for lv, n in levels.items():
+        cells = [n]
+        for arm in ("classic1", "classic5", "tube"):
+            sub = [r for r in rows if r["scenario"] == lv and r["arm"] == arm]
+            cells.append(f"{np.mean([r['success'] for r in sub]):.0%}")
+        body.append(cells)
+    body.sort(key=lambda r: r[0])
+    return ("表 19  难度轴上的 regime map：重试 vs 先验（每级 10 个种子）",
+            os.path.join("research7d/results7d", "retry_vs_prior.json"),
+            "同一 query 对三条管线；只改工作空间的障碍数量。\n\n"
+            + md_table(["障碍数", "单次 RRT-Connect", "5 次重启", "先验 + tube"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -469,7 +490,8 @@ def main():
            table_7d_equal_time, table_quality_transfer, table_insurance,
            table_refine_gain, table_premium_retries, table_timing,
            table_metric_dependence, table_forward, table_reproduction,
-           table_bitstar, table_sil, table_sil_fix, table_movingai]
+           table_bitstar, table_sil, table_sil_fix, table_regime,
+           table_movingai]
     for fn in fns:
         res = fn()
         if res is None:

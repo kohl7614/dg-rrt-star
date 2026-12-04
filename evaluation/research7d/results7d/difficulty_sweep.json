@@ -1,0 +1,1165 @@
+{
+  "seeds": 12,
+  "levels": [
+    "clut_12",
+    "clut_16",
+    "clut_20",
+    "wall_045",
+    "wall_035",
+    "wall_025"
+  ],
+  "rows": [
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 0,
+      "success": true,
+      "cost": 5.835929566899585,
+      "ms": 114.83510000107344
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 3,
+      "success": true,
+      "cost": 6.097894805489247,
+      "ms": 176.98410000593867
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 5,
+      "success": true,
+      "cost": 5.924114751226937,
+      "ms": 165.46899999957532
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 6,
+      "success": true,
+      "cost": 6.285925091004927,
+      "ms": 203.5254999937024
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 4,
+      "success": true,
+      "cost": 5.942252996891694,
+      "ms": 243.1983999995282
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 2,
+      "success": true,
+      "cost": 5.895764498216455,
+      "ms": 282.04120000009425
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 7,
+      "success": true,
+      "cost": 6.433299852413331,
+      "ms": 241.8727000040235
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 1,
+      "success": true,
+      "cost": 5.920721195210377,
+      "ms": 296.42310000781436
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 8,
+      "success": true,
+      "cost": 6.061495534623575,
+      "ms": 284.0485000051558
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 9,
+      "success": true,
+      "cost": 6.363710878836359,
+      "ms": 179.75989999831654
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 10,
+      "success": true,
+      "cost": 8.1089297086228,
+      "ms": 274.13330000126734
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "classical",
+      "seed": 11,
+      "success": true,
+      "cost": 6.009058389699802,
+      "ms": 293.6637999955565
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 5.929727643112827,
+      "ms": 3991.0116999963066
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 5.874204551529401,
+      "ms": 4318.224300004658
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 6.186196152176575,
+      "ms": 4302.65790001431
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 6.010337925519876,
+      "ms": 4373.479300003964
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 5.979754631714957,
+      "ms": 4352.245599991875
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 6.242361065882044,
+      "ms": 4342.87680000125
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 0,
+      "success": true,
+      "cost": 5.835929566899585,
+      "ms": 140.29419999860693
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 5.991654197187074,
+      "ms": 4552.304099997855
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 5.849239161143594,
+      "ms": 4884.282400002121
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 1,
+      "success": true,
+      "cost": 5.920721195210377,
+      "ms": 266.6402000031667
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 3,
+      "success": true,
+      "cost": 6.097894805489247,
+      "ms": 185.98439999914262
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 2,
+      "success": true,
+      "cost": 5.895764498216455,
+      "ms": 345.4803000058746
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 5,
+      "success": true,
+      "cost": 5.924114751226937,
+      "ms": 155.34019999904558
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 4,
+      "success": true,
+      "cost": 5.942252996891694,
+      "ms": 219.0894999948796
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 6,
+      "success": true,
+      "cost": 6.285925091004927,
+      "ms": 202.73010000528302
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 9,
+      "success": true,
+      "cost": 6.363710878836359,
+      "ms": 164.48789999412838
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 7,
+      "success": true,
+      "cost": 6.433299852413331,
+      "ms": 264.5468999980949
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 8,
+      "success": true,
+      "cost": 6.061495534623575,
+      "ms": 284.45510000165086
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 10,
+      "success": true,
+      "cost": 8.1089297086228,
+      "ms": 239.91590000514407
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "classical",
+      "seed": 11,
+      "success": true,
+      "cost": 6.009058389699802,
+      "ms": 294.1523000044981
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 6.385425055454012,
+      "ms": 4499.130199998035
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 5.844739922890524,
+      "ms": 4350.819100000081
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 10,
+      "success": true,
+      "cost": 5.860955468489379,
+      "ms": 4391.877200003364
+    },
+    {
+      "scenario": "clut_12",
+      "arm": "tube",
+      "seed": 11,
+      "success": true,
+      "cost": 6.073615576653982,
+      "ms": 4710.953500005417
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 5.874204551529401,
+      "ms": 4372.357300002477
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 6.186196152176575,
+      "ms": 4322.398600008455
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 6.010337925519876,
+      "ms": 4383.877000000211
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 5.849239161143594,
+      "ms": 4756.280299989157
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 5.929727643112827,
+      "ms": 3906.741899991175
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 0,
+      "success": true,
+      "cost": 8.317251470355188,
+      "ms": 380.6099999928847
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 6.242361065882044,
+      "ms": 4476.560700000846
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 5.979754631714957,
+      "ms": 4521.842800008017
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 1,
+      "success": true,
+      "cost": 7.374214059796006,
+      "ms": 294.9479999952018
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 5.991654197187074,
+      "ms": 4445.1816999935545
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 4,
+      "success": true,
+      "cost": 6.892902947760715,
+      "ms": 208.4264000004623
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 3,
+      "success": true,
+      "cost": 6.329596744679795,
+      "ms": 462.4878000031458
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 2,
+      "success": true,
+      "cost": 8.783441963274234,
+      "ms": 468.917500009411
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 5,
+      "success": true,
+      "cost": 6.893149463592164,
+      "ms": 181.86799999966752
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 6,
+      "success": true,
+      "cost": 7.756043549605639,
+      "ms": 348.47449998778757
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 8,
+      "success": true,
+      "cost": 7.022076370540292,
+      "ms": 378.2181000133278
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 5.844739922890524,
+      "ms": 4331.182200010517
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 9,
+      "success": true,
+      "cost": 7.73215654922574,
+      "ms": 337.9945999913616
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 7,
+      "success": true,
+      "cost": 7.725009210039072,
+      "ms": 436.84809999831486
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 6.385425055454012,
+      "ms": 4485.714199996437
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 11,
+      "success": true,
+      "cost": 7.90333154185878,
+      "ms": 223.33989999606274
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 10,
+      "success": true,
+      "cost": 5.860955468489379,
+      "ms": 4312.334399990505
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "classical",
+      "seed": 10,
+      "success": true,
+      "cost": 8.800594326837029,
+      "ms": 415.15699999581557
+    },
+    {
+      "scenario": "clut_16",
+      "arm": "tube",
+      "seed": 11,
+      "success": true,
+      "cost": 6.073615576653982,
+      "ms": 4887.801100005163
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 6.430931190976262,
+      "ms": 3561.40669999877
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 7.355721774570547,
+      "ms": 4058.8855000096373
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 6.7918922481731006,
+      "ms": 3968.7199000036344
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 7.686964686766146,
+      "ms": 4389.976899998146
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 6.580494633087932,
+      "ms": 4444.472599992878
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 6.878207007572042,
+      "ms": 4345.177299997886
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 6.763850799688639,
+      "ms": 4684.127899992745
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 1,
+      "success": true,
+      "cost": 7.571304884052612,
+      "ms": 515.661799989175
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 6.831690490065808,
+      "ms": 4251.678900007391
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 0,
+      "success": true,
+      "cost": 6.193854929765935,
+      "ms": 1230.3531999932602
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 3,
+      "success": true,
+      "cost": 6.4162928254535885,
+      "ms": 936.8404999986524
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 2,
+      "success": true,
+      "cost": 6.6605859646763,
+      "ms": 1645.6597999931546
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 4,
+      "success": true,
+      "cost": 6.366638291642378,
+      "ms": 1031.003399999463
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 5,
+      "success": true,
+      "cost": 6.870390289069553,
+      "ms": 921.2726999976439
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 6,
+      "success": true,
+      "cost": 6.489648606785894,
+      "ms": 678.741000010632
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 7,
+      "success": true,
+      "cost": 5.701358099580176,
+      "ms": 618.3780999999726
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 8,
+      "success": true,
+      "cost": 7.3201921625665225,
+      "ms": 1223.8384999945993
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 9,
+      "success": true,
+      "cost": 6.38035430590885,
+      "ms": 872.3295999952825
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 11,
+      "success": true,
+      "cost": 5.952452401657683,
+      "ms": 958.4188000007998
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 6.445442778201993,
+      "ms": 4400.440900004469
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 7.539888040870847,
+      "ms": 4144.443400000455
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "classical",
+      "seed": 10,
+      "success": true,
+      "cost": 9.091296007495213,
+      "ms": 1295.5893000034848
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 11,
+      "success": true,
+      "cost": 7.072715024976148,
+      "ms": 4204.3851999915205
+    },
+    {
+      "scenario": "clut_20",
+      "arm": "tube",
+      "seed": 10,
+      "success": true,
+      "cost": 6.417532908334686,
+      "ms": 4603.63129999314
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 5.730943794869311,
+      "ms": 5208.126199999242
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 5.751092981352638,
+      "ms": 5174.5476000069175
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 7.488022652639765,
+      "ms": 5939.820400002645
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 7.459450329713331,
+      "ms": 5795.108500009519
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 5.8775306845897735,
+      "ms": 5963.7454000039725
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 7.191416990242153,
+      "ms": 5975.946100006695
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 5.73871849115532,
+      "ms": 5666.957299996284
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 6.976801053398628,
+      "ms": 6677.68540000543
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 2,
+      "success": true,
+      "cost": 8.836101266514556,
+      "ms": 2887.280099996133
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 1,
+      "success": true,
+      "cost": 6.593381789660857,
+      "ms": 3803.6012000084156
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 6.406558609646764,
+      "ms": 5794.859700006782
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 0,
+      "success": true,
+      "cost": 8.123760834943418,
+      "ms": 4860.749800005578
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 3,
+      "success": true,
+      "cost": 9.050399780135463,
+      "ms": 3706.927299994277
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 10,
+      "success": true,
+      "cost": 5.79461356121041,
+      "ms": 5626.468600006774
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 9.223477128398867,
+      "ms": 5893.8675000099465
+    },
+    {
+      "scenario": "wall_045",
+      "arm": "tube",
+      "seed": 11,
+      "success": true,
+      "cost": 5.855364019895787,
+      "ms": 5678.52380000113
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 7,
+      "success": true,
+      "cost": 7.470373188806441,
+      "ms": 1599.2892000067513
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 4,
+      "success": true,
+      "cost": 7.479290337411071,
+      "ms": 3912.940800000797
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 5,
+      "success": true,
+      "cost": 6.704130655395076,
+      "ms": 3909.6473999961745
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 8,
+      "success": true,
+      "cost": 9.216626007852952,
+      "ms": 3251.0891999991145
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 10,
+      "success": true,
+      "cost": 7.7744725674193464,
+      "ms": 3198.4436999919126
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 9,
+      "success": true,
+      "cost": 6.552171256354018,
+      "ms": 3296.8974000104936
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 6,
+      "success": true,
+      "cost": 6.732960936223691,
+      "ms": 4297.529300005408
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "classical",
+      "seed": 11,
+      "success": true,
+      "cost": 6.757379880887225,
+      "ms": 3788.655500000459
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 8.890489716056312,
+      "ms": 6737.835200008703
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 5.9653642091910015,
+      "ms": 5524.765400012257
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 8.527477632024024,
+      "ms": 7667.41059999913
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 6.73305881645879,
+      "ms": 5968.635400000494
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 6.482710810062947,
+      "ms": 5833.6573999986285
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 7.750270904807266,
+      "ms": 7077.728200005367
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 6.695576132599003,
+      "ms": 6605.072299993481
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 8.274461409309106,
+      "ms": 7533.176399985678
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 6.172447907748412,
+      "ms": 5717.708299998776
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 2,
+      "success": true,
+      "cost": 8.635762903496115,
+      "ms": 3810.328899999149
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 0,
+      "success": true,
+      "cost": 8.044543725064791,
+      "ms": 4875.883400003659
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 10,
+      "success": true,
+      "cost": 6.310673215894441,
+      "ms": 5442.130600000382
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 11,
+      "success": true,
+      "cost": 6.173343341906647,
+      "ms": 5576.05770000373
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 5378.36449999304
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 3,
+      "success": true,
+      "cost": 7.323052602143683,
+      "ms": 4727.930499997456
+    },
+    {
+      "scenario": "wall_035",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 6.562267464344666,
+      "ms": 6792.569600002025
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 6,
+      "success": true,
+      "cost": 8.301892075742838,
+      "ms": 4267.979800002649
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 4,
+      "success": true,
+      "cost": 7.49482250343639,
+      "ms": 4719.9159000010695
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 7,
+      "success": true,
+      "cost": 7.944338868095224,
+      "ms": 4868.325700008427
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 11,
+      "success": true,
+      "cost": 10.951279135923713,
+      "ms": 3817.543700002716
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 8,
+      "success": true,
+      "cost": 10.158252811590646,
+      "ms": 4906.901599999401
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 5,
+      "success": true,
+      "cost": 8.787747792225119,
+      "ms": 5433.525400003418
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 10,
+      "success": true,
+      "cost": 6.973555165901025,
+      "ms": 4375.6441000005
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "classical",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 5358.3669000072405
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 3021.9836000032956
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 3225.6399000034435
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 3033.3762999944156
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 8.238906457700708,
+      "ms": 6188.654600002337
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 3089.609400005429
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 7.562382093250745,
+      "ms": 6351.256599999033
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 7.7086239123542395,
+      "ms": 6521.169099985855
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 6.842983580018052,
+      "ms": 5927.084399998421
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 6.928399572892734,
+      "ms": 7959.558999995352
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 8.239731017893641,
+      "ms": 6036.920500002452
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 10,
+      "success": true,
+      "cost": 8.409502338027957,
+      "ms": 5908.136600002763
+    },
+    {
+      "scenario": "wall_025",
+      "arm": "tube",
+      "seed": 11,
+      "success": true,
+      "cost": 8.347217927310778,
+      "ms": 4907.845699999598
+    }
+  ]
+}

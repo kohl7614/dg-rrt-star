@@ -289,6 +289,22 @@ random round = mean over rounds 1..11; best round = chosen on the same test set 
 | extreme narrow | 624 | 324 | 416 | 212 | -48% |
 
 
+## Table 19. Regime map along a difficulty axis: retries versus a prior (10 seeds per level)
+
+source: `research7d/results7d\retry_vs_prior.json`
+
+同一 query 对三条管线; 只改工作空间的障碍数量。
+
+| obstacles | one RRT-Connect | five restarts | prior + tube |
+| --- | --- | --- | --- |
+| 8 | 100% | 100% | 100% |
+| 12 | 100% | 100% | 100% |
+| 18 | 10% | 60% | 10% |
+| 24 | 0% | 0% | 20% |
+| 30 | 0% | 0% | 0% |
+| 36 | 0% | 0% | 0% |
+
+
 ## Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)
 
 source: `research/results\movingai_runs.json`

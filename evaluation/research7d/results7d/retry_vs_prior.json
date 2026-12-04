@@ -1,0 +1,1453 @@
+{
+  "seeds": 10,
+  "levels": {
+    "rp_08": 8,
+    "rp_12": 12,
+    "rp_18": 18,
+    "rp_24": 24,
+    "rp_30": 30,
+    "rp_36": 36
+  },
+  "rows": [
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 1,
+      "success": true,
+      "cost": 6.2372344434778215,
+      "ms": 186.1378000030527
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 4,
+      "success": true,
+      "cost": 7.343436519943819,
+      "ms": 172.13039999478497
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 0,
+      "success": true,
+      "cost": 8.120420404180269,
+      "ms": 248.9979000092717
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 7,
+      "success": true,
+      "cost": 6.334880013548348,
+      "ms": 160.6651000038255
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 3,
+      "success": true,
+      "cost": 11.323178371605698,
+      "ms": 212.53560000332072
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 6,
+      "success": true,
+      "cost": 9.088245424438387,
+      "ms": 212.32970000710338
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 5,
+      "success": true,
+      "cost": 8.315249037721333,
+      "ms": 259.30950000474695
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 2,
+      "success": true,
+      "cost": 7.287543838822401,
+      "ms": 336.19349999935366
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 9,
+      "success": true,
+      "cost": 7.250608019424789,
+      "ms": 215.06670000962913
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic1",
+      "seed": 8,
+      "success": true,
+      "cost": 6.259736277282501,
+      "ms": 272.5520999956643
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 1,
+      "success": true,
+      "cost": 5.895707820013381,
+      "ms": 672.8131999989273
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 4,
+      "success": true,
+      "cost": 5.7600848270386,
+      "ms": 673.2660999987274
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 0,
+      "success": true,
+      "cost": 7.343436519943819,
+      "ms": 819.4605000026058
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 6,
+      "success": true,
+      "cost": 5.8843710236475895,
+      "ms": 681.3229999970645
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 3,
+      "success": true,
+      "cost": 5.923037661057043,
+      "ms": 921.9888999941759
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 2,
+      "success": true,
+      "cost": 7.392930917422406,
+      "ms": 1087.8774000011617
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 5,
+      "success": true,
+      "cost": 6.372852972830529,
+      "ms": 1107.223500002874
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 7,
+      "success": true,
+      "cost": 7.020154826074526,
+      "ms": 934.0529999899445
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 8,
+      "success": true,
+      "cost": 6.270444112146671,
+      "ms": 642.9430999996839
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "classic5",
+      "seed": 9,
+      "success": true,
+      "cost": 6.654835962486212,
+      "ms": 702.4116000102367
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 5.976997613575527,
+      "ms": 4766.647900003591
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 5.983514952153321,
+      "ms": 4830.9382000006735
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 6.335652376468827,
+      "ms": 4825.0881999993
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 6.21242860219194,
+      "ms": 4604.354800001602
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 0,
+      "success": true,
+      "cost": 8.180428158716314,
+      "ms": 91.24579999479465
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 1,
+      "success": true,
+      "cost": 7.867270987313443,
+      "ms": 48.98910000338219
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 2,
+      "success": true,
+      "cost": 8.100386984283768,
+      "ms": 23.220300005050376
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 4,
+      "success": true,
+      "cost": 8.218172269227741,
+      "ms": 29.11889999813866
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 3,
+      "success": true,
+      "cost": 7.720690211938754,
+      "ms": 101.3165000040317
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 7.577984132516535,
+      "ms": 5638.083800004097
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 5,
+      "success": true,
+      "cost": 8.47132494253533,
+      "ms": 47.60959999111947
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 7,
+      "success": true,
+      "cost": 7.866109545476643,
+      "ms": 32.17550000408664
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 6,
+      "success": true,
+      "cost": 7.825760682374403,
+      "ms": 75.03529998939484
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 8.21645404247937,
+      "ms": 5364.086599991424
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 8,
+      "success": true,
+      "cost": 7.933463778942854,
+      "ms": 114.91499999829102
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic1",
+      "seed": 9,
+      "success": true,
+      "cost": 7.889271407013946,
+      "ms": 84.10259999800473
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 0,
+      "success": true,
+      "cost": 7.720690211938754,
+      "ms": 109.7312000056263
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 6.120602471092955,
+      "ms": 5367.3540000017965
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 1,
+      "success": true,
+      "cost": 7.731875234746971,
+      "ms": 124.06960000225808
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 7.137057836644415,
+      "ms": 5711.896699998761
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 5,
+      "success": true,
+      "cost": 7.717501626779344,
+      "ms": 64.3737000063993
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 3,
+      "success": true,
+      "cost": 7.673017926677854,
+      "ms": 131.04560000647325
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 2,
+      "success": true,
+      "cost": 7.648497769754744,
+      "ms": 138.2112999999663
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 4,
+      "success": true,
+      "cost": 7.708787293839438,
+      "ms": 138.49270000355318
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 7,
+      "success": true,
+      "cost": 7.664643999995906,
+      "ms": 132.39329999487381
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 6,
+      "success": true,
+      "cost": 7.828389552527671,
+      "ms": 169.22340000746772
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 8,
+      "success": true,
+      "cost": 7.774073263546322,
+      "ms": 126.84389999776613
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "classic5",
+      "seed": 9,
+      "success": true,
+      "cost": 7.782519619675553,
+      "ms": 163.78509999776725
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 5.820182313291241,
+      "ms": 5011.76619999751
+    },
+    {
+      "scenario": "rp_08",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 6.361645931897381,
+      "ms": 5503.170700001647
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 0,
+      "success": true,
+      "cost": 7.75491124955937,
+      "ms": 4874.831799999811
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 2,
+      "success": true,
+      "cost": 8.100386984283768,
+      "ms": 4836.958900006721
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 3,
+      "success": true,
+      "cost": 7.720690211938754,
+      "ms": 4934.4670999998925
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 1,
+      "success": true,
+      "cost": 7.867270987313443,
+      "ms": 5198.058399997535
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 5,
+      "success": true,
+      "cost": 7.931409976502012,
+      "ms": 5074.804899995797
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 7.762330384206238,
+      "ms": 5202.448199997889
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 675.5363999982364
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 705.4025999968871
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 743.6856999993324
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 673.0422000109684
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 677.250599997933
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 724.0912999986904
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 658.9182000025176
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 6,
+      "success": true,
+      "cost": 13.70763407433351,
+      "ms": 775.3646000055596
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 645.0410999968881
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic1",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 676.2332000071183
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 7.825760682374403,
+      "ms": 4863.449199998286
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 7.866109545476643,
+      "ms": 5103.206999992835
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 8,
+      "success": true,
+      "cost": 7.656234778322843,
+      "ms": 4843.474799999967
+    },
+    {
+      "scenario": "rp_12",
+      "arm": "tube",
+      "seed": 9,
+      "success": true,
+      "cost": 7.889271407013946,
+      "ms": 4906.832399996347
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 3459.5349000010174
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 3465.6261000054656
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 2,
+      "success": true,
+      "cost": 9.291533033678292,
+      "ms": 3494.0169000037713
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 3,
+      "success": true,
+      "cost": 12.901951796009843,
+      "ms": 3514.758500008611
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 4,
+      "success": true,
+      "cost": 11.270500575481341,
+      "ms": 3176.390499997069
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 5,
+      "success": true,
+      "cost": 10.189121062333918,
+      "ms": 3470.365999994101
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 7,
+      "success": true,
+      "cost": 10.651246912851585,
+      "ms": 3159.831800003303
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 3492.993599997135
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 3378.7274999922374
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "classic5",
+      "seed": 9,
+      "success": true,
+      "cost": 13.2010175078568,
+      "ms": 3376.5263999957824
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 393.43450000160374
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 409.9162999918917
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 424.20409999613184
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 444.55010000092443
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 398.35770000354387
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 380.18100000044797
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 383.1023999955505
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 428.51679999148473
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 419.3403999961447
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic1",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 413.7025999953039
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 2028.075499998522
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 1942.7514999988489
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 2090.7701999967685
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 2048.3650999958627
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 2114.3237999931443
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 2125.8662000036566
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 2153.350499997032
+    },
+    {
+      "scenario": "rp_18",
+      "arm": "tube",
+      "seed": 6,
+      "success": true,
+      "cost": 14.488397823027189,
+      "ms": 5491.903899994213
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 2006.443100006436
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 1994.4902999995975
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "classic5",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 2013.0305000056978
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 556.3776000053622
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 591.5781000076095
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 588.9244999998482
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 560.9764999971958
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 505.43269999616314
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 571.1352000071201
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 574.3137999961618
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 508.92670000030193
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 565.5708999984199
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic1",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 577.6549000001978
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 4,
+      "success": true,
+      "cost": 8.905833070117792,
+      "ms": 4691.742700000759
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 2713.241300007212
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 2727.850099996431
+    },
+    {
+      "scenario": "rp_24",
+      "arm": "tube",
+      "seed": 7,
+      "success": true,
+      "cost": 9.815964958768488,
+      "ms": 4787.704100002884
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 2827.8092999971705
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 2732.397999992827
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 2789.338399990811
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 2842.0369000086794
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 2780.7477000023937
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 2776.2255999987246
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 2685.67369999073
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "classic5",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 2829.194000005373
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 572.2241000039503
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 558.0665999877965
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 590.3322999947704
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 510.60660000075586
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 618.4550999896601
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 538.3889999939129
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_30",
+      "arm": "tube",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 542.3532999993768
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 577.2646999976132
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 526.0331000026781
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic1",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 570.239099994069
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": 2811.140300007537
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": 2805.795600012061
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": 2792.523100011749
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": 2791.3262999936705
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": 2747.3993000021437
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": 2809.267999997246
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": 2857.3746000038227
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": 2739.0042999904836
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 0,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 1,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 2,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 3,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 4,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 5,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 7,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": 2725.229699994088
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "classic5",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": 2810.2365999948233
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 6,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 8,
+      "success": false,
+      "cost": null,
+      "ms": null
+    },
+    {
+      "scenario": "rp_36",
+      "arm": "tube",
+      "seed": 9,
+      "success": false,
+      "cost": null,
+      "ms": null
+    }
+  ]
+}

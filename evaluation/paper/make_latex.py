@@ -36,6 +36,7 @@ TABLE_CAPTIONS = {
     "budget": ("10", "Spending the insurance premium on retries instead of on a prior."),
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
+    "prior + tube": ("19", "Regime map along a difficulty axis: retries versus a prior."),
     "random round (mean)": ("18", "How many rounds to run: round 1 against a random round and the best round."),
     "checks": ("16", "The strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube."),
     "first solution (mean)": ("15", "Reproduction of a published learned method: Neural RRT* versus RRT* on the authors' benchmark."),

@@ -289,6 +289,22 @@ random round = mean over rounds 1..11; best round = chosen on the same test set 
 | extreme narrow | 624 | 324 | 416 | 212 | -48% |
 
 
+## 表 19  难度轴上的 regime map：重试 vs 先验（每级 10 个种子）
+
+来源：`research7d/results7d\retry_vs_prior.json`
+
+同一 query 对三条管线；只改工作空间的障碍数量。
+
+| 障碍数 | 单次 RRT-Connect | 5 次重启 | 先验 + tube |
+|---|---|---|---|
+| 8 | 100% | 100% | 100% |
+| 12 | 100% | 100% | 100% |
+| 18 | 10% | 60% | 10% |
+| 24 | 0% | 0% | 20% |
+| 30 | 0% | 0% | 0% |
+| 36 | 0% | 0% | 0% |
+
+
 ## 表 9  公开基准（MovingAI 迷宫 100x100 裁剪，8 例 × 10 次）
 
 来源：`research/results\movingai_runs.json`

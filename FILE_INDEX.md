@@ -4,18 +4,18 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **442** 个受版本控制的文件。
+共 **450** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 18 | 论文稿、表格与图 |
+| `evaluation/paper` | 19 | 论文稿、表格与图 |
 | `evaluation/research` | 36 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 20 | 2D 评测的逐次运行记录 |
-| `evaluation/research7d` | 51 | ★ 评测研究（7-DOF） |
-| `evaluation/research7d/results7d` | 24 | 7-DOF 逐次运行记录（表与图的唯一真源） |
-| `evaluation/research7d/figures7d` | 8 | 7-DOF 生成的图 |
+| `evaluation/research7d` | 54 | ★ 评测研究（7-DOF） |
+| `evaluation/research7d/results7d` | 27 | 7-DOF 逐次运行记录（表与图的唯一真源） |
+| `evaluation/research7d/figures7d` | 9 | 7-DOF 生成的图 |
 | `evaluation/docs` | 7 | 中文文档 |
 | `original-approach` | 29 | 原论文方法 DG-RRT*（UNet 热力图 + RRT* 引导） |
 | `original-approach/planners` | 3 | 原方法的规划器实现 |
@@ -47,6 +47,7 @@
 | `fig3_pareto.png` | 论文/答辩用图 |
 | `fig4_insurance.png` | 论文/答辩用图 |
 | `fig5_sil_rounds.png` | 论文/答辩用图 |
+| `fig6_regime.png` | 论文/答辩用图 |
 | `hdrs.txt` | 文本记录 |
 | `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
 | `make_latex.py` | Convert evaluation/paper/draft_en.md into an IEEEtran conference LaTeX file. |
@@ -143,6 +144,7 @@
 | `analyze_equal_time.py` | Analyse the equal-time comparison. |
 | `analyze_forward.py` | 前瞻验证的判定（含一个实现错误的如实记录） |
 | `analyze_metrics.py` | 四指标的配对比较 |
+| `analyze_retry_vs_prior.py` | Analyse the retry-versus-prior sweep and draw the regime map. |
 | `analyze_significance.py` | ★ 全部比较的 bootstrap CI 与 Holm 校正（论文 §4.4） |
 | `append_scenarios.py` | 只补生成缺失场景的起终点对，不重写已有结果 |
 | `bitstar.py` | BIT*（k-NN 边集 + 惰性边评估）；实现局限见 README §13.1 |
@@ -171,6 +173,7 @@
 | `run_bitstar.py` | BIT* baseline: equal-wall-clock comparison against the prior+refinement arm. |
 | `run_budget_scaling.py` | 脚本（无模块 docstring） |
 | `run_classical.py` | 最强非学习基线：RRT-Connect 多次重启 + 重短化（论文表 4） |
+| `run_difficulty_sweep.py` | Dose-response: how the prior's value scales with scene difficulty. |
 | `run_equal_time.py` | 预算分配：便宜先验+4k / +12k / 好先验+4k（论文表 6） |
 | `run_forward_validation.py` | ★ 前瞻验证：8 个未参与归纳的新场景（论文表 14） |
 | `run_insurance.py` | 脚本（无模块 docstring） |
@@ -179,6 +182,7 @@
 | `run_oracle_prior.py` | Oracle-prior upper bound in 7-DOF. |
 | `run_premium_vs_retries.py` | ★ 等摊销预算的对照：把保险费花在重试上（论文表 10） |
 | `run_prior_ablation.py` | 先验内容/质量消融（论文表 5、7） |
+| `run_retry_vs_prior.py` | Retries versus a prior, on one difficulty axis. |
 | `run_timing.py` | 单进程墙钟计时（论文表 12） |
 | `scenarios.json` | 配置/结果（35 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
 | `screen_new.py` | Screen a *subset* of scenarios with the cheap classical pipeline. |
@@ -200,6 +204,7 @@
 | `bitstar_baseline.json` | 配置/结果（2 个键：budget_s, runs…） |
 | `budget_scaling.json` | 运行记录（144 条） |
 | `classical_baseline.json` | 运行记录（720 条） |
+| `difficulty_sweep.json` | 配置/结果（3 个键：seeds, levels, rows…） |
 | `equal_time.json` | 运行记录（540 条） |
 | `equal_time_refs.json` | 配置/结果（6 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
 | `forward_validation.json` | 配置/结果（2 个键：priors, runs…） |
@@ -211,6 +216,8 @@
 | `path_metrics.json` | 运行记录（230 条） |
 | `premium_vs_retries.json` | 配置/结果（2 个键：budget, runs…） |
 | `prior_ablation.json` | 运行记录（900 条） |
+| `retry_vs_prior.json` | 配置/结果（3 个键：seeds, levels, rows…） |
+| `retry_vs_prior.md` | 重试 vs 先验：难度轴上的 regime map |
 | `scenario_screen.json` | 配置/结果（27 个键：sparse_a, sparse_b, cluttered_a, cluttered_b…） |
 | `significance.md` | 显著性重算：95% bootstrap CI 与 Holm 校正 |
 | `solvability.json` | 配置/结果（5 个键：cluttered_m, cluttered_p, cluttered_q, cluttered_u…） |
@@ -230,6 +237,7 @@
 | `equal_time.png` | 论文/答辩用图 |
 | `prior_ablation.png` | 消融实验图 |
 | `quality_transfer.png` | 论文/答辩用图 |
+| `retry_vs_prior.png` | 论文/答辩用图 |
 
 ## `evaluation/docs`
 

@@ -425,6 +425,48 @@ that matter -- and every further step moves it somewhere else. The recommendatio
 round, no selection**, the same shape as the advice about priors generally: a cheap, correct nudge
 is worth more than an expensive optimisation of the nudge.
 
+**4.11 Where the prior pays: a density threshold (Table 19, Figure 6).** Every experiment so far
+compares priors at a fixed difficulty. Here the difficulty itself is the variable: same robot, same
+query rule, same seed, and only the number of obstacles in the workspace changes from 8 to 36. All
+three arms face the identical query.
+
+![Figure 6](figures/fig6_regime.png)
+
+**Figure 6 - Success against obstacle count.** One RRT-Connect attempt, five restarts, and the
+prior-plus-tube pipeline. Success is a step function of density, and the prior arm tracks the
+single-attempt arm exactly.
+
+| obstacles | one RRT-Connect | five restarts | prior + tube |
+|---|---|---|---|
+| 8 | 100% | 100% | 100% |
+| 12 | 100% | 100% | 100% |
+| 18 | 10% | 60% | 10% |
+| 24 | 0% | 0% | 20% |
+| 30 | 0% | 0% | 0% |
+| 36 | 0% | 0% | 0% |
+
+Three things follow.
+
+First, **success is a step, not a gradient.** It holds at 100% through 12 obstacles, collapses to
+10-60% at 18, and is zero from 30 on. There is no wide "somewhat hard" band for a prior to exploit,
+which is why §4.1-4.3 keep finding a large gain in iterations and little in anything else: most
+scenes are either trivially solvable or effectively unsolvable.
+
+Second, **at the transition retries dominate the prior**: 60% against 10% at 18 obstacles. The prior
+is built by `acquire`, which escalates its own budget (200, 600, 1 500, 3 000 iterations), so it is
+not for want of computing that it fails; five restarts with *different seeds* succeed where one
+longer run does not. Restart diversity, not budget, is what buys reliability.
+
+Third, and the sharpest point: **the prior arm tracks the single-attempt arm exactly** (10% against
+10% at 18 obstacles). Its prior is a path from that same planner, so a prior cannot exceed its
+source. Only where retries fail too (24 obstacles) does the prior arm hold a nonzero success, and
+there the absolute rate is 20%.
+
+The consequence for practice is that the question is not "is a prior better than no prior" but
+**"does the prior carry information the planner cannot obtain by restarting"**. A prior from the same
+planner carries none; the off-line insurance result of §4.5 requires paying 2-57 s for a longer prior
+run, and even then the equal-budget comparison came out a wash (Table 10).
+
 ## 5 Discussion: Where Priors Pay
 
 The results combine into a single boundary condition. A prior pays when the classical
