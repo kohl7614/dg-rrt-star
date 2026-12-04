@@ -239,6 +239,31 @@ Paired against RRT*: \textbf{first-solution iterations $-$21.5\%} (p = 0.0006), 
 
 This is the paper's thesis in a published method's own code: a learned prior buys \textbf{time to the first solution and the quality of that first solution}, not the quality of the converged path. The $-$21.5\% is also consistent with the $-$13\% to $-$17\% our 2D proxies produced, and far below the $-$58\% to $-$60\% the oracle corridor achieves on the public MovingAI mazes --- as it must be, since the prior here is a trained model rather than near-optimal information.
 
+\subsection{The strongest asymptotically-optimal baseline (Table 16)}
+
+The earlier version of this paper reported BIT* only as a spot check, because our first implementation stalled in 7-DOF. That implementation had four defects, each of which had to be fixed before it could serve as a baseline: samples proposed edges only to each other (an empty queue), the batch was never allowed to end, informed sampling and vertex pruning were missing, and --- most subtly --- \textbf{the goal vertex was almost never proposed as an edge}, because a single isolated vertex is rarely inside a vertex's \emph{k}-nearest neighbourhood, so the graph grew while the incumbent never moved.
+
+One 7-DOF-specific choice is needed on top of the standard algorithm: a BIT* edge is a long chord and our collision check discretises at 0.1 rad, so long edges are both expensive and almost always in collision. Edges are therefore capped at 1.5 rad, the same scale as the RRT* rewire radius, and the comparison is made at equal \textbf{wall clock} rather than equal collision checks (both are reported).
+
+With the same cheap prior the `\texttt{tube}` arm uses, and a 5 s budget, over 6 scenes $\times$ 20 seeds:
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table ?. Results.}
+\label{tab:?}
+\begin{tabular}{lrrrr}
+\toprule
+arm & success & cost & time & checks \\
+\midrule
+BIT* (warm-started) & 100\% & 6.63 & 4.93 s & 27 199 \\
+\textbf{prior + tube} & 100\% & \textbf{5.94} & 5.26 s & $\approx$28 500 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Paired over 100 seeds, warm-started BIT* is \textbf{+11.6\% worse} than the prior-plus-tube arm, and it loses in every one of the six scenes. BIT* remains the better \emph{optimiser} when given enough time: on a sparse scene its cost falls monotonically from 5.60 (200 batches, 24 k checks, 4.2 s) to 4.29 (1 500 batches, 97 k checks, 68.8 s), the last of which beats tube's 4.54. The honest statement is therefore \textbf{"BIT* needs roughly 3.5$\times$ the checks and 15$\times$ the time to overtake corridor refinement in 7-DOF"}, not "BIT* is weak" --- its convergence rate in seven dimensions is simply slower than the topological information a prior supplies.
+
 \section{Discussion: Where Priors Pay}
 
 The results combine into a single boundary condition. A prior pays when the classical pipeline \textbf{cannot retry its way to a solution}:
@@ -251,7 +276,7 @@ Reliability and path quality are decoupled throughout: 2D shows $-$30\% first-so
 
 \section{Limitations}
 
-1. \textbf{Scenes.} The 2D setting is validated on public MovingAI mazes (\S4.0), but the 7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt. 2. \textbf{Prior proxy and one reproduction.} Most experiments inject priors rather than run a published method; \S4.10 closes that gap for Neural RRT* [7] using the authors' own code, but the reproduction is at reduced scale (240 training scenes, 30 test scenes, one training run) and its U-Net is weaker than theirs (validation path-IoU 0.19). SIL-RRT* [9] has no public implementation. We therefore do not claim that any specific published method fails --- only that the \emph{measured} benefit of a learned prior, in the one method we could run, has the same shape as our proxies. 3. \textbf{BIT* is a spot check.} Our BIT* implementation matches the prior pipeline on a sparse scene (4.58 vs 4.54 rad) but fails on cluttered scenes and produced a 249 s outlier, so it is not used as a formal baseline. 4. \textbf{Cost is averaged over successes}, mitigated by paired tests but not eliminated; \S4.7 shows that pairing on common successes can reverse a pooled-mean comparison. 5. \textbf{Metric coverage.} Four metrics are tested (length, smoothness, duration, clearance), all of which are geometric. Execution-level costs --- tracking error, torque limits, dynamic feasibility --- are not measured because no controller is present. 6. \textbf{7-DOF self-collision} uses the URDF mesh check; the 2D layer has no self-collision analogue, so the two levels are not directly comparable in that respect.
+1. \textbf{Scenes.} The 2D setting is validated on public MovingAI mazes (\S4.0), but the 7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt. 2. \textbf{Prior proxy and one reproduction.} Most experiments inject priors rather than run a published method; \S4.10 closes that gap for Neural RRT* [7] using the authors' own code, but the reproduction is at reduced scale (240 training scenes, 30 test scenes, one training run) and its U-Net is weaker than theirs (validation path-IoU 0.19). SIL-RRT* [9] has no public implementation. We therefore do not claim that any specific published method fails --- only that the \emph{measured} benefit of a learned prior, in the one method we could run, has the same shape as our proxies. 3. \textbf{BIT* is our own implementation.} \S4.11 reports it as a formal baseline after four fixes, but it is not OMPL's BIT*: edges come from a \emph{k}-nearest set capped at 1.5 rad rather than the theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap makes the graph behave more like RRT* than RRT; a reference implementation could converge faster, which is why the claim is stated as a budget ratio rather than as a property of BIT* itself. 4. \textbf{Cost is averaged over successes}, mitigated by paired tests but not eliminated; \S4.7 shows that pairing on common successes can reverse a pooled-mean comparison. 5. \textbf{Metric coverage.} Four metrics are tested (length, smoothness, duration, clearance), all of which are geometric. Execution-level costs --- tracking error, torque limits, dynamic feasibility --- are not measured because no controller is present. 6. \textbf{7-DOF self-collision} uses the URDF mesh check; the 2D layer has no self-collision analogue, so the two levels are not directly comparable in that respect.
 
 \section{Conclusion}
 

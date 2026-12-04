@@ -347,6 +347,34 @@ The −21.5% is also consistent with the −13% to −17% our 2D proxies produce
 −58% to −60% the oracle corridor achieves on the public MovingAI mazes — as it must be, since the
 prior here is a trained model rather than near-optimal information.
 
+**4.11 The strongest asymptotically-optimal baseline (Table 16).** The earlier version of this paper
+reported BIT\* only as a spot check, because our first implementation stalled in 7-DOF. That
+implementation had four defects, each of which had to be fixed before it could serve as a baseline:
+samples proposed edges only to each other (an empty queue), the batch was never allowed to end,
+informed sampling and vertex pruning were missing, and — most subtly — **the goal vertex was almost
+never proposed as an edge**, because a single isolated vertex is rarely inside a vertex's *k*-nearest
+neighbourhood, so the graph grew while the incumbent never moved.
+
+One 7-DOF-specific choice is needed on top of the standard algorithm: a BIT\* edge is a long chord
+and our collision check discretises at 0.1 rad, so long edges are both expensive and almost always
+in collision. Edges are therefore capped at 1.5 rad, the same scale as the RRT\* rewire radius, and
+the comparison is made at equal **wall clock** rather than equal collision checks (both are reported).
+
+With the same cheap prior the ``tube`` arm uses, and a 5 s budget, over 6 scenes × 20 seeds:
+
+| arm | success | cost | time | checks |
+|---|---|---|---|---|
+| BIT\* (warm-started) | 100% | 6.63 | 4.93 s | 27 199 |
+| **prior + tube** | 100% | **5.94** | 5.26 s | ≈28 500 |
+
+Paired over 100 seeds, warm-started BIT\* is **+11.6% worse** than the prior-plus-tube arm, and it
+loses in every one of the six scenes. BIT\* remains the better *optimiser* when given enough time:
+on a sparse scene its cost falls monotonically from 5.60 (200 batches, 24 k checks, 4.2 s) to 4.29
+(1 500 batches, 97 k checks, 68.8 s), the last of which beats tube's 4.54. The honest statement is
+therefore **"BIT\* needs roughly 3.5× the checks and 15× the time to overtake corridor refinement in
+7-DOF"**, not "BIT\* is weak" — its convergence rate in seven dimensions is simply slower than the
+topological information a prior supplies.
+
 ## 5 Discussion: Where Priors Pay
 
 The results combine into a single boundary condition. A prior pays when the classical
@@ -385,9 +413,12 @@ argument for evaluation work of this kind.
    implementation. We therefore do not claim that any specific published method fails — only that
    the *measured* benefit of a learned prior, in the one method we could run, has the same shape as
    our proxies.
-3. **BIT\* is a spot check.** Our BIT\* implementation matches the prior pipeline on a
-   sparse scene (4.58 vs 4.54 rad) but fails on cluttered scenes and produced a 249 s
-   outlier, so it is not used as a formal baseline.
+3. **BIT\* is our own implementation.** §4.11 reports it as a formal baseline after four fixes,
+   but it is not OMPL's BIT\*: edges come from a *k*-nearest set capped at 1.5 rad rather than the
+   theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap
+   makes the graph behave more like RRT\* than RRT; a reference implementation could converge
+   faster, which is why the claim is stated as a budget ratio rather than as a property of BIT\*
+   itself.
 4. **Cost is averaged over successes**, mitigated by paired tests but not eliminated; §4.7 shows
    that pairing on common successes can reverse a pooled-mean comparison.
 5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all of
