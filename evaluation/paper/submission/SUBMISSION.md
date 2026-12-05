@@ -141,22 +141,23 @@ caption、浮动体是否被推离正文、是否落在参考文献之后、页�
 **今天没有任何 workshop 可以投**：ICRA 2027 的 workshop 名单 2027-01-31 才公布，
 论文截止通常在其后 2–4 周；RSS 2027 的 workshop 提案 2026-12-20 才截止。
 
-### 立刻：TechRxiv 预印本
+### 立刻：预印本（注意 TechRxiv 目前暂停收稿）
 
-| 项 | 实测信息 |
-|---|---|
-| 地址 | https://www.techrxiv.org/ |
-| 费用 | 免费 |
-| 需要背书吗 | **不需要**（这一点与 arXiv 不同） |
-| 审核 | 行政筛查，非同行评审 |
-| 上架时间 | 约 **4 个工作日** |
-| 标识 | 分配 DOI |
+**TechRxiv 的公告（2026-12-05 观察到）**：平台正在迁移，
+"Submissions are temporarily closed during this process"，已有 DOI 继续解析。
+这意味着**暂时发不了**——注册与否不重要，因为提交入口关闭。不要等它。
 
-**上传哪一份**：用 **`submission/draft_en.pdf`（13 页完整版）**，
-不是 4 页 workshop 版——预印本应该给出完整证据。workshop 版留给 workshop。
+替代平台（均已核对，均免费、给 DOI、无需背书）：
 
-**arXiv 暂时不要指望**：2026-01-21 起，新作者必须有**同行个人背书**
-（机构邮箱不再单独构成资格）。除非你能找到一位已在 cs.RO 发过文的老师背书。
+| 平台 | 地址 | 上架速度 | 备注 |
+|---|---|---|---|
+| **Preprints.org** | https://www.preprints.org/ | **中位 24.6 小时**（<1 个工作日）| 多学科；被 Web of Science Preprint Citation Index 收录；**首选** |
+| **engrXiv** | https://engrxiv.org/ | 几天 | 工程专属，托管在 OSF 上，提交即分配 DOI；主题最贴合 |
+| **Research Square** | https://www.researchsquare.com/ | 数天 | Springer Nature 关联，筛选偏伦理/利益冲突 |
+| arXiv | https://arxiv.org/ | — | **暂时不可用**：2026-01-21 起新作者需同行个人背书 |
+
+**建议顺序**：先发 **Preprints.org**（最快拿到 DOI，可写进 CV），
+同时写一封邮件请一位有 arXiv 记录的老师背书——拿到背书后再挂 arXiv 获取更高可见度。
 
 ### 步骤
 
