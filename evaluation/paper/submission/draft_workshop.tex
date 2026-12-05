@@ -1,0 +1,181 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup[table]{labelformat=empty}
+\usepackage{array}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{What Does a Learned Prior Actually Buy? \\[6pt] \large An Empirical Decomposition of Learning-Guided Sampling-Based Planning}
+\author{\IEEEauthorblockN{Yuxiang Yang}\\
+\IEEEauthorblockA{{Guangdong University of Finance and Economics}\\ {xiaoda614@qq.com}\\ {\url{https://github.com/kohl7614}}}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A learning-guided planner inserts a prior -- a heatmap, a demonstration, a path from another planner -- into an RRT*-style planner and reports large speed-ups. Such a pipeline contains three components that can each produce a speed-up alone: the prior, the refinement that follows it, and the extra compute behind every restart. We inject priors exogenously into an unmodified RRT* and hold the other two fixed, which separates them. The result is that \textbf{the gain usually credited to the prior belongs to the refinement}: giving the strong classical baseline's own path the same refinement reaches 5.67 rad against the prior pipeline's 6.01 (p < 0.0001), with no prior at all. What remains attributable to the prior is time to the first solution, not cost and not reliability over a five-restart RRT-Connect. The prior earns its place only when it carries information the planner cannot obtain by restarting itself: a prior built by the planner recovers nothing, a prior trained on other scenes recovers 22 percentage points on mid-difficulty queries (BH-adjusted p = 0.035).
+\end{abstract}
+\begin{IEEEkeywords}
+sampling-based planning; RRT*; learning-guided sampling; empirical
+\end{IEEEkeywords}
+
+evaluation; reproducibility
+
+\section{Introduction}
+
+RRT* and its variants dominate continuous-space path planning, but uniform sampling is inefficient in narrow corridors. Informed RRT* restricts sampling to an admissible ellipsoid once a solution exists [4], and a recent line of work learns the sampling distribution instead: neural networks predict a path heatmap from the obstacle map [6, 7, 8, 9, 10]. These papers report consistent speed-ups -- fewer iterations to the first solution, and sometimes a modestly shorter path.
+
+A pipeline that reports such a speed-up contains at least three components, each of which can produce it alone. The \textbf{prior} changes where samples land. The \textbf{refinement} that almost always follows -- a tube around the prior, a shrinking ellipsoid, thousands of iterations of RRT* -- improves any feasible path it is given. And the \textbf{restarts}, or simply the larger budget, buy iterations that a single run never had. Most reports vary all three at once, so the number in the abstract cannot be assigned to any of them.
+
+This paper separates them. We treat the prior as an \emph{exogenous, injectable input} into an otherwise unmodified RRT*, which lets us build priors no model can produce -- a Gaussian corridor around the optimal path, a path from a different query, a random field -- and measure what each is worth once refinement and budget are fixed. The same framework runs at two levels: 2D grids with public MovingAI mazes, and a 7-DOF KUKA iiwa in PyBullet with self-collision enabled.
+
+The claim is not that priors do nothing. It is narrower and, we think, more useful: \textbf{the component that earns the reported gain is usually the refinement, and a prior earns its place only when it carries information the planner cannot obtain by restarting itself.}
+
+\section{Related Work}
+
+RRT* adds asymptotic optimality through parent selection and rewiring [2]; RRT-Connect trades optimality for very fast first solutions via bidirectional greedy growth [3]. Informed RRT* focuses sampling on the ellipsoid that can still improve the incumbent [4]. BIT* organises sampling-based planning as heuristic search over an implicit random geometric graph [5].
+
+Learning-guided variants replace the sampling distribution with a learned one: a conditional VAE over demonstrations [6], a U-Net heatmap [7], point-cloud conditioning [8], self-imitation [9], and attention over the spatial prior [10]. Related reuse frameworks -- Lightning, experience graphs [13, 14], BIT*-style informants [12] -- also exploit prior solutions, and are the closest work; we do not compare against them empirically, which we flag as a limitation.
+
+\section{Method}
+
+\textbf{Injected priors.} We reuse the repository's unmodified \texttt{RRTStarBase} and re-implement only the guided sampling layer, faithful to the reference implementation: a cache of 200 points drawn in probability order, collision rejection, and an optional Informed-ellipse filter after the first solution. A "prior" in this paper is therefore an arbitrary heatmap, not a model.
+
+\textbf{Two levels.} In 2D we use 100x100 grids, three map families, and eight 100x100 crops of the public MovingAI \texttt{maze512-8-*} set [11], pre-screened for solvability. In 7-DOF we use a KUKA iiwa in PyBullet with \texttt{URDF\_USE\_SELF\_COLLISION}, obstacles inflated by 0.03 m, collision checks at 0.10 rad resolution, and six scenes (sparse, cluttered, wall).
+
+\textbf{Arms.} A cheap prior from RRT-Connect; the same prior consumed as a sampling distribution or as an initial solution; the strong classical baseline (five RRT-Connect restarts plus shortcutting); and refinement, which is RRT* seeded with a path and confined to a shrinking tube around it.
+
+\textbf{Statistics.} Paired seeds on (scenario, seed); Wilcoxon signed-rank; exact McNemar for success; paired percentile bootstrap (10 000 resamples) for intervals; Benjamini-Hochberg within each test family and Holm for the primary family, over every test in the paper (22 tests); TOST against a 5\% smallest-effect-of-interest where the claim is "no difference". All tables and figures are regenerated from per-run records by script.
+
+\section{Results}
+
+\subsection{Setting and the ceiling (Tables 9, 1)}
+
+On eight public MovingAI mazes (400 runs), first-solution iterations fall by 58.4\% (oracle) and 60.4\% (geodesic corridor), p < 0.001, while final cost changes by +0.4\% and +0.1\%. A random prior changes iterations by +1.7\% (p = 0.87), so the gain comes from the prior's information rather than from the sampling mechanism. With an oracle prior -- a Gaussian corridor around the A*-optimal path, not the optimal path itself, so the bound is conservative -- on 2D maps iterations fall by at most 30\% while final cost falls 3\%. \textbf{The ceiling on 2D is large in iterations and small in cost.}
+
+\subsection{The cost gain belongs to the refinement, not to the prior (Tables 2, 4, 6, 12, 21)}
+
+Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured single-process these take 0.39 s and 2.74 s -- 7x the time for 3.3\% of cost -- and that 3.3\% does not survive family-wise correction (adjusted p = 0.25).
+
+The decisive control is to give the strong baseline's \textbf{own path} the same refinement. Taking the best of its five restarts and running exactly the tube refinement used above yields
+
+\subsection{rad}
+
+, a further 5.7\% better than the prior pipeline (paired n = 150, 95\% CI [-0.49, -0.20], p < 0.0001). Refining the classical path beats refining a prior by a margin larger than the prior's entire advantage over the unrefined baseline.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Table 21. The decisive control: the strong baseline's own path gets the same refinement.}
+\label{tab:21}
+\begin{tabular}{lrr}
+\toprule
+arm & cost (rad) & refinement (s) \\
+\midrule
+classical\_heavy (5 restarts + shortcut) & 6.21 & -- \\
+prior + tube refinement & 6.01 & -- \\
+\textbf{refined classical path} & \textbf{5.67} & 4.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The few percent this section has been attributing to the prior is attributable to the \textbf{refinement}, and the strong baseline can claim it too. A prior only decides which path the refinement starts from; starting from a worse path ends worse.
+
+\subsection{Reliability, and which baseline it is measured against (Table 3)}
+
+With self-collision enabled only 30-57\% of random configurations are valid. Against \textbf{RRT*} the prior raises success from 12\% to 53\% (cluttered), 22\% to 100\% (wall) and 77\% to 100\% (sparse). That comparator matters: a five-restart RRT-Connect already succeeds on all six scenes, so \textbf{against the strongest classical pipeline the reliability gain is zero}. RRT* fails here not because the prior is informative but because RRT* spends its budget growing one tree and cannot retry.
+
+\subsection{Where the prior's information comes from (Tables 19, 20, Figures 6, 7)}
+
+If the decomposition above is right, what a prior is worth should depend on whether it carries anything the planner cannot generate itself. We test both directions.
+
+\emph{Same-source.} Sampling 30 random queries at each of two densities, with a prior acquired by the same planner but with an independent seed, the prior pipeline is 90\% against 90\% at 18 obstacles and 40\% against 37\% at 24; on the queries where five restarts fail it recovers one query in nineteen. With 30 queries per density that is not distinguishable from zero. A different seed gives a different path, not a better-informed one.
+
+\emph{Cross-scene.} In 2D we have a prior trained on 40 other maps, used as the sampling distribution of a guided RRT*. Both arms get five restarts, the same per-run budget and the identical query; only the sampling distribution differs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{{figures/fig7_prior_restart.pdf}}
+\caption{\textbf{Learned prior against restarting, at equal budget.} (a) Success for uniform and learned sampling on three map families at three budgets. (b) The difference: positive wherever the uniform planner is mid-difficulty, negative where it is already easy.}
+\label{fig:fig7}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Table 20. Learned prior versus restarting on identical queries.}
+\label{tab:20}
+\begin{tabular}{lrrrrrrr}
+\toprule
+budget & map & uniform & learned & delta & discordant & p & p (BH) \\
+\midrule
+300 & maze & 50\% & 68\% & +18 pp & 7/0 & 0.016 & 0.070 \\
+500 & maze & 62\% & 85\% & +22 pp & 9/0 & 0.004 & \textbf{0.035} \\
+500 & narrow passage & 100\% & 98\% & -3 pp & 0/1 & 1.000 & 1.000 \\
+500 & extreme narrow & 60\% & 62\% & +3 pp & 4/3 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+On the mid-difficulty map the learned prior converts failures into successes: 62\% to 85\%, all nine discordant pairs favouring the prior, and it is the only success-metric result here that survives family-wise correction. Where the uniform planner is already easy the prior is neutral or slightly harmful; where the problem is nearly impossible it does nothing.
+
+\section{Discussion: Information, Not Priors}
+
+A learning-guided pipeline is prior + refinement + budget, and on our evidence the refinement carries the cost gain. Refining the strong baseline's own path gives 5.67 rad against the prior pipeline's 6.01; the prior's contribution to final cost is indistinguishable from noise once refinement is held fixed; and spending the same compute on restarts instead of on a prior is a wash. The one thing the prior reliably changes is how fast a solution appears.
+
+What it is worth beyond that depends on where its information comes from. A prior produced by the planner cannot exceed that planner; a prior trained on other scenes recovers 22 percentage points on the map where restarts struggle. The dependency is mechanistic: the prior has to contain something the planner cannot generate by sampling harder.
+
+This reframes the design question. "Which prior is better" is the wrong question if the priors under comparison come from the same planner; the question is \textbf{which information source the pipeline is allowed to use} -- demonstrations, other scenes, a simulator, an offline planner with a much larger budget. It also explains why route identity dominates prior accuracy in our full ablation: what matters is which route the prior proposes, not how precisely it traces it.
+
+Two methodological consequences. Seeding a feasible path guarantees success at iteration zero, so a 100\% success rate from a seeded prior is a mechanism rather than a finding. And "no difference" needs an equivalence test rather than a non-significant one: of four cost metrics, only duration can be shown equivalent at a 5\% margin.
+
+\section{Limitations}
+
+The 7-DOF scenes are hand-built; OMPL's Python bindings are unavailable on our Windows/CPython build and public 7-DOF benchmarks require ROS/MoveIt, so six scenes with fixed start-goal pairs support statements about these scenes. Most experiments inject priors rather than run a published method; the exceptions are a reduced-scale reproduction of Neural RRT* (authors' code) and a reimplementation of SIL-RRT*, neither of which we claim is faithful. BIT* is our own implementation, with edges capped at 1.5 rad rather than the theoretical radius. Cost is averaged over successes, and four geometric metrics cannot see execution-level costs.
+
+\section{Conclusion}
+
+The component that earns a learning-guided planner's reported cost gain is the refinement, not the prior: the strong classical baseline, given the same refinement, reaches 5.67 rad against the prior pipeline's 6.01. What the prior contributes on its own is time to the first solution, and -- only when it carries information from outside the query -- some of the successes that restarting cannot recover. Report the ablation that separates prior, refinement and budget, and state where the prior's information comes from.
+
+
+\twocolumn
+\begin{thebibliography}{99}
+\bibitem{ref1} S. M. LaValle, "Rapidly-exploring random trees: A new tool for path planning," TR 98-11, Iowa State University, 1998.
+
+\bibitem{ref2} S. Karaman and E. Frazzoli, "Sampling-based algorithms for optimal motion planning," \emph{Int. J. Robotics Research}, 30(7):846-894, 2011.
+
+\bibitem{ref3} J. J. Kuffner and S. M. LaValle, "RRT-Connect: An efficient approach to single-query path planning," in \emph{Proc. IEEE ICRA}, 2000, pp. 995-1001.
+
+\bibitem{ref4} J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, "Informed RRT\emph{: Optimal sampling-based path planning focused via direct sampling of an admissible ellipsoidal heuristic," in }Proc. IEEE/RSJ IROS*, 2014, pp. 2997-3004.
+
+\bibitem{ref5} J. D. Gammell, S. S. Srinivasa, and T. D. Barfoot, "Batch Informed Trees (BIT\emph{): Sampling-based optimal planning via the heuristically guided search of implicit random geometric graphs," in }Proc. IEEE ICRA*, 2015, pp. 3067-3074.
+
+\bibitem{ref6} B. Ichter, J. Harrison, and M. Pavone, "Learning sampling distributions for robot motion planning," in \emph{Proc. IEEE ICRA}, 2018, pp. 7087-7094.
+
+\bibitem{ref7} J. Wang, W. Chi, C. Li, C. Wang, and M. Q.-H. Meng, "Neural RRT\emph{: Learning-based optimal path planning," }IEEE Trans. Automation Science and Engineering*, 17(4):1748-1758, 2020.
+
+\bibitem{ref8} Z. Huang et al., "Neural Informed RRT\emph{: Learning-based path planning with point cloud state representations under admissible ellipsoidal constraints," in }Proc. IEEE ICRA*, 2024, pp. 8742-8748.
+
+\bibitem{ref9} X. Dang and S. Edelkamp, "SIL-RRT*: Learning sampling distribution through self imitation learning," arXiv:2411.17293, 2024.
+
+\bibitem{ref10} A. Loulou and M. Ünel, "Hybrid attention-guided RRT\emph{: Learning spatial sampling priors for accelerated path planning," }Robotics and Autonomous Systems*, 198:105338, 2026.
+
+\bibitem{ref11} N. R. Sturtevant, "Benchmarks for grid-based pathfinding," \emph{IEEE Trans. Computational Intelligence and AI in Games}, 4(2):144-148, 2012.
+
+\bibitem{ref12} M. P. Strub and J. D. Gammell, "Adaptively Informed Trees (AIT\emph{): Fast asymptotically optimal path planning through adaptive heuristics," in }Proc. IEEE ICRA*, 2020, pp. 3191-3198.
+
+\bibitem{ref13} D. Berenson, P. Abbeel, and K. Goldberg, "A robot path planning framework that learns from experience," in \emph{Proc. IEEE ICRA}, 2012, pp. 3671-3678.
+
+\bibitem{ref14} D. Coleman, I. A. Şucan, M. Moll, K. Okada, and N. Correll, "Experience-based planning with sparse roadmap spanners," in \emph{Proc. IEEE ICRA}, 2015, pp. 900-905.
+
+\bibitem{ref15} C. M. Dellin and S. S. Srinivasa, "A unifying formalism for shortest path problems with expensive edge evaluations via lazy best-first search over paths with edge selectors," in \emph{Proc. ICAPS}, 2016; arXiv:1603.03490.
+
+\end{thebibliography}
+
+\end{document}

@@ -25,9 +25,9 @@ import re
 import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "draft_en.md")
+SRC = os.environ.get("DGRRT_SRC", os.path.join(HERE, "draft_en.md"))
 OUTDIR = os.path.join(HERE, "submission")
-OUT = os.path.join(OUTDIR, "draft_en.tex")
+OUT = os.environ.get("DGRRT_OUT", os.path.join(OUTDIR, "draft_en.tex"))
 FIGSRC = os.path.join(HERE, "figures")
 FIGDST = os.path.join(OUTDIR, "figures")
 
@@ -358,7 +358,10 @@ def main():
     flush()
 
     # ---- Appendix C: every table the main text does not inline -----------
-    inline_nums = {int(v[0]) for v in TABLE_CAPTIONS.values()} | {16, 18}
+    if os.environ.get("DGRRT_APPENDIX", "1") == "0":
+        inline_nums = set(range(1, 100))
+    else:
+        inline_nums = {int(v[0]) for v in TABLE_CAPTIONS.values()} | {16, 18}
     ten = os.path.join(HERE, "tables_en.md")
     if os.path.exists(ten):
         blocks = parse_tables_en(open(ten, encoding="utf-8").read())
