@@ -63,6 +63,8 @@ On eight public MovingAI mazes (400 runs), first-solution iterations fall by 58.
 
 Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured single-process these take 0.39 s and 2.74 s -- 7x the time for 3.3\% of cost -- and that 3.3\% does not survive family-wise correction (adjusted p = 0.25).
 
+A scene-clustered bootstrap -- six scenes are what varies, not 180 seeds -- widens that interval to [-0.41, +0.01] rad, so the prior's advantage over the classical baseline no longer excludes zero (four of five scenes agree, sign test p = 0.375). The 3.3\% was a pooled-sample artefact.
+
 The decisive control is to give the strong baseline's \textbf{own path} the same refinement. Taking the best of its five restarts and running exactly the tube refinement used above yields
 
 \subsection{rad}
@@ -137,7 +139,7 @@ Two methodological consequences. Seeding a feasible path guarantees success at i
 
 \section{Limitations}
 
-The 7-DOF scenes are hand-built; OMPL's Python bindings are unavailable on our Windows/CPython build and public 7-DOF benchmarks require ROS/MoveIt, so six scenes with fixed start-goal pairs support statements about these scenes. Most experiments inject priors rather than run a published method; the exceptions are a reduced-scale reproduction of Neural RRT* (authors' code) and a reimplementation of SIL-RRT*, neither of which we claim is faithful. BIT* is our own implementation, with edges capped at 1.5 rad rather than the theoretical radius. Cost is averaged over successes, and four geometric metrics cannot see execution-level costs.
+The 7-DOF scenes are hand-built: public 7-DOF benchmarks need ROS/MoveIt2, \texttt{pip download ompl} finds no distribution here, and neither conda nor ros2 is installed. Six scenes support statements about these scenes; we infer on the scene as the unit (\S4.2). Most experiments inject priors rather than run a published method; the exceptions are a reduced-scale reproduction of Neural RRT* (authors' code) and a reimplementation of SIL-RRT*, neither of which we claim is faithful. BIT* is our own implementation, with edges capped at 1.5 rad rather than the theoretical radius. Cost is averaged over successes, and four geometric metrics cannot see execution-level costs.
 
 \section{Conclusion}
 

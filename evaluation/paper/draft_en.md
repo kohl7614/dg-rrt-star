@@ -202,6 +202,12 @@ iterations buys -4% cost for 5.6x the wall clock, while the good-versus-poor pri
 only 24%; and a "good prior" built with a long RRT\* run is not competitive, its prior (6.5-7.5)
 being worse than what cheap-prior plus 4 k refinement already reaches (6.13).
 
+Before trusting any of these differences, the unit of analysis has to be right: the six 7-DOF
+scenes are what varies, not the 180 (scene, seed) pairs. A scene-clustered bootstrap -- resample
+scenes, then pool within the resample -- widens the interval on the prior's advantage over the
+classical baseline to [-0.41, +0.01] rad, i.e. **it no longer excludes zero**, and four of five
+scenes go the same way (sign test p = 0.375). The 3.3% was a pooled-sample artefact (Table 23).
+
 The decisive control is to give the strong baseline's **own path** the same refinement. Taking the
 best of its five restarts and running exactly the tube refinement used above yields **5.67 rad**
 against the prior pipeline's 6.01 -- a further 5.7% (paired n = 150, 95% CI [-0.49, -0.20], p <
@@ -456,6 +462,13 @@ We tried the three obvious fixes, and all three fail:
   spread (547 -> 342 on the extreme map, 217 -> 122 on the narrow one) but does **not** make the
   curve monotone, so it treats the symptom rather than the cause.
 
+That recommendation is itself tested, because an earlier draft picked the best round on the very
+queries it reported. Running only stage 0 and stage 1 -- with a model trained on six paths and no
+peeking -- against **two independent query sets**, round 1 is faster in all six comparisons
+(-15% to -57% on iterations to first solution), and significantly so in two of them; on the fresh
+query set the gain on the maze is larger than on the original one (-57%, p = 0.006, Table 24). The
+direction is consistent, the individual tests are underpowered, and we report both.
+
 What does work is doing *nothing*: run one round and stop. Round 1 is in the top three on every map,
 captures 73-100% of the gain the best round achieves, and is within 0-12% of it, whereas a randomly
 chosen round is 25-30% worse. The mechanism is a feedback loop with no fixed point: each round's
@@ -588,10 +601,11 @@ metrics we score, only duration can be shown equivalent at a 5% margin (§4.6).
 ## 6 Limitations
 
 1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.1), but the 7-DOF scenes
-   are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and the public
-   7-DOF benchmarks require ROS/MoveIt. Six scenes with fixed start/goal pairs support statements
-   about *these* scenes; the per-scene effects are reported alongside the pooled ones, but a
-   scenario-level bootstrap would be the right inference and we have not run it.
+   are hand-built. Public 7-DOF benchmarks need ROS/MoveIt2, and this environment cannot supply
+   them: `pip download ompl` reports no matching distribution and neither `conda` nor `ros2` is
+   installed. Six scenes with fixed start/goal pairs support statements about *these* scenes; we
+   mitigate by reporting per-scene effects and by inferring on the scene as the unit (§4.2,
+   Table 23), which widens the intervals as it should.
 2. **Prior proxy plus two learned methods.** Most experiments inject priors rather than run a
    published method. §4.8 closes that gap for Neural RRT\* [7] using the authors' own code, at
    reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19), and

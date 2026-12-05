@@ -360,6 +360,35 @@ Every row is recomputed from the per-run records; Benjamini-Hochberg within each
 | 2d_success | learned vs uniform success, narrow_passage, 500 iters | 40 | -2.5% | 1.0000 | 1.0000 | -- |
 
 
+## Table 23. Scene-clustered inference: the scene as the sampling unit for the 7-DOF cost comparisons
+
+source: `paper/stats_scene_clustered.json`
+
+The pooled CI treats 180 (scene, seed) pairs as independent; the clustered CI resamples scenes.
+
+| comparison | scene | mean diff | pooled 95% CI | clustered 95% CI | same-direction scenes | sign test p |
+| --- | --- | --- | --- | --- | --- | --- |
+| prior+tube vs classical_heavy | 5 | -0.20 | [-0.37, -0.04] | [-0.41, +0.01] | 4/5 | 0.375 |
+| refined classical vs prior+tube | 5 | -0.34 | [-0.48, -0.20] | [-0.59, -0.12] | 5/5 | 0.062 |
+| refined classical vs classical_heavy | 6 | -0.56 | [-0.70, -0.43] | [-2.26, -0.27] | 6/6 | 0.031 |
+
+
+## Table 24. Validating the one-round rule: paired comparison on two independent query sets
+
+source: `research/results\sil_one_round.json`
+
+original and fresh are two different query sets; 20 seeds each, paired on seeds where both succeed.
+
+| query set | map | paired | uniform | round 1 | change | p |
+| --- | --- | --- | --- | --- | --- | --- |
+| original | narrow passage | 19 | 414 | 255 | -38% | 0.112 |
+| original | maze | 20 | 168 | 142 | -15% | 0.546 |
+| original | extreme narrow | 20 | 624 | 369 | -41% | 0.000 |
+| fresh | narrow passage | 20 | 439 | 244 | -44% | 0.114 |
+| fresh | maze | 20 | 253 | 108 | -57% | 0.006 |
+| fresh | extreme narrow | 20 | 594 | 424 | -29% | 0.076 |
+
+
 ## Table 9. Public benchmark (MovingAI maze crops, 8 cases x 10 runs)
 
 source: `research/results\movingai_runs.json`

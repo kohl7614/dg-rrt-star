@@ -1,0 +1,1929 @@
+{
+  "rows": [
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 4,
+      "qset": 999,
+      "success": false,
+      "first": null
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 6,
+      "qset": 999,
+      "success": true,
+      "first": 1104
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 1,
+      "qset": 999,
+      "success": true,
+      "first": 658
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 7,
+      "qset": 999,
+      "success": true,
+      "first": 574
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 3,
+      "qset": 999,
+      "success": true,
+      "first": 379
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 0,
+      "qset": 999,
+      "success": true,
+      "first": 129
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 2,
+      "qset": 999,
+      "success": true,
+      "first": 20
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 5,
+      "qset": 999,
+      "success": true,
+      "first": 92
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 11,
+      "qset": 999,
+      "success": true,
+      "first": 828
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 8,
+      "qset": 999,
+      "success": true,
+      "first": 253
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 9,
+      "qset": 999,
+      "success": true,
+      "first": 1003
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 15,
+      "qset": 999,
+      "success": true,
+      "first": 583
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 10,
+      "qset": 999,
+      "success": true,
+      "first": 71
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 12,
+      "qset": 999,
+      "success": true,
+      "first": 111
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 16,
+      "qset": 999,
+      "success": true,
+      "first": 459
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 13,
+      "qset": 999,
+      "success": true,
+      "first": 163
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 14,
+      "qset": 999,
+      "success": true,
+      "first": 334
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 17,
+      "qset": 999,
+      "success": true,
+      "first": 645
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 18,
+      "qset": 999,
+      "success": true,
+      "first": 186
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 0,
+      "qset": 999,
+      "success": true,
+      "first": 31
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 2,
+      "qset": 999,
+      "success": true,
+      "first": 30
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 1,
+      "qset": 999,
+      "success": true,
+      "first": 136
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 3,
+      "qset": 999,
+      "success": true,
+      "first": 525
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 5,
+      "qset": 999,
+      "success": true,
+      "first": 153
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 4,
+      "qset": 999,
+      "success": true,
+      "first": 39
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 19,
+      "qset": 999,
+      "success": true,
+      "first": 280
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 7,
+      "qset": 999,
+      "success": true,
+      "first": 1088
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 6,
+      "qset": 999,
+      "success": true,
+      "first": 55
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 9,
+      "qset": 999,
+      "success": true,
+      "first": 731
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 8,
+      "qset": 999,
+      "success": true,
+      "first": 205
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 11,
+      "qset": 999,
+      "success": true,
+      "first": 134
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 12,
+      "qset": 999,
+      "success": true,
+      "first": 111
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 10,
+      "qset": 999,
+      "success": true,
+      "first": 225
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 13,
+      "qset": 999,
+      "success": true,
+      "first": 124
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 14,
+      "qset": 999,
+      "success": true,
+      "first": 132
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 15,
+      "qset": 999,
+      "success": true,
+      "first": 83
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 16,
+      "qset": 999,
+      "success": true,
+      "first": 423
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 17,
+      "qset": 999,
+      "success": true,
+      "first": 38
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 19,
+      "qset": 999,
+      "success": true,
+      "first": 566
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 18,
+      "qset": 999,
+      "success": true,
+      "first": 58
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 1,
+      "qset": 999,
+      "success": true,
+      "first": 282
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 0,
+      "qset": 999,
+      "success": true,
+      "first": 36
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 3,
+      "qset": 999,
+      "success": true,
+      "first": 22
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 2,
+      "qset": 999,
+      "success": true,
+      "first": 21
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 4,
+      "qset": 999,
+      "success": true,
+      "first": 29
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 6,
+      "qset": 999,
+      "success": true,
+      "first": 40
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 7,
+      "qset": 999,
+      "success": true,
+      "first": 27
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 5,
+      "qset": 999,
+      "success": true,
+      "first": 23
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 8,
+      "qset": 999,
+      "success": true,
+      "first": 25
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 9,
+      "qset": 999,
+      "success": true,
+      "first": 32
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 15,
+      "qset": 999,
+      "success": true,
+      "first": 855
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 11,
+      "qset": 999,
+      "success": true,
+      "first": 524
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 14,
+      "qset": 999,
+      "success": true,
+      "first": 859
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 10,
+      "qset": 999,
+      "success": true,
+      "first": 25
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 13,
+      "qset": 999,
+      "success": true,
+      "first": 354
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 12,
+      "qset": 999,
+      "success": true,
+      "first": 28
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 16,
+      "qset": 999,
+      "success": true,
+      "first": 43
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 17,
+      "qset": 999,
+      "success": true,
+      "first": 85
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 1,
+      "qset": 999,
+      "success": true,
+      "first": 291
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 0,
+      "qset": 999,
+      "success": true,
+      "first": 34
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 19,
+      "qset": 999,
+      "success": true,
+      "first": 38
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 18,
+      "qset": 999,
+      "success": true,
+      "first": 21
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 2,
+      "qset": 999,
+      "success": true,
+      "first": 46
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 3,
+      "qset": 999,
+      "success": true,
+      "first": 32
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 5,
+      "qset": 999,
+      "success": true,
+      "first": 313
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 6,
+      "qset": 999,
+      "success": true,
+      "first": 341
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 4,
+      "qset": 999,
+      "success": true,
+      "first": 223
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 8,
+      "qset": 999,
+      "success": true,
+      "first": 29
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 7,
+      "qset": 999,
+      "success": true,
+      "first": 39
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 9,
+      "qset": 999,
+      "success": true,
+      "first": 20
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 11,
+      "qset": 999,
+      "success": true,
+      "first": 47
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 14,
+      "qset": 999,
+      "success": true,
+      "first": 493
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 13,
+      "qset": 999,
+      "success": true,
+      "first": 43
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 10,
+      "qset": 999,
+      "success": true,
+      "first": 60
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 12,
+      "qset": 999,
+      "success": true,
+      "first": 45
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 17,
+      "qset": 999,
+      "success": true,
+      "first": 51
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 16,
+      "qset": 999,
+      "success": true,
+      "first": 487
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 15,
+      "qset": 999,
+      "success": true,
+      "first": 44
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 1,
+      "qset": 999,
+      "success": true,
+      "first": 602
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 19,
+      "qset": 999,
+      "success": true,
+      "first": 51
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 18,
+      "qset": 999,
+      "success": true,
+      "first": 159
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 0,
+      "qset": 999,
+      "success": true,
+      "first": 172
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 2,
+      "qset": 999,
+      "success": true,
+      "first": 501
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 4,
+      "qset": 999,
+      "success": true,
+      "first": 760
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 3,
+      "qset": 999,
+      "success": true,
+      "first": 603
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 6,
+      "qset": 999,
+      "success": true,
+      "first": 926
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 7,
+      "qset": 999,
+      "success": true,
+      "first": 966
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 8,
+      "qset": 999,
+      "success": true,
+      "first": 694
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 5,
+      "qset": 999,
+      "success": true,
+      "first": 455
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 9,
+      "qset": 999,
+      "success": true,
+      "first": 643
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 10,
+      "qset": 999,
+      "success": true,
+      "first": 520
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 13,
+      "qset": 999,
+      "success": true,
+      "first": 782
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 11,
+      "qset": 999,
+      "success": true,
+      "first": 518
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 12,
+      "qset": 999,
+      "success": true,
+      "first": 968
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 14,
+      "qset": 999,
+      "success": true,
+      "first": 419
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 1,
+      "qset": 999,
+      "success": true,
+      "first": 752
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 0,
+      "qset": 999,
+      "success": true,
+      "first": 232
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 18,
+      "qset": 999,
+      "success": true,
+      "first": 844
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 17,
+      "qset": 999,
+      "success": true,
+      "first": 544
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 15,
+      "qset": 999,
+      "success": true,
+      "first": 285
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 16,
+      "qset": 999,
+      "success": true,
+      "first": 363
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 19,
+      "qset": 999,
+      "success": true,
+      "first": 908
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 3,
+      "qset": 999,
+      "success": true,
+      "first": 239
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 2,
+      "qset": 999,
+      "success": true,
+      "first": 203
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 4,
+      "qset": 999,
+      "success": true,
+      "first": 176
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 5,
+      "qset": 999,
+      "success": true,
+      "first": 244
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 6,
+      "qset": 999,
+      "success": true,
+      "first": 455
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 8,
+      "qset": 999,
+      "success": true,
+      "first": 539
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 9,
+      "qset": 999,
+      "success": true,
+      "first": 756
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 7,
+      "qset": 999,
+      "success": true,
+      "first": 269
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 10,
+      "qset": 999,
+      "success": true,
+      "first": 290
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 13,
+      "qset": 999,
+      "success": true,
+      "first": 126
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 12,
+      "qset": 999,
+      "success": true,
+      "first": 493
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 11,
+      "qset": 999,
+      "success": true,
+      "first": 175
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 16,
+      "qset": 999,
+      "success": true,
+      "first": 539
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 14,
+      "qset": 999,
+      "success": true,
+      "first": 266
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 18,
+      "qset": 999,
+      "success": true,
+      "first": 673
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 15,
+      "qset": 999,
+      "success": true,
+      "first": 393
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 17,
+      "qset": 999,
+      "success": true,
+      "first": 270
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 19,
+      "qset": 999,
+      "success": true,
+      "first": 294
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 5,
+      "qset": 90210,
+      "success": true,
+      "first": 1277
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 2,
+      "qset": 90210,
+      "success": true,
+      "first": 702
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 1,
+      "qset": 90210,
+      "success": true,
+      "first": 722
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 6,
+      "qset": 90210,
+      "success": true,
+      "first": 43
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 0,
+      "qset": 90210,
+      "success": true,
+      "first": 26
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 3,
+      "qset": 90210,
+      "success": true,
+      "first": 249
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 7,
+      "qset": 90210,
+      "success": true,
+      "first": 954
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 4,
+      "qset": 90210,
+      "success": true,
+      "first": 21
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 13,
+      "qset": 90210,
+      "success": true,
+      "first": 933
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 10,
+      "qset": 90210,
+      "success": true,
+      "first": 25
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 9,
+      "qset": 90210,
+      "success": true,
+      "first": 22
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 11,
+      "qset": 90210,
+      "success": true,
+      "first": 881
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 8,
+      "qset": 90210,
+      "success": true,
+      "first": 41
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 12,
+      "qset": 90210,
+      "success": true,
+      "first": 587
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 15,
+      "qset": 90210,
+      "success": true,
+      "first": 686
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 14,
+      "qset": 90210,
+      "success": true,
+      "first": 17
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 0,
+      "qset": 90210,
+      "success": true,
+      "first": 13
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 17,
+      "qset": 90210,
+      "success": true,
+      "first": 720
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 1,
+      "qset": 90210,
+      "success": true,
+      "first": 840
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 2,
+      "qset": 90210,
+      "success": true,
+      "first": 21
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 16,
+      "qset": 90210,
+      "success": true,
+      "first": 474
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 19,
+      "qset": 90210,
+      "success": true,
+      "first": 11
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 0,
+      "seed": 18,
+      "qset": 90210,
+      "success": true,
+      "first": 389
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 3,
+      "qset": 90210,
+      "success": true,
+      "first": 257
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 6,
+      "qset": 90210,
+      "success": true,
+      "first": 66
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 4,
+      "qset": 90210,
+      "success": true,
+      "first": 355
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 10,
+      "qset": 90210,
+      "success": true,
+      "first": 48
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 5,
+      "qset": 90210,
+      "success": true,
+      "first": 68
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 7,
+      "qset": 90210,
+      "success": true,
+      "first": 154
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 8,
+      "qset": 90210,
+      "success": true,
+      "first": 22
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 9,
+      "qset": 90210,
+      "success": true,
+      "first": 18
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 11,
+      "qset": 90210,
+      "success": true,
+      "first": 994
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 12,
+      "qset": 90210,
+      "success": true,
+      "first": 526
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 14,
+      "qset": 90210,
+      "success": true,
+      "first": 366
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 18,
+      "qset": 90210,
+      "success": true,
+      "first": 16
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 13,
+      "qset": 90210,
+      "success": true,
+      "first": 43
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 17,
+      "qset": 90210,
+      "success": true,
+      "first": 470
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 15,
+      "qset": 90210,
+      "success": true,
+      "first": 559
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 16,
+      "qset": 90210,
+      "success": true,
+      "first": 35
+    },
+    {
+      "map": "narrow_passage",
+      "stage": 1,
+      "seed": 19,
+      "qset": 90210,
+      "success": true,
+      "first": 6
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 4,
+      "qset": 90210,
+      "success": true,
+      "first": 739
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 3,
+      "qset": 90210,
+      "success": true,
+      "first": 499
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 0,
+      "qset": 90210,
+      "success": true,
+      "first": 125
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 2,
+      "qset": 90210,
+      "success": true,
+      "first": 367
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 1,
+      "qset": 90210,
+      "success": true,
+      "first": 202
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 6,
+      "qset": 90210,
+      "success": true,
+      "first": 129
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 5,
+      "qset": 90210,
+      "success": true,
+      "first": 51
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 9,
+      "qset": 90210,
+      "success": true,
+      "first": 572
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 7,
+      "qset": 90210,
+      "success": true,
+      "first": 58
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 10,
+      "qset": 90210,
+      "success": true,
+      "first": 278
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 12,
+      "qset": 90210,
+      "success": true,
+      "first": 506
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 8,
+      "qset": 90210,
+      "success": true,
+      "first": 243
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 11,
+      "qset": 90210,
+      "success": true,
+      "first": 93
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 14,
+      "qset": 90210,
+      "success": true,
+      "first": 298
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 13,
+      "qset": 90210,
+      "success": true,
+      "first": 174
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 18,
+      "qset": 90210,
+      "success": true,
+      "first": 443
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 0,
+      "qset": 90210,
+      "success": true,
+      "first": 94
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 15,
+      "qset": 90210,
+      "success": true,
+      "first": 88
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 2,
+      "qset": 90210,
+      "success": true,
+      "first": 249
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 1,
+      "qset": 90210,
+      "success": true,
+      "first": 115
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 17,
+      "qset": 90210,
+      "success": true,
+      "first": 54
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 19,
+      "qset": 90210,
+      "success": true,
+      "first": 97
+    },
+    {
+      "map": "maze",
+      "stage": 0,
+      "seed": 16,
+      "qset": 90210,
+      "success": true,
+      "first": 43
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 3,
+      "qset": 90210,
+      "success": true,
+      "first": 82
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 4,
+      "qset": 90210,
+      "success": true,
+      "first": 122
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 7,
+      "qset": 90210,
+      "success": true,
+      "first": 39
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 6,
+      "qset": 90210,
+      "success": true,
+      "first": 78
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 5,
+      "qset": 90210,
+      "success": true,
+      "first": 151
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 8,
+      "qset": 90210,
+      "success": true,
+      "first": 37
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 9,
+      "qset": 90210,
+      "success": true,
+      "first": 85
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 10,
+      "qset": 90210,
+      "success": true,
+      "first": 60
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 13,
+      "qset": 90210,
+      "success": true,
+      "first": 261
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 11,
+      "qset": 90210,
+      "success": true,
+      "first": 70
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 12,
+      "qset": 90210,
+      "success": true,
+      "first": 128
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 15,
+      "qset": 90210,
+      "success": true,
+      "first": 27
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 14,
+      "qset": 90210,
+      "success": true,
+      "first": 250
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 16,
+      "qset": 90210,
+      "success": true,
+      "first": 83
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 17,
+      "qset": 90210,
+      "success": true,
+      "first": 78
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 0,
+      "qset": 90210,
+      "success": true,
+      "first": 1066
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 19,
+      "qset": 90210,
+      "success": true,
+      "first": 96
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 4,
+      "qset": 90210,
+      "success": true,
+      "first": 587
+    },
+    {
+      "map": "maze",
+      "stage": 1,
+      "seed": 18,
+      "qset": 90210,
+      "success": true,
+      "first": 48
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 3,
+      "qset": 90210,
+      "success": true,
+      "first": 594
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 6,
+      "qset": 90210,
+      "success": true,
+      "first": 796
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 2,
+      "qset": 90210,
+      "success": true,
+      "first": 429
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 8,
+      "qset": 90210,
+      "success": true,
+      "first": 1029
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 5,
+      "qset": 90210,
+      "success": true,
+      "first": 734
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 1,
+      "qset": 90210,
+      "success": true,
+      "first": 190
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 10,
+      "qset": 90210,
+      "success": true,
+      "first": 724
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 7,
+      "qset": 90210,
+      "success": true,
+      "first": 365
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 9,
+      "qset": 90210,
+      "success": true,
+      "first": 722
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 15,
+      "qset": 90210,
+      "success": true,
+      "first": 1270
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 13,
+      "qset": 90210,
+      "success": true,
+      "first": 917
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 11,
+      "qset": 90210,
+      "success": true,
+      "first": 253
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 12,
+      "qset": 90210,
+      "success": true,
+      "first": 269
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 0,
+      "qset": 90210,
+      "success": true,
+      "first": 893
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 14,
+      "qset": 90210,
+      "success": true,
+      "first": 279
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 1,
+      "qset": 90210,
+      "success": true,
+      "first": 204
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 17,
+      "qset": 90210,
+      "success": true,
+      "first": 385
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 2,
+      "qset": 90210,
+      "success": true,
+      "first": 365
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 3,
+      "qset": 90210,
+      "success": true,
+      "first": 861
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 16,
+      "qset": 90210,
+      "success": true,
+      "first": 362
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 4,
+      "qset": 90210,
+      "success": true,
+      "first": 274
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 19,
+      "qset": 90210,
+      "success": true,
+      "first": 644
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 0,
+      "seed": 18,
+      "qset": 90210,
+      "success": true,
+      "first": 267
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 8,
+      "qset": 90210,
+      "success": true,
+      "first": 922
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 7,
+      "qset": 90210,
+      "success": true,
+      "first": 497
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 6,
+      "qset": 90210,
+      "success": true,
+      "first": 372
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 5,
+      "qset": 90210,
+      "success": true,
+      "first": 221
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 10,
+      "qset": 90210,
+      "success": true,
+      "first": 230
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 9,
+      "qset": 90210,
+      "success": true,
+      "first": 176
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 11,
+      "qset": 90210,
+      "success": true,
+      "first": 246
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 13,
+      "qset": 90210,
+      "success": true,
+      "first": 585
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 12,
+      "qset": 90210,
+      "success": true,
+      "first": 381
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 14,
+      "qset": 90210,
+      "success": true,
+      "first": 419
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 15,
+      "qset": 90210,
+      "success": true,
+      "first": 134
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 16,
+      "qset": 90210,
+      "success": true,
+      "first": 618
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 17,
+      "qset": 90210,
+      "success": true,
+      "first": 541
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 18,
+      "qset": 90210,
+      "success": true,
+      "first": 271
+    },
+    {
+      "map": "extreme_narrow",
+      "stage": 1,
+      "seed": 19,
+      "qset": 90210,
+      "success": true,
+      "first": 261
+    }
+  ],
+  "query_sets": {
+    "original": 999,
+    "fresh": 90210
+  },
+  "seeds": 20
+}

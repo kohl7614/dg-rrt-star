@@ -38,12 +38,21 @@ CAPTIONS = {
     18: "How many rounds to run: round 1 against a random round and the best round (11 rounds x 20 seeds)",
     17: "SIL-RRT* self-imitation: performance after each round on the same held-out queries",
     21: "The decisive control: the strong baseline's own path gets the same refinement",
+    24: "Validating the one-round rule: paired comparison on two independent query sets",
+    23: "Scene-clustered inference: the scene as the sampling unit for the 7-DOF cost comparisons",
     22: "Every test in the paper, with family-wise correction and a TOST equivalence verdict (SESOI = 5%)",
     20: "Learned prior versus restarting: paired comparison on identical queries (40 queries per cell)",
     16: "Strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube (6 scenes x 20 seeds)",
 }
 
 CELLS = {
+    "配对": "paired",
+    "查询集": "query set",
+    "聚类 95% CI": "clustered 95% CI",
+    "池化 95% CI": "pooled 95% CI",
+    "均值差": "mean diff",
+    "符号检验 p": "sign test p",
+    "同向场景": "same-direction scenes",
     "等价": "equivalent",
     "p (BH)": "p (BH)",
     "差异": "difference",

@@ -533,6 +533,61 @@ def table_unified_stats():
             + md_table(["族", "比较", "n", "差异", "p", "p (BH)", "等价"], body))
 
 
+def table_scene_clustered():
+    path = os.path.join(ROOT, "paper", "stats_scene_clustered.json")
+    if not os.path.exists(path):
+        return None
+    data = load(path)
+    body = []
+    for d in data:
+        body.append([d["comparison"], str(len(d["per_scene"])),
+                     f"{d['pooled_mean']:+.2f}",
+                     f"[{d['ci_pooled'][0]:+.2f}, {d['ci_pooled'][1]:+.2f}]",
+                     f"[{d['ci_clustered'][0]:+.2f}, {d['ci_clustered'][1]:+.2f}]",
+                     f"{d['negative_scenes']}/{len(d['per_scene'])}",
+                     f"{d['sign_p']:.3f}"])
+    return ("表 23  场景聚类推断：把场景当作抽样单位重算 7-DOF 的代价比较",
+            "paper/stats_scene_clustered.json",
+            "The pooled CI treats 180 (scene, seed) pairs as independent; the clustered CI resamples scenes."
+            "\n\n"
+            + md_table(["比较", "场景", "均值差", "池化 95% CI", "聚类 95% CI",
+                        "同向场景", "符号检验 p"], body))
+
+
+def table_one_round():
+    path = os.path.join(R2, "sil_one_round.json")
+    if not os.path.exists(path):
+        return None
+    d = load(path)
+    rows = d["rows"]
+    qsets = d["query_sets"]
+    body = []
+    for name, qs in qsets.items():
+        for kind in ("narrow_passage", "maze", "extreme_narrow"):
+            a = {r["seed"]: r for r in rows if r["map"] == kind and r["stage"] == 0
+                 and r["qset"] == qs and r["success"]}
+            b = {r["seed"]: r for r in rows if r["map"] == kind and r["stage"] == 1
+                 and r["qset"] == qs and r["success"]}
+            ks = sorted(set(a) & set(b))
+            if len(ks) < 5:
+                continue
+            x = np.mean([a[k]["first"] for k in ks])
+            y = np.mean([b[k]["first"] for k in ks])
+            try:
+                from scipy.stats import wilcoxon
+                p = wilcoxon([a[k]["first"] for k in ks],
+                             [b[k]["first"] for k in ks]).pvalue
+            except Exception:
+                p = float("nan")
+            body.append([name, kind.replace("_", " "), str(len(ks)), f"{x:.0f}",
+                         f"{y:.0f}", f"{(y-x)/x*100:+.0f}%", f"{p:.3f}"])
+    return ("表 24  只跑一轮的验证：两个独立查询集上的配对比较",
+            os.path.join("research/results", "sil_one_round.json"),
+            "original and fresh are two different query sets; 20 seeds each, paired on seeds where both succeed."
+            "\n\n"
+            + md_table(["查询集", "地图", "配对", "uniform", "第 1 轮", "变化", "p"], body))
+
+
 def table_movingai():
     path = os.path.join(R2, "movingai_runs.json")
     if not os.path.exists(path):
@@ -568,7 +623,8 @@ def main():
            table_metric_dependence, table_forward, table_reproduction,
            table_bitstar, table_sil, table_sil_fix, table_regime,
            table_prior_restart, table_refine_classical,
-           table_unified_stats, table_movingai]
+           table_unified_stats, table_scene_clustered, table_one_round,
+           table_movingai]
     for fn in fns:
         res = fn()
         if res is None:
