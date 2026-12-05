@@ -1,6 +1,7 @@
 # 投稿包：workshop 版
 
 > 稿件：`submission/draft_workshop.pdf`（**4 页**，2 表 1 图 15 文献）
+> 这就是提交文件本身，不再另存副本——副本会过期，已经踩过一次。
 > 完整版：`submission/draft_en.pdf`（14 页，24 表 7 图），用于期刊或扩展版
 
 ---
