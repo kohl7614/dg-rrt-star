@@ -4,13 +4,13 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **484** 个受版本控制的文件。
+共 **485** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 32 | 论文稿、表格与图 |
+| `evaluation/paper` | 33 | 论文稿、表格与图 |
 | `evaluation/research` | 41 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 27 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 58 | ★ 评测研究（7-DOF） |
@@ -64,6 +64,7 @@
 | `stats_unified.md` | 统一统计表 |
 | `stats_unified.py` | Unified statistics: one table of every test, plus equivalence tests. |
 | `README.md` | 投稿排版：IEEEtran 会议格式 |
+| `SUBMISSION.md` | 投稿包：workshop 版 |
 | `draft_en.pdf` | 图 |
 | `draft_en.tex` | 论文 LaTeX 源文件 |
 | `draft_workshop.pdf` | 图 |

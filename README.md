@@ -143,7 +143,7 @@ python train_unet_3maps.py                    # 训练 UNet（参数见 config_r
 - [x] 同源先验 vs 重启（7-DOF）：0 增益，先验不可能超过它的来源
 - [x] 自模仿三条稳定化修法全部失败 → 结论改为「只跑一轮」（−36~−57%，吃掉 73–100% 收益）
 - [x] 最强渐近最优基线：BIT\*（修复 4 个 bug；等时间下输给先验+tube 11.6%）
-- [x] 全部 22 张表 + 7 张图进入投稿 PDF（13 页，v0.2 已按「精修分解」重构）；另有 4 页 workshop 版
+- [x] 全部 22 张表 + 7 张图进入投稿 PDF（13 页，v0.2 已按「精修分解」重构）；另有 4 页 workshop 版（投稿包见 [`evaluation/paper/submission/SUBMISSION.md`](evaluation/paper/submission/SUBMISSION.md)）
 - [x] 文件索引与复现文档
 
 **未完成 / 已知局限**

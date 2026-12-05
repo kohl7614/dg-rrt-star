@@ -123,6 +123,13 @@ def table_latex(rows, num=None, caption=None, as_float=True):
                 break
         num, caption = TABLE_CAPTIONS.get(key, ("?", "Results."))
 
+    # a standalone cut may renumber tables (workshop version: 21->1, 20->2)
+    _rn = os.environ.get("DGRRT_RENUMBER", "")
+    if _rn:
+        for pair in _rn.split(","):
+            a, b = pair.split(":")
+            if str(num) == a.strip():
+                num = b.strip()
     caption = inline(caption) if caption else caption
     spec = "l" + "r" * (ncol - 1)
     wide = ncol >= 5 and as_float
