@@ -233,6 +233,17 @@ prior (6.01) and a best-of-five classical seed (5.57-5.67) survives the same ref
 §4.11 and §4.12 then show what makes a seed *better*: not that it is called a prior, but that it
 carries information from outside the query.
 
+The same 2x2 run under a **5 s wall clock that includes building the seed** -- three sources
+(5-restart classical, the cheap prior, a 20-restart offline prior) x {no refinement, tube
+refinement}, 60 cells -- confirms the picture and corrects one claim. Refinement helps every source
+(-7.5%, -8.4%, -2.1%; all p <= 0.048), so it is an equaliser rather than a property of our injection
+framework. Seed quality still matters: at equal time the classical seed beats the cheap prior by 7.6%
+(p = 0.012). And the expensive prior buys **reliability, not cost**: 20 restarts reach 100% success
+against 83%, while on jointly successful runs its cost is indistinguishable from the classical seed
+(-1.3%, p = 0.25). Reliability scales with the number of attempts; cost does not. The offline arm is
+still same-source (every path is an RRT-Connect output), so it tests whether a *better same-source*
+prior pays for its construction time -- not whether a cross-scene prior would.
+
 **4.3 7-DOF: what reliability is bought, and against what (Table 3).** With self-collision
 enabled only 30–57% of random configurations are valid. Against **RRT\*** the prior raises success
 from 12% to 53% (cluttered), 22% to 100% (wall) and 77% to 100% (sparse); final cost improves only

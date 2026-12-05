@@ -251,7 +251,14 @@ class RRTStar:
         return True
 
     # -- main loop -------------------------------------------------------
-    def plan(self):
+    def plan(self, deadline=None):
+        """Run to max_iter, or until ``deadline`` (perf_counter) passes.
+
+        The deadline is optional and defaults to None, so every existing
+        caller is unchanged.  It exists so that equal-wall-clock comparisons
+        can give an arm exactly the time it has left instead of a fixed
+        iteration count, which would silently favour the faster seed.
+        """
         start = np.asarray(self.prob.start, float)
         goal = np.asarray(self.prob.goal, float)
         self.stats.state_checks += 2
@@ -268,6 +275,8 @@ class RRTStar:
 
         t0 = time.perf_counter()
         for i in range(self.max_iter):
+            if deadline is not None and time.perf_counter() >= deadline:
+                break
             if self.tube is not None and self._tube0:
                 self.tube = max(0.05 * self._tube0,
                                 self._tube0 * (1.0 - i / self.max_iter))
