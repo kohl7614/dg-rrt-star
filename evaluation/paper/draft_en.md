@@ -1,41 +1,43 @@
 # What Does a Learned Prior Actually Buy?
-## An Empirical Evaluation of Learning-Guided Sampling-Based Planning
+
+## An Empirical Decomposition of Learning-Guided Sampling-Based Planning
 
 **Yuxiang Yang**  
 Guangdong University of Finance and Economics · xiaoda614@qq.com · [github.com/kohl7614](https://github.com/kohl7614)  
 
-*Draft v0.1 — all numbers trace to `evaluation/paper/tables.md`, generated from per-run records.*
+*Draft v0.2 — all numbers trace to `evaluation/paper/tables.md`, generated from per-run records.*
 
 ---
 
 ### Abstract
 
-Learning-guided sampling-based planning — biasing RRT\* with a neural prediction of
-where the path should go — is widely reported to accelerate planning substantially.
-Those reports are usually missing two things: an **upper bound** (how much even a
-perfect prior could buy) and a **strong baseline** (what a training-free pipeline
-already achieves). We build an evaluation framework that treats the prior as an
-exogenous, injectable input, which lets us construct priors no model can produce —
-including a near-optimal oracle prior — and measure the headroom. Across roughly 5 800
-planning runs at two levels (2D grids and a 7-DOF KUKA iiwa), we find that
-(i) a perfect prior lowers final path cost by only ~3%, concentrating its benefit in
-iterations-to-first-solution; (ii) in 7-DOF the prior raises success **against RRT\*** from
-12-77% to 53-100%, but a five-restart RRT-Connect already succeeds on all six scenes, so the
-reliability gain against that baseline is zero; (iii) a 0.39 s training-free pipeline
-(multi-restart RRT-Connect plus shortcutting) matches the cost of a prior-plus-refinement
-pipeline that needs 2.74 s, at the same success rate -- and giving that baseline's own path the
-same refinement beats the prior pipeline outright (5.67 against 6.01 rad, p < 0.0001). On eight public
-MovingAI mazes the prior cuts first-solution iterations by 58–60% while leaving final
-cost unchanged (+0.4%). Finally, we identify the regime where priors do pay — scenes the classical
-pipeline solves only 0–47% of the time and that are solvable at all — and we
-pre-register and forward-validate the rule: of twelve such hard scenes, 42%
-admit no solution at any budget tried, and a prior buys nothing there. There a feasible prior guarantees a
-solution — success becomes 100% **by construction**, not by discovery — so we
-measure what is not tautological: refinement improves the prior's cost by
-4.8–25.2%, and buying the same computation as retries instead does not help
-(+3.3 pp, 95% CI [−2.8, +9.4]). We conclude that priors buy **reliability and
-time-to-first-solution, not asymptotic optimality**, and that the bar any learned
-prior must clear is set by near-free classical pipelines.
+Learning-guided sampling-based planning inserts a prior -- a heatmap, a
+demonstration, a path from another planner -- into an RRT\*-style planner, and
+reports large speed-ups. Such a pipeline contains at least three components that
+can each produce a speed-up on their own: the prior, the refinement that follows
+it, and the extra compute that every restart buys. Attribution therefore requires
+an ablation that most reports omit.
+
+We inject priors exogenously into an unmodified RRT\*, which lets us construct
+priors no model could produce, including an oracle bound, and hold every other
+component fixed. Across roughly 5 800 runs at two levels (2D grids and a 7-DOF
+KUKA iiwa) we find that **the gain usually credited to the prior belongs to the
+refinement**: giving the strong classical baseline's own path the same refinement
+reaches 5.67 rad against the prior pipeline's 6.01 (p < 0.0001), with no prior at
+all.
+
+What remains attributable to the prior is narrower than reported. It does not
+buy optimality (+0.4% cost on eight public MovingAI mazes, against a 58-60% cut
+in iterations to first solution), it does not buy reliability over a five-restart
+RRT-Connect (100% against 100%), and a prior built by the planner itself cannot
+exceed that planner. It does buy one thing: on queries where five restarts fail,
+a prior trained on *other* scenes recovers 22 percentage points of success
+(BH-adjusted p = 0.035) -- the only success-metric result here that survives
+family-wise correction.
+
+The practical rule is therefore about information, not about priors: **a prior is
+worth its cost only when it carries something the planner cannot obtain by
+restarting itself.**
 
 **Keywords**: sampling-based planning; RRT\*; learning-guided sampling; empirical evaluation; reproducibility
 
@@ -51,35 +53,46 @@ from 7.00 to 6.22 rad.
 
 ---
 
+
+---
+
 ## 1 Introduction
 
 RRT\* and its variants dominate continuous-space path planning, but uniform sampling is
-inefficient in narrow corridors. Informed RRT\* restricts sampling to an admissible
-ellipsoid once a solution exists [4]. A newer line of work learns the sampling
-distribution instead: neural networks predict a path heatmap from the obstacle map
-[6, 7, 8, 9, 10].
+inefficient in narrow corridors. Informed RRT\* restricts sampling to an admissible ellipsoid once
+a solution exists [4], and a recent line of work learns the sampling distribution instead: neural
+networks predict a path heatmap from the obstacle map [6, 7, 8, 9, 10]. These papers report
+consistent speed-ups: fewer iterations to the first solution, and sometimes a modestly shorter path.
 
-These papers report a consistent benefit — fewer iterations to the first solution — but
-rarely answer two questions. **Where is the ceiling?** If the prior were perfect, how
-much would it help? **What is the strong baseline?** What does a training-free pipeline
-achieve on the same problems?
+A pipeline that reports such a speed-up contains at least three components, each of which can
+produce it alone. The **prior** changes where samples land. The **refinement** that almost always
+follows -- a tube around the prior, a shrinking ellipsoid, thousands of iterations of RRT\* --
+improves any feasible path it is given. And the **restarts**, or simply the larger budget, buy
+iterations that a single run never had. Most reports vary all three at once, so the number that
+ends up in the abstract cannot be assigned to any of them.
 
-We answer both by making the prior an *injectable variable*. Instead of training a model,
-we supply either a heatmap or an initial path directly. This has two advantages: we can
-construct the optimal path as a prior (an upper bound no model can beat), and we can vary
-the prior's source while holding the planner fixed.
+This paper separates them. We treat the prior as an *exogenous, injectable input* into an otherwise
+unmodified RRT\*, which lets us build priors no model can produce -- a Gaussian corridor around the
+optimal path, a path from a different query, a random field -- and measure what each is worth once
+refinement and budget are held fixed. The same framework runs at two levels: 2D grids with public
+MovingAI mazes, and a 7-DOF KUKA iiwa in PyBullet with self-collision enabled.
 
-**Contributions.**
+We are not claiming that priors do nothing; the field is not wrong that they help. The claim is
+narrower and, we think, more useful: **the component that earns the reported gain is usually the
+refinement, and a prior earns its place only when it carries information the planner cannot obtain
+by restarting itself.** Section 5 states that rule precisely and Section 6 says where our evidence
+for it stops.
 
-1. An evaluation framework that injects priors exogenously and reuses an unmodified
-   RRT\* implementation, so differences are attributable to the prior rather than to
-   the planner.
-2. A two-level empirical study (2D grids and 7-DOF manipulation) that includes a perfect-prior
-   upper bound, a strong training-free baseline, and public-benchmark validation.
-3. A concrete boundary condition: priors pay when the classical pipeline cannot retry its
-   way to a solution, and what they buy there is reliability, not path quality.
+The contributions are:
 
----
+1. A decomposition that separates prior, refinement and restart budget, with an oracle prior that
+   bounds what any prior could buy (§4.1-4.3).
+2. A decisive control the literature omits: give the strong baseline's own path the same refinement
+   (§4.2). It beats the prior pipeline, which reattributes the headline gain.
+3. Evidence on the information requirement: a same-source prior cannot exceed its source (§4.11),
+   while a cross-scene prior recovers failures that restarts cannot (§4.12).
+4. A statistical protocol applied consistently -- paired seeds, family-wise correction over every
+   test in the paper, and TOST equivalence where the claim is "no difference" (§3.4, §4.7).
 
 ## 2 Related Work
 
@@ -137,14 +150,12 @@ RRT-Connect (≈19 ms), a long-RRT\* reference, another query's path, and random
 with a Wilcoxon signed-rank test over seeds where *both* methods succeed; success rates with an
 exact McNemar test. Every comparison also carries a **paired percentile bootstrap** 95% confidence
 interval (10 000 resamples) of the mean difference, and Holm–Bonferroni adjustment is applied
-across all 17 tests in the paper; §4.3 discusses one claim that does not survive it. Every method's final path receives the *same* random
+across all 17 tests in the paper; §4.2 discusses one claim that does not survive it. Every method's final path receives the *same* random
 shortcutting post-processing, and both raw and shortened costs are reported. Collision
 checks are counted separately so that comparisons are algorithmic rather than
 implementation-speed contests.
 
 ---
-
-## 4 Results
 
 ## 4 Results
 
@@ -170,25 +181,7 @@ priors, lands within 0.2% of every other: that map saturates and cannot discrimi
 on the 2D benchmark is therefore large in iterations and small in cost**, which is the pattern every
 later experiment reproduces.
 
-**4.2 7-DOF: what reliability is bought, and against what (Table 3).** With self-collision
-enabled only 30–57% of random configurations are valid. Against **RRT\*** the prior raises success
-from 12% to 53% (cluttered), 22% to 100% (wall) and 77% to 100% (sparse); final cost improves only
-on the sparse family (5.77 → 4.91).
-
-That comparator matters. A five-restart RRT-Connect already succeeds on all six scenes (§4.3), so
-**against the strongest classical pipeline the prior's reliability gain is zero** -- this section
-measures what the sampling mechanism contributes, not what beats the best cheap baseline. §4.11
-returns to this with a proper restart baseline, and §4.12 with a prior that carries outside
-information.
-
-![Figure 3](figures/fig3_pareto.png)
-
-**Figure 3 — The strong baseline is not beaten.** Final cost against wall clock per query,
-log scale. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad in 0.74 s; the
-prior-plus-refinement pipeline reaches 6.13 rad in 5.33 s — 7.2× the time for 2.4% of cost,
-at the same success rate.
-
-**4.3 What it does not buy: optimality (Tables 2, 4, 6, 12).** The prior improves how the
+**4.2 The cost gain belongs to the refinement, not to the prior (Tables 2, 4, 6, 12, 21).** The prior improves how the
 path is *found*, not how good it is. Using the same prior as an initial solution plus tube refinement
 gives 173.03-173.37, better than using it as a sampling distribution (177.67) or Informed RRT\*
 (179.34); and final cost is insensitive to the proposal's accuracy, since degrading the proposal
@@ -226,6 +219,24 @@ So the 3-6% that this section has been attributing to the prior is, in fact, att
 refinement starts from; a prior that starts from a worse path ends worse. This is the same lesson as
 §4.11 and §4.12 in a different guise: what a pipeline buys depends on the quality of the information
 it inserts, not on whether that information is called a prior.
+
+**4.3 7-DOF: what reliability is bought, and against what (Table 3).** With self-collision
+enabled only 30–57% of random configurations are valid. Against **RRT\*** the prior raises success
+from 12% to 53% (cluttered), 22% to 100% (wall) and 77% to 100% (sparse); final cost improves only
+on the sparse family (5.77 → 4.91).
+
+That comparator matters. A five-restart RRT-Connect already succeeds on all six scenes (§4.2), so
+**against the strongest classical pipeline the prior's reliability gain is zero** -- this section
+measures what the sampling mechanism contributes, not what beats the best cheap baseline. §4.11
+returns to this with a proper restart baseline, and §4.12 with a prior that carries outside
+information.
+
+![Figure 3](figures/fig3_pareto.png)
+
+**Figure 3 — The strong baseline is not beaten.** Final cost against wall clock per query,
+log scale. Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad in 0.74 s; the
+prior-plus-refinement pipeline reaches 6.13 rad in 5.33 s — 7.2× the time for 2.4% of cost,
+at the same success rate.
 
 **4.4 Prior content versus prior quality (Tables 5, 7).** Replacing the prior with another
 query's path changes nothing (84% success, 6.13 rad, $p=0.745$): route identity is
@@ -539,74 +550,77 @@ ns). A prior can reallocate search effort; it cannot manufacture a corridor that
 
 Together with §4.11 this pins the answer to the paper's question. A learned prior buys exactly one
 thing: **the failures that restarting the same planner cannot retry away, provided the prior carries
-information from outside the query.** It does not buy optimality (§4.3), it does not buy reliability
+information from outside the query.** It does not buy optimality (§4.2), it does not buy reliability
 that extra restarts already provide (§4.11), and it does not buy solvability where none exists.
 
-## 5 Discussion: Where Priors Pay
+## 5 Discussion: Information, Not Priors
 
-The results combine into a single boundary condition. A prior pays when the classical
-pipeline **cannot retry its way to a solution**:
+The results reduce to one decomposition and one condition.
 
-- when restarts and shortcutting are cheap (the static 7-DOF scenes here), a prior's
-  remaining advantage is 2.4% of cost at 7.6× the time;
-- when they are not — a single-query hard-real-time budget, higher-dimensional or
-  kinodynamic spaces, or scenes where a single greedy run almost never connects — the
-  prior is what converts failure into success, and its price is an amortisable offline
-  search.
+**The decomposition.** A learning-guided pipeline is prior + refinement + budget, and on our
+evidence the refinement carries the cost gain. Refining the strong baseline's own path gives 5.67
+rad against the prior pipeline's 6.01 (§4.2); the prior's contribution to final cost is
+indistinguishable from noise once refinement is held fixed (§4.2); and spending the same compute on
+restarts instead of on a prior is a wash (+3.3 pp, 95% CI [-2.8, +9.4], §4.5). The one thing the
+prior reliably changes is how fast a solution appears -- 58-60% fewer iterations on public mazes
+(§4.1).
 
-Reliability and path quality are decoupled throughout: 2D shows −30% first-solution
-iterations against −3% cost; 7-DOF shows +84 percentage points of success against a
-cost difference of +2.8%.
+**The condition.** What a prior is worth depends on where its information comes from. A prior
+produced by the planner itself cannot exceed that planner: on the queries where five restarts fail,
+the prior pipeline recovers one query in nineteen (§4.11), and over all queries it is 90% against
+90%. A prior trained on *other* scenes recovers 22 percentage points on the mid-difficulty map
+(§4.12), the only success-metric result in this paper that survives family-wise correction. The
+dependency is mechanistic, not statistical: the prior has to contain something the planner cannot
+generate by sampling harder.
 
-**A note on how these conclusions were reached.** Three intermediate claims of ours were
-overturned by stricter post-processing: an apparent 25–38% cost gain shrank to 7–11%
-once every method received the same shortcutting; "the prior only needs to be feasible"
-failed once priors were stratified by quality; and "spend compute on the prior rather
-than on iterations" reversed once the comparison covered six scenes. Learning-guided
-sampling results are extremely sensitive to the evaluation protocol, which is the main
-argument for evaluation work of this kind.
+This reframes the design question. "Which prior is better" is the wrong question if the priors under
+comparison come from the same planner; the question is **which information source the pipeline is
+allowed to use** -- demonstrations, other scenes, a simulator, an offline planner with a much larger
+budget. It also explains why route identity dominates prior accuracy in our ablation (§4.4): what
+matters is *which route* the prior proposes, not how precisely it traces it.
 
----
+Two methodological consequences follow. First, seeding a feasible path guarantees success at
+iteration zero, so a 100% success rate from a seeded prior is a mechanism rather than a finding
+(§4.5); reporting it as a discovery is the most common error we had to correct in our own work.
+Second, "no difference" needs an equivalence test, not a non-significant one: of the four cost
+metrics we score, only duration can be shown equivalent at a 5% margin (§4.6).
 
 ## 6 Limitations
 
-1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.1), but the
-   7-DOF scenes are hand-built: OMPL's Python bindings are unavailable on
-   Windows/CPython 3.10 and public 7-DOF benchmarks require ROS/MoveIt.
+1. **Scenes.** The 2D setting is validated on public MovingAI mazes (§4.1), but the 7-DOF scenes
+   are hand-built: OMPL's Python bindings are unavailable on Windows/CPython 3.10 and the public
+   7-DOF benchmarks require ROS/MoveIt. Six scenes with fixed start/goal pairs support statements
+   about *these* scenes; the per-scene effects are reported alongside the pooled ones, but a
+   scenario-level bootstrap would be the right inference and we have not run it.
 2. **Prior proxy plus two learned methods.** Most experiments inject priors rather than run a
    published method. §4.8 closes that gap for Neural RRT\* [7] using the authors' own code, at
-   reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19). §4.10
-   reimplements SIL-RRT\* [9] from its description, since no code exists, with a 32-unit MLP in
-   place of their network and a 3-round loop. Neither reproduction is a faithful re-creation, so we
-   do not claim that any published method fails — only that the measured benefit has the same shape
-   as the proxies', and that self-imitation is not monotone.
-3. **BIT\* is our own implementation.** §4.9 reports it as a formal baseline after four fixes,
-   but it is not OMPL's BIT\*: edges come from a *k*-nearest set capped at 1.5 rad rather than the
-   theoretical radius, and it is warm-started with the same prior the tube arm receives. The cap
-   makes the graph behave more like RRT\* than RRT; a reference implementation could converge
-   faster, which is why the claim is stated as a budget ratio rather than as a property of BIT\*
-   itself.
+   reduced scale (240 training scenes, 30 test scenes, one run; validation path-IoU 0.19), and
+   §4.10 reimplements SIL-RRT\* [9] from its description. Neither is a faithful re-creation, so we
+   do not claim that any published method fails -- only that the measured benefit decomposes the way
+   our proxies do.
+3. **BIT\* is our own implementation.** §4.9 reports it as a formal baseline after four fixes, but it
+   is not OMPL's BIT\*: edges come from a *k*-nearest set capped at 1.5 rad rather than the
+   theoretical radius, and it is warm-started with the same prior the tube arm receives.
 4. **Cost is averaged over successes**, mitigated by paired tests but not eliminated; §4.6 shows
    that pairing on common successes can reverse a pooled-mean comparison.
-5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all of
-   which are geometric. Execution-level costs — tracking error, torque limits, dynamic feasibility —
-   are not measured because no controller is present.
-6. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision
-   analogue, so the two levels are not directly comparable in that respect.
-
----
+5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all
+   geometric. Execution-level costs -- tracking error, torque limits, dynamic feasibility -- are not
+   measured because no controller is present.
+6. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision analogue,
+   so the two levels are not directly comparable in that respect.
 
 ## 7 Conclusion
 
-Over roughly 5 800 planning runs at two levels, a learned prior buys reliability and
-time-to-first-solution, not asymptotic optimality — and reliability has a near-free
-classical substitute unless the planner cannot retry. For method design the implications
-are direct: use a prior as an initial solution and a local search corridor rather than as
-a sampling distribution, and do not spend additional planning time trying to manufacture
-a better prior with a slower version of the same planner. The regime worth investing in
-is the one where the classical pipeline fails outright.
+Over roughly 5 800 planning runs at two levels, the component that earns a learning-guided
+planner's reported cost gain is the refinement, not the prior: the strong classical baseline,
+given the same refinement, reaches 5.67 rad against the prior pipeline's 6.01. What the prior
+contributes on its own is time to the first solution, and -- only when it carries information from
+outside the query -- some of the successes that restarting cannot recover.
 
----
+For method design the implication is direct: report the ablation that separates prior, refinement
+and budget, and state where the prior's information comes from. For evaluation, seed a feasible
+path only if you are willing to call the resulting success a mechanism rather than a discovery, and
+test "no difference" with an equivalence test rather than a null.
 
 ## References
 

@@ -4,13 +4,13 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **474** 个受版本控制的文件。
+共 **476** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 24 | 论文稿、表格与图 |
+| `evaluation/paper` | 26 | 论文稿、表格与图 |
 | `evaluation/research` | 40 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 26 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 58 | ★ 评测研究（7-DOF） |
@@ -43,6 +43,8 @@
 | `build_tables.py` | ★ 从逐次运行记录重算全部 15 张表（数字不可能与数据不一致） |
 | `draft.md` | 中文稿：更详细的推导与写作底稿 |
 | `draft_en.md` | ★ 英文稿（投稿版）：10 个结果小节、引用 15 篇 |
+| `draft_v1_prior_centred.md` | What Does a Learned Prior Actually Buy? |
+| `draft_v2.md` | What Does a Learned Prior Actually Buy? |
 | `fig1_decoupling.png` | 论文/答辩用图 |
 | `fig2_movingai.png` | 论文/答辩用图 |
 | `fig3_pareto.png` | 论文/答辩用图 |
