@@ -133,3 +133,62 @@ caption、浮动体是否被推离正文、是否落在参考文献之后、页�
 
 出现过的问题：8 列的表被排成跨双栏的 `table*`，第 3 页顶部被图占了，
 表就被推到第 4 页、和参考文献挤在一起——肉眼看得出，但很容易漏。
+
+---
+
+## 九、现在就能做的事（2026-12-05 核对）
+
+**今天没有任何 workshop 可以投**：ICRA 2027 的 workshop 名单 2027-01-31 才公布，
+论文截止通常在其后 2–4 周；RSS 2027 的 workshop 提案 2026-12-20 才截止。
+
+### 立刻：TechRxiv 预印本
+
+| 项 | 实测信息 |
+|---|---|
+| 地址 | https://www.techrxiv.org/ |
+| 费用 | 免费 |
+| 需要背书吗 | **不需要**（这一点与 arXiv 不同） |
+| 审核 | 行政筛查，非同行评审 |
+| 上架时间 | 约 **4 个工作日** |
+| 标识 | 分配 DOI |
+
+**上传哪一份**：用 **`submission/draft_en.pdf`（13 页完整版）**，
+不是 4 页 workshop 版——预印本应该给出完整证据。workshop 版留给 workshop。
+
+**arXiv 暂时不要指望**：2026-01-21 起，新作者必须有**同行个人背书**
+（机构邮箱不再单独构成资格）。除非你能找到一位已在 cs.RO 发过文的老师背书。
+
+### 步骤
+
+1. 注册 TechRxiv 账号（建议同时填 ORCID）
+2. Submit → 选 **Engineering → Robotics**
+3. 上传 `draft_en.pdf`
+4. 填元数据（见下）
+5. 选许可证：建议 **CC BY 4.0**（最宽松，利于被引用）
+6. 提交后等约 4 个工作日
+
+### 元数据（直接复制）
+
+| 字段 | 内容 |
+|---|---|
+| Title | What Does a Learned Prior Actually Buy? An Empirical Decomposition of Learning-Guided Sampling-Based Planning |
+| Authors | Yuxiang Yang |
+| Affiliation | Guangdong University of Finance and Economics |
+| Email | xiaoda614@qq.com |
+| Category | Engineering → Robotics |
+| Keywords | sampling-based planning; RRT*; learning-guided sampling; empirical evaluation; reproducibility |
+| Abstract | 见 `draft_workshop.md` 的 Abstract 段（完整版 `draft_en.md` 同） |
+| Related code | https://github.com/kohl7614/dg-rrt-star |
+
+### 投稿前要确认的一句
+
+多数 workshop 把预印本视为**未正式发表**，但个别会写 "unpublished work"。
+拿到具体 CFP 后**先查这一句**，再决定是否先挂预印本。
+
+### 观望地址
+
+| venue | 链接 |
+|---|---|
+| ICRA 2027（workshop 名单 01-31）| https://2027.ieee-icra.org/contribute/call-for-workshop-and-tutorial/ |
+| RSS 2027 | https://roboticsconference.org/ |
+| IROS 2026（参考往届格式）| https://2026.ieee-iros.org/contribute/call-for-workshops-tutorials/ |
