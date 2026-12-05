@@ -120,3 +120,16 @@ https://github.com/kohl7614/dg-rrt-star
 | 2027-01-31 | 拿到 workshop 名单，筛 1–2 个 |
 | 2027-02 | 按 CFP 微调（页数/模板），投稿 |
 | 2027-04 | 若中：camera-ready；若不中：转投 RSS workshop 或期刊 |
+
+## 八、每次重新生成后必须做
+
+```powershell
+pwsh -File evaluation/paper/build_all.ps1
+```
+
+它会重建两个 PDF，并跑 `layout_check.py`：表/图编号是否连续、是否有未编号的
+caption、浮动体是否被推离正文、是否落在参考文献之后、页数是否符合预期。
+**检查不过就直接 exit 1**，不要提交那一版。
+
+出现过的问题：8 列的表被排成跨双栏的 `table*`，第 3 页顶部被图占了，
+表就被推到第 4 页、和参考文献挤在一起——肉眼看得出，但很容易漏。

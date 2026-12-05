@@ -4,13 +4,13 @@
 > 关键文件的说明是人工写的（见脚本里的 `CURATED`），其余来自模块 docstring、
 > 文件首行标题或按路径规则推断。
 
-共 **490** 个受版本控制的文件。
+共 **492** 个受版本控制的文件。
 
 ## 总览
 
 | 目录 | 文件数 | 内容 |
 |---|---|---|
-| `evaluation/paper` | 34 | 论文稿、表格与图 |
+| `evaluation/paper` | 36 | 论文稿、表格与图 |
 | `evaluation/research` | 41 | ★ 评测研究（2D） |
 | `evaluation/research/results` | 27 | 2D 评测的逐次运行记录 |
 | `evaluation/research7d` | 59 | ★ 评测研究（7-DOF） |
@@ -41,6 +41,7 @@
 | `CORRECTIONS.md` | 纠错记录：这个项目里被推翻了四次 |
 | `REVIEW_ROUND1.md` | 模拟同行评审 · 第一轮 |
 | `STRUCTURE_REVIEW.md` | 结构审查：把"实验流水账"改成"论证" |
+| `build_all.ps1` | （无说明） |
 | `build_tables.py` | ★ 从逐次运行记录重算全部 15 张表（数字不可能与数据不一致） |
 | `draft.md` | 中文稿：更详细的推导与写作底稿 |
 | `draft_en.md` | ★ 英文稿（投稿版）：10 个结果小节、引用 15 篇 |
@@ -55,6 +56,7 @@
 | `fig6_regime.png` | 论文/答辩用图 |
 | `fig7_prior_restart.png` | 论文/答辩用图 |
 | `hdrs.txt` | 文本记录 |
+| `layout_check.py` | Layout health check for a built PDF. |
 | `make_figures.py` | ★ 从逐次运行记录重画 4 张图（PDF + PNG） |
 | `make_latex.py` | Convert evaluation/paper/draft_en.md into an IEEEtran conference LaTeX file. |
 | `make_tables_en.py` | Translate the generated tables into English for the submission PDF. |
