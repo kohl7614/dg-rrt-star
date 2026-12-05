@@ -131,6 +131,24 @@ larger than the prior's entire advantage over the unrefined baseline.
 | prior + tube refinement | 6.01 | -- |
 | **refined classical path** | **5.67** | 4.95 |
 
+The grid that settles this runs three seed sources against {no refinement, tube refinement},
+60 cells, with every arm given **5 s of wall clock from before the seed exists**, so an expensive
+seed leaves less time to refine:
+
+| seed source | no refinement | + tube | success |
+|---|---|---|---|
+| classical (5 restarts) | 6.10 | **5.64** | 83% |
+| cheap prior | 6.84 | 6.27 | 85% |
+| offline (20 restarts) | 7.53 | 7.37 | 100% |
+
+Refinement helps every source (paired -7.5%, -8.4%, -2.1%; all p <= 0.048), so it is an equaliser
+rather than a property of our injection framework. Seed quality still matters: at equal time the
+classical seed beats the cheap prior by 7.6% (p = 0.012). And the expensive prior buys
+**reliability, not cost** -- 20 restarts reach 100% success against 83%, while on jointly successful
+runs its cost is indistinguishable from the classical seed (-1.3%, p = 0.25). Reliability scales with
+the number of attempts; cost does not. The offline arm is still same-source, so it asks whether a
+better same-source prior pays for its construction time, not whether a cross-scene one would.
+
 The few percent this section has been attributing to the prior is attributable to the
 **refinement**, and the strong baseline can claim it too. A prior only decides which path the
 refinement starts from; starting from a worse path ends worse.
@@ -178,8 +196,8 @@ neutral or slightly harmful; where the problem is nearly impossible it does noth
 
 ## 5 Discussion: Information, Not Priors
 
-A learning-guided pipeline is prior + refinement + budget, and on our evidence the refinement
-carries the cost gain. Refining the strong baseline's own path gives 5.67 rad against the
+A learning-guided pipeline is prior + refinement + budget, and on our evidence the refinement is the
+equaliser while the seed is what survives it. Refining the strong baseline's own path gives 5.67 rad against the
 prior pipeline's 6.01; the prior's contribution to final cost is indistinguishable from noise
 once refinement is held fixed; and spending the same compute on restarts instead of on a prior
 is a wash. The one thing the prior reliably changes is how fast a solution appears.
@@ -213,9 +231,8 @@ costs.
 
 ## 7 Conclusion
 
-The component that earns a learning-guided planner's reported cost gain is the refinement, not
-the prior: the strong classical baseline, given the same refinement, reaches 5.67 rad against
-the prior pipeline's 6.01. What the prior contributes on its own is time to the first solution,
+Refinement is the equaliser: under the same tube refinement a better seed still wins, and the
+strong classical baseline's own path reaches 5.67 rad against the cheap prior's 6.01. What the prior contributes on its own is time to the first solution,
 and -- only when it carries information from outside the query -- some of the successes that
 restarting cannot recover. Report the ablation that separates prior, refinement and budget, and
 state where the prior's information comes from.

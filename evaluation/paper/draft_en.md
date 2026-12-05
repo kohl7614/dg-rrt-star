@@ -590,7 +590,7 @@ that extra restarts already provide (§4.11), and it does not buy solvability wh
 The results reduce to one decomposition and one condition.
 
 **The decomposition.** A learning-guided pipeline is prior + refinement + budget, and on our
-evidence the refinement carries the cost gain. Refining the strong baseline's own path gives 5.67
+evidence the refinement is the equaliser while the seed is what survives it. Refining the strong baseline's own path gives 5.67
 rad against the prior pipeline's 6.01 (§4.2); the prior's contribution to final cost is
 indistinguishable from noise once refinement is held fixed (§4.2); and spending the same compute on
 restarts instead of on a prior is a wash (+3.3 pp, 95% CI [-2.8, +9.4], §4.5). The one thing the
@@ -649,9 +649,9 @@ metrics we score, only duration can be shown equivalent at a 5% margin (§4.6).
 
 ## 7 Conclusion
 
-Over roughly 5 800 planning runs at two levels, the component that earns a learning-guided
-planner's reported cost gain is the refinement, not the prior: the strong classical baseline,
-given the same refinement, reaches 5.67 rad against the prior pipeline's 6.01. What the prior
+Over roughly 5 800 planning runs at two levels, refinement turns out to be the equaliser: under the
+same tube refinement a better seed still wins, and the strong classical baseline's own path reaches
+5.67 rad against the cheap prior's 6.01. What the prior
 contributes on its own is time to the first solution, and -- only when it carries information from
 outside the query -- some of the successes that restarting cannot recover.
 

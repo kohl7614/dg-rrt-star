@@ -37,6 +37,7 @@ TABLE_CAPTIONS = {
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
     "refinement (s)": ("21", "The decisive control: the strong baseline's own path gets the same refinement."),
+    "seed source": ("25", "Seed source against refinement under an equal wall clock."),
     "discordant": ("20", "Learned prior versus restarting on identical queries."),
     "prior + tube": ("19", "Regime map along a difficulty axis: retries versus a prior."),
     "random round (mean)": ("18", "How many rounds to run: round 1 against a random round and the best round."),

@@ -413,7 +413,7 @@ Together with \S4.11 this pins the answer to the paper's question. A learned pri
 
 The results reduce to one decomposition and one condition.
 
-\textbf{The decomposition.} A learning-guided pipeline is prior + refinement + budget, and on our evidence the refinement carries the cost gain. Refining the strong baseline's own path gives 5.67 rad against the prior pipeline's 6.01 (\S4.2); the prior's contribution to final cost is indistinguishable from noise once refinement is held fixed (\S4.2); and spending the same compute on restarts instead of on a prior is a wash (+3.3 pp, 95\% CI [-2.8, +9.4], \S4.5). The one thing the prior reliably changes is how fast a solution appears -- 58-60\% fewer iterations on public mazes (\S4.1).
+\textbf{The decomposition.} A learning-guided pipeline is prior + refinement + budget, and on our evidence the refinement is the equaliser while the seed is what survives it. Refining the strong baseline's own path gives 5.67 rad against the prior pipeline's 6.01 (\S4.2); the prior's contribution to final cost is indistinguishable from noise once refinement is held fixed (\S4.2); and spending the same compute on restarts instead of on a prior is a wash (+3.3 pp, 95\% CI [-2.8, +9.4], \S4.5). The one thing the prior reliably changes is how fast a solution appears -- 58-60\% fewer iterations on public mazes (\S4.1).
 
 \textbf{The condition.} What a prior is worth depends on where its information comes from. A prior produced by the planner itself cannot exceed that planner: on the queries where five restarts fail, the prior pipeline recovers one query in nineteen (\S4.11), and over all queries it is 90\% against 90\%. A prior trained on \emph{other} scenes recovers 22 percentage points on the mid-difficulty map (\S4.12), the only success-metric result in this paper that survives family-wise correction. The dependency is mechanistic, not statistical: the prior has to contain something the planner cannot generate by sampling harder.
 
@@ -427,7 +427,7 @@ Two methodological consequences follow. First, seeding a feasible path guarantee
 
 \section{Conclusion}
 
-Over roughly 5 800 planning runs at two levels, the component that earns a learning-guided planner's reported cost gain is the refinement, not the prior: the strong classical baseline, given the same refinement, reaches 5.67 rad against the prior pipeline's 6.01. What the prior contributes on its own is time to the first solution, and -- only when it carries information from outside the query -- some of the successes that restarting cannot recover.
+Over roughly 5 800 planning runs at two levels, refinement turns out to be the equaliser: under the same tube refinement a better seed still wins, and the strong classical baseline's own path reaches 5.67 rad against the cheap prior's 6.01. What the prior contributes on its own is time to the first solution, and -- only when it carries information from outside the query -- some of the successes that restarting cannot recover.
 
 For method design the implication is direct: report the ablation that separates prior, refinement and budget, and state where the prior's information comes from. For evaluation, seed a feasible path only if you are willing to call the resulting success a mechanism rather than a discovery, and test "no difference" with an equivalence test rather than a null.
 
