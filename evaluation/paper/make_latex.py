@@ -432,7 +432,6 @@ def main():
             shutil.copy2(os.path.join(FIGSRC, f), os.path.join(FIGDST, f))
     # the appendix tables are wider than a column: full page
     tex = tex.replace("\\section*{Appendix C:", "\\onecolumn\n\\section*{Appendix C:")
-    tex = tex.replace("\\begin{thebibliography}", "\\twocolumn\n\\begin{thebibliography}")
 
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(tex)
