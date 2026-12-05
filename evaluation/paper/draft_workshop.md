@@ -18,7 +18,7 @@ that follows it, and the extra compute behind every restart. We inject priors ex
 into an unmodified RRT\* and hold the other two fixed, which separates them. The result is
 that **the gain usually credited to the prior belongs to the refinement**: giving the strong
 classical baseline's own path the same refinement reaches 5.67 rad against the prior
-pipeline's 6.01 (p < 0.0001), with no prior at all. What remains attributable to the prior is
+pipeline's 6.01 (p < 0.0001). Both arms are prior-plus-refinement; the difference is the seed. What remains attributable to the prior is
 time to the first solution, not cost and not reliability over a five-restart RRT-Connect. The
 prior earns its place only when it carries information the planner cannot obtain by
 restarting itself: a prior built by the planner recovers nothing, a prior trained on other
@@ -103,11 +103,11 @@ mechanism. With an oracle prior -- a Gaussian corridor around the A\*-optimal pa
 optimal path itself, so the bound is conservative -- on 2D maps iterations fall by at most 30%
 while final cost falls 3%. **The ceiling on 2D is large in iterations and small in cost.**
 
-**4.2 The cost gain belongs to the refinement, not to the prior (Tables 2, 4, 6, 12, 21).**
+**4.2 Refinement equalises; what remains is seed quality (Tables 2, 4, 6, 12, 21).**
 Multi-restart RRT-Connect plus shortcutting reaches 6.28 rad; the prior-plus-refinement
 pipeline reaches 6.13 rad. Measured single-process these take 0.39 s and 2.74 s -- 7x the
 time for 3.3% of cost -- and that 3.3% does not survive family-wise correction (adjusted
-p = 0.25).
+BH-adjusted p = 0.0505).
 
 A scene-clustered bootstrap -- six scenes are what varies, not 180 seeds -- widens that interval
 to [-0.41, +0.01] rad, so the prior's advantage over the classical baseline no longer excludes zero
@@ -116,7 +116,13 @@ to [-0.41, +0.01] rad, so the prior's advantage over the classical baseline no l
 The decisive control is to give the strong baseline's **own path** the same refinement. Taking
 the best of its five restarts and running exactly the tube refinement used above yields
 **5.67 rad**, a further 5.7% better than the prior pipeline (paired n = 150, 95% CI
-[-0.49, -0.20], p < 0.0001). Refining the classical path beats refining a prior by a margin
+[-0.49, -0.20], p < 0.0001).
+
+This does not show that refinement is all that matters. Both arms run the same pipeline -- RRT\*
+seeded with a path inside a tube -- so the difference is **seed quality under fixed refinement**,
+not prior versus no prior; the control arm's seed is a path, and a path is what our priors are. The
+cheap prior is a worse seed than the best of five classical restarts, and refinement does not erase
+that gap. Refining the classical path beats refining a prior by a margin
 larger than the prior's entire advantage over the unrefined baseline.
 
 | arm | cost (rad) | refinement (s) |
@@ -132,8 +138,9 @@ refinement starts from; starting from a worse path ends worse.
 **4.3 Reliability, and which baseline it is measured against (Table 3).** With self-collision
 enabled only 30-57% of random configurations are valid. Against **RRT\*** the prior raises
 success from 12% to 53% (cluttered), 22% to 100% (wall) and 77% to 100% (sparse). That
-comparator matters: a five-restart RRT-Connect already succeeds on all six scenes, so
-**against the strongest classical pipeline the reliability gain is zero**. RRT\* fails here
+comparator matters: a five-restart RRT-Connect succeeds on five of six scenes (cluttered-b reaches
+3%, the prior arm 7%), so **against the strongest classical pipeline the pooled reliability gain is
+zero**. RRT\* fails here
 not because the prior is informative but because RRT\* spends its budget growing one tree and
 cannot retry.
 

@@ -23,8 +23,8 @@ priors no model could produce, including an oracle bound, and hold every other
 component fixed. Across roughly 5 800 runs at two levels (2D grids and a 7-DOF
 KUKA iiwa) we find that **the gain usually credited to the prior belongs to the
 refinement**: giving the strong classical baseline's own path the same refinement
-reaches 5.67 rad against the prior pipeline's 6.01 (p < 0.0001), with no prior at
-all.
+reaches 5.67 rad against the prior pipeline's 6.01 (p < 0.0001) -- and both arms are the same
+pipeline, so what the control isolates is the quality of the *seed*, not the refinement.
 
 What remains attributable to the prior is narrower than reported. It does not
 buy optimality (+0.4% cost on eight public MovingAI mazes, against a 58-60% cut
@@ -181,7 +181,7 @@ priors, lands within 0.2% of every other: that map saturates and cannot discrimi
 on the 2D benchmark is therefore large in iterations and small in cost**, which is the pattern every
 later experiment reproduces.
 
-**4.2 The cost gain belongs to the refinement, not to the prior (Tables 2, 4, 6, 12, 21).** The prior improves how the
+**4.2 Refinement equalises; what remains is seed quality (Tables 2, 4, 6, 12, 21).** The prior improves how the
 path is *found*, not how good it is. Using the same prior as an initial solution plus tube refinement
 gives 173.03-173.37, better than using it as a sampling distribution (177.67) or Informed RRT\*
 (179.34); and final cost is insensitive to the proposal's accuracy, since degrading the proposal
@@ -191,7 +191,7 @@ The comparison that matters is against a baseline that already works. Multi-rest
 shortcutting reaches 6.28 rad; the prior-plus-refinement pipeline reaches 6.13 rad. Measured
 **single-process** (Table 12, 6 scenes x 5 runs, no worker contention) these take 0.39 s and 2.74 s
 respectively -- **7.0x the time for 3.3% of cost** (paired bootstrap CI [+0.7, +6.1]%). That 3.3%
-does not survive correction: across every test in the paper (Table 22), family-wise corrected, p = 0.25. The honest
+does not survive correction: across every test in the paper (Table 22), where its BH-adjusted p is 0.0505. The honest
 statement is therefore not "the prior buys 2.4%", but **"the prior's cost advantage is too small to
 distinguish from noise, while a 7x time difference is unambiguous."** Note that the same correction
 leaves the prior's advantage over **Informed RRT\*** intact (+18.7%, CI [+13.0, +25.4]%, adjusted
@@ -208,11 +208,17 @@ scenes, then pool within the resample -- widens the interval on the prior's adva
 classical baseline to [-0.41, +0.01] rad, i.e. **it no longer excludes zero**, and four of five
 scenes go the same way (sign test p = 0.375). The 3.3% was a pooled-sample artefact (Table 23).
 
-The decisive control is to give the strong baseline's **own path** the same refinement. Taking the
-best of its five restarts and running exactly the tube refinement used above yields **5.67 rad**
-against the prior pipeline's 6.01 -- a further 5.7% (paired n = 150, 95% CI [-0.49, -0.20], p <
-0.0001). Refining the classical path beats refining a prior by a margin larger than the prior's
-entire advantage over the unrefined baseline (Table 21).
+The decisive control gives the strong baseline's **own path** the same refinement. Taking the best
+of its five restarts and running exactly the tube refinement used above yields **5.67 rad** against
+the prior pipeline's 6.01 -- a further 5.7% (paired n = 150, 95% CI [-0.49, -0.20], p < 0.0001;
+Table 21).
+
+This control needs a careful reading, because it does **not** show that refinement is all that
+matters. Both arms are the same pipeline -- an RRT\* seeded with a path and confined to a tube
+around it -- so the difference it measures is **seed quality under a fixed refinement**, not prior
+versus no prior. The control arm's seed is a path, and a path is exactly what our priors are. What
+the result says is narrower: a cheap prior is a *worse seed* than the best of five classical
+restarts, and the refinement does not erase that gap.
 
 | arm | cost (rad) | refinement (s) |
 |---|---|---|
@@ -220,19 +226,21 @@ entire advantage over the unrefined baseline (Table 21).
 | prior + tube refinement | 6.01 | -- |
 | **refined classical path** | **5.67** | 4.95 |
 
-So the 3-6% that this section has been attributing to the prior is, in fact, attributable to the
-**refinement**, and the strong baseline can claim it too. What the prior changes is which path the
-refinement starts from; a prior that starts from a worse path ends worse. This is the same lesson as
-§4.11 and §4.12 in a different guise: what a pipeline buys depends on the quality of the information
-it inserts, not on whether that information is called a prior.
+What this does establish is that **refinement is a strong equaliser and the seed is what remains**.
+In 2D, proposals ranging from 175.7 to 229.7 rad all land at 173.0-173.4 after the same tube
+refinement (§4.4, Table 2), so a mediocre seed is largely forgiven; in 7-DOF the gap between a cheap
+prior (6.01) and a best-of-five classical seed (5.57-5.67) survives the same refinement. Section
+§4.11 and §4.12 then show what makes a seed *better*: not that it is called a prior, but that it
+carries information from outside the query.
 
 **4.3 7-DOF: what reliability is bought, and against what (Table 3).** With self-collision
 enabled only 30–57% of random configurations are valid. Against **RRT\*** the prior raises success
 from 12% to 53% (cluttered), 22% to 100% (wall) and 77% to 100% (sparse); final cost improves only
 on the sparse family (5.77 → 4.91).
 
-That comparator matters. A five-restart RRT-Connect already succeeds on all six scenes (§4.2), so
-**against the strongest classical pipeline the prior's reliability gain is zero** -- this section
+That comparator matters. A five-restart RRT-Connect succeeds on five of the six scenes -- the
+exception is cluttered-b, where it reaches 3% and the prior arm 7% -- so **against the strongest
+classical pipeline there is no reliability gain in the pooled rate** -- this section
 measures what the sampling mechanism contributes, not what beats the best cheap baseline. §4.11
 returns to this with a proper restart baseline, and §4.12 with a prior that carries outside
 information.
@@ -620,7 +628,12 @@ metrics we score, only duration can be shown equivalent at a 5% margin (§4.6).
 5. **Metric coverage.** Four metrics are tested (length, smoothness, duration, clearance), all
    geometric. Execution-level costs -- tracking error, torque limits, dynamic feasibility -- are not
    measured because no controller is present.
-6. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision analogue,
+7. **The prior-source ablation does not ablate.** Table 5 reports four prior sources (own,
+   another query's path, a weak path, a straight line) with identical success (84%) and
+   identical shortened cost (6.13), so the comparison that would separate route identity from
+   prior accuracy is uninformative in our records; we therefore do not claim the route-identity
+   result, and the raw records are published so the defect can be found and fixed.
+8. **7-DOF self-collision** uses the URDF mesh check; the 2D layer has no self-collision analogue,
    so the two levels are not directly comparable in that respect.
 
 ## 7 Conclusion
