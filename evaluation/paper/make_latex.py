@@ -37,6 +37,7 @@ TABLE_CAPTIONS = {
     "vs baseline": ("13", "Metric dependence: the prior arm against each baseline under four cost definitions."),
     "cost change": ("14", "Pre-registered forward validation on eight fresh scenes."),
     "refinement (s)": ("21", "The decisive control: the strong baseline's own path gets the same refinement."),
+    "p (BH)": ("22", "Learned prior versus restarting on identical queries."),
     "seed source": ("25", "Seed source against refinement under an equal wall clock."),
     "discordant": ("20", "Learned prior versus restarting on identical queries."),
     "prior + tube": ("19", "Regime map along a difficulty axis: retries versus a prior."),
@@ -119,7 +120,7 @@ def table_latex(rows, num=None, caption=None, as_float=True):
         key = None
         # longest key first: "discordant" must win over the generic "budget"
         for k in sorted(TABLE_CAPTIONS, key=len, reverse=True):
-            if any(k in h.lower() for h in header):
+            if any(k.lower() in h.lower() for h in header):
                 key = k
                 break
         num, caption = TABLE_CAPTIONS.get(key, ("?", "Results."))
@@ -133,7 +134,7 @@ def table_latex(rows, num=None, caption=None, as_float=True):
                 num = b.strip()
     caption = inline(caption) if caption else caption
     spec = "l" + "r" * (ncol - 1)
-    wide = ncol >= 5 and as_float
+    wide = ncol >= 6 and as_float
     env = "table*" if wide else "table"
     if as_float:
         out = [f"\\begin{{{env}}}[t]", "\\centering", "\\footnotesize",
@@ -369,7 +370,8 @@ def main():
     if os.environ.get("DGRRT_APPENDIX", "1") == "0":
         inline_nums = set(range(1, 100))
     else:
-        inline_nums = {int(v[0]) for v in TABLE_CAPTIONS.values()} | {16, 18}
+        # 22 has a caption key for the workshop cut but is not inlined here
+        inline_nums = ({int(v[0]) for v in TABLE_CAPTIONS.values()} | {16, 18}) - {22}
     ten = os.path.join(HERE, "tables_en.md")
     if os.path.exists(ten):
         blocks = parse_tables_en(open(ten, encoding="utf-8").read())

@@ -270,7 +270,7 @@ One 7-DOF-specific choice is needed on top of the standard algorithm: a BIT* edg
 
 With the same cheap prior the `\texttt{tube}` arm uses, and a 5 s budget, over 6 scenes $\times$ 20 seeds:
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
 \caption{Table 16. The strongest asymptotically-optimal baseline: warm-started BIT* versus prior + tube.}
@@ -283,7 +283,7 @@ BIT* (warm-started) & 100\% & 6.63 & 4.93 s & 27 199 \\
 \textbf{prior + tube} & 100\% & \textbf{5.94} & 5.26 s & $\approx$28 500 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Paired over 100 seeds, warm-started BIT* is \textbf{+11.6\% worse} than the prior-plus-tube arm, and it loses in every one of the six scenes. BIT* remains the better \emph{optimiser} when given enough time: on a sparse scene its cost falls monotonically from 5.60 (200 batches, 24 k checks, 4.2 s) to 4.29 (1 500 batches, 97 k checks, 68.8 s), the last of which beats tube's 4.54. The honest statement is therefore \textbf{"BIT* needs roughly 3.5$\times$ the checks and 15$\times$ the time to overtake corridor refinement in 7-DOF"}, not "BIT* is weak" --- its convergence rate in seven dimensions is simply slower than the topological information a prior supplies.
 
@@ -336,7 +336,7 @@ The second error is in this section's own comparison. The prior for the prior-pl
 
 Difficulty has to be measured over queries. Sampling 30 random queries at each of two densities, with all three arms facing the identical query:
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
 \caption{Table 19. Regime map along a difficulty axis: retries versus a prior.}
@@ -349,7 +349,7 @@ obstacles & one RRT-Connect & five restarts & prior + tube & queries where 5 fai
 24 & 37\% & 37\% & 40\% & 19/30 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \begin{figure}[t]
 \centering

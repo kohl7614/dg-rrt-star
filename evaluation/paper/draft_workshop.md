@@ -182,15 +182,15 @@ identical query; only the sampling distribution differs.
 sampling on three map families at three budgets. (b) The difference: positive wherever the
 uniform planner is mid-difficulty, negative where it is already easy.
 
-| budget | map | uniform | learned | delta | discordant | p | p (BH) |
-|---|---|---|---|---|---|---|---|
-| 300 | maze | 50% | 68% | +18 pp | 7/0 | 0.016 | 0.070 |
-| 500 | maze | 62% | 85% | +22 pp | 9/0 | 0.004 | **0.035** |
-| 500 | narrow passage | 100% | 98% | -3 pp | 0/1 | 1.000 | 1.000 |
-| 500 | extreme narrow | 60% | 62% | +3 pp | 4/3 | 1.000 | 1.000 |
+| iters/restart | map | uniform | learned | p (BH) |
+|---|---|---|---|---|
+| 300 | maze | 50% | 68% | 0.070 |
+| 500 | maze | 62% | **85%** | **0.035** |
+| 500 | narrow passage | 100% | 98% | 1.000 |
+| 500 | extreme narrow | 60% | 62% | 1.000 |
 
 On the mid-difficulty map the learned prior converts failures into successes: 62% to 85%, all
-nine discordant pairs favouring the prior, and it is the only success-metric result here that
+nine discordant pairs favouring the prior (the eight-column version is in the repository), and it is the only success-metric result here that
 survives family-wise correction. Where the uniform planner is already easy the prior is
 neutral or slightly harmful; where the problem is nearly impossible it does nothing.
 
